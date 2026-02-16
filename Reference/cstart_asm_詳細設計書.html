@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cstart.asm 詳細設計書</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --head: #111827;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    h1, h2, h3 {
+      color: var(--head);
+      margin-top: 0;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .meta {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f4f6;
+      color: #111827;
+      width: 24%;
+    }
+    .flow {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .flow li {
+      margin: 4px 0;
+    }
+    .mono {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f3f4f6;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .notice {
+      border-left: 4px solid var(--accent);
+      background: #eff6ff;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    footer {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 10px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>cstart.asm 詳細設計書</h1>
+    <div class="meta">
+      対象: RH850/F1KM-S1 Cランタイム開始ファイル / ファイル: src/MCAL/cstart.asm
+    </div>
+
+    <section class="card">
+      <h2>1. 目的と責務</h2>
+      <p>
+        cstart.asm は boot.asm から呼び出される C 実行環境の初期化ポイントであり、
+        スタック/ポインタ設定、データ領域初期化、FPU初期化、PSW/FEPC 設定、
+        ならびに <span class="mono">main</span> への遷移と終了処理を担当する。
+      </p>
+      <div>
+        <span class="tag">Stack初期化</span>
+        <span class="tag">Section初期化</span>
+        <span class="tag">FPU初期化</span>
+        <span class="tag">Platform連携</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 定数・セクション定義</h2>
+      <table>
+        <thead>
+          <tr><th>識別子/セクション</th><th>値</th><th>用途</th><th>備考</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>STACKSIZE</td>
+            <td>4096</td>
+            <td>システムスタック領域サイズ</td>
+            <td>.stack.bss に確保</td>
+          </tr>
+          <tr>
+            <td>.stack.bss</td>
+            <td>bss</td>
+            <td>スタック実体領域</td>
+            <td>末尾ラベル: _stacktop</td>
+          </tr>
+          <tr>
+            <td>.INIT_DSEC.const</td>
+            <td>const</td>
+            <td>初期化付きデータ領域コピー情報</td>
+            <td>__INITSCT_RH 参照</td>
+          </tr>
+          <tr>
+            <td>.INIT_BSEC.const</td>
+            <td>const</td>
+            <td>BSSゼロ初期化情報</td>
+            <td>__INITSCT_RH 参照</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>3. 起動シーケンス</h2>
+      <ol class="flow">
+        <li><span class="mono">sp/gp/ep</span> を設定する。</li>
+        <li><span class="mono">__INITSCT_RH</span> を呼び出し、data/bss を初期化する。</li>
+        <li>PID 判定により FPU の有無を確認し、必要時に PSW/FPSR/FPEPC を初期化する。</li>
+        <li>PSW を取得し、<span class="mono">andi 0xffdf</span> で割込み許可（IDクリア）した値を FEPSW へ設定する。</li>
+        <li><span class="mono">_Platform_Constructor</span> を呼び出す。</li>
+        <li>FEPC に <span class="mono">_main</span>、LP に <span class="mono">_exit</span> を設定し <span class="mono">feret</span> で main へ遷移する。</li>
+      </ol>
+      <div class="notice">
+        現実装では main 遷移前に Platform_Constructor を呼ぶため、クロック初期化や
+        プラットフォーム依存初期化はこの時点で完了している前提となる。
+      </div>
+
+      <h3>3.1 フェーズ分解</h3>
+      <table>
+        <thead>
+          <tr><th>フェーズ</th><th>実行範囲</th><th>主な命令</th><th>完了条件</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>P0: 実行基盤設定</td>
+            <td>__cstart 先頭</td>
+            <td>mov #_stacktop, sp / mov #__gp_data, gp / mov #__ep_data, ep</td>
+            <td>スタックとsmall data基準レジスタが有効</td>
+          </tr>
+          <tr>
+            <td>P1: RAM初期化</td>
+            <td>INITテーブル設定〜__INITSCT_RH</td>
+            <td>mov #__s.INIT_* , r6-r9 / jarl32 __INITSCT_RH</td>
+            <td>dataコピー・bssゼロ初期化完了</td>
+          </tr>
+          <tr>
+            <td>P2: FPU初期化</td>
+            <td>$if 1 ブロック</td>
+            <td>stsr 6(PID) / PSW.CU操作 / ldsr FPSR,FPEPC</td>
+            <td>FPU搭載時のみ演算環境が初期化済み</td>
+          </tr>
+          <tr>
+            <td>P3: 例外復帰情報設定</td>
+            <td>PSW編集〜FEPC設定</td>
+            <td>stsr PSW / andi 0xffdf / ldsr FEPSW / ldsr FEPC</td>
+            <td>feret後に main へ遷移可能</td>
+          </tr>
+          <tr>
+            <td>P4: Platform初期化</td>
+            <td>main遷移直前</td>
+            <td>jarl _Platform_Constructor</td>
+            <td>プラットフォーム前処理完了</td>
+          </tr>
+          <tr>
+            <td>P5: main開始</td>
+            <td>feret 実行</td>
+            <td>mov #_exit, lp / mov #_main, r10 / feret</td>
+            <td>main実行開始、戻り先は _exit</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3.2 命令レベル詳細（主要ステップ）</h3>
+      <table>
+        <thead>
+          <tr><th>ステップ</th><th>命令</th><th>入力状態</th><th>出力状態</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>S1</td>
+            <td>mov #_stacktop, sp</td>
+            <td>SP未定</td>
+            <td>SPが .stack.bss 末尾を指す</td>
+          </tr>
+          <tr>
+            <td>S2</td>
+            <td>jarl32 __INITSCT_RH, lp</td>
+            <td>r6-r9 に INIT テーブル範囲</td>
+            <td>data/bss がリンク定義どおり初期化</td>
+          </tr>
+          <tr>
+            <td>S3</td>
+            <td>stsr 6, r10, 1 ～ bz .L1</td>
+            <td>PID不定</td>
+            <td>FPU有無分岐を決定</td>
+          </tr>
+          <tr>
+            <td>S4</td>
+            <td>stsr 5, r10, 0 / andi 0xffdf, r10, r10 / ldsr r10, 3, 0</td>
+            <td>現PSW</td>
+            <td>FEPSWに割込み許可状態を反映</td>
+          </tr>
+          <tr>
+            <td>S5</td>
+            <td>jarl _Platform_Constructor, lp</td>
+            <td>起動前提条件（RAM/FPU/FEPSW）整備済み</td>
+            <td>Platform依存初期化完了</td>
+          </tr>
+          <tr>
+            <td>S6</td>
+            <td>mov #_main, r10 / ldsr r10, 2, 0 / feret</td>
+            <td>FEPSW/LP/FEPC設定可能状態</td>
+            <td>main へ制御遷移</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3.3 失敗時の着眼点</h3>
+      <ul>
+        <li>main 未到達: <span class="mono">_Platform_Constructor</span> 内で停止していないか確認。</li>
+        <li>割込み不達: <span class="mono">andi 0xffdf</span> による ID クリアが有効か確認。</li>
+        <li>FPU例外: PID判定分岐後の <span class="mono">ldsr</span> 対象レジスタ設定を確認。</li>
+        <li>データ破損: <span class="mono">__INITSCT_RH</span> へ渡す INIT 範囲（r6-r9）のリンク値を確認。</li>
+      </ul>
+
+      <h3>3.4 時系列シーケンス（命令粒度）</h3>
+      <table>
+        <thead>
+          <tr><th>No</th><th>命令/ラベル</th><th>更新対象</th><th>詳細動作</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>T01</td>
+            <td>__cstart</td>
+            <td>PC</td>
+            <td>boot 側から cstart へ遷移し、Cランタイム開始点に入る。</td>
+          </tr>
+          <tr>
+            <td>T02</td>
+            <td>mov #_stacktop, sp</td>
+            <td>SP</td>
+            <td>関数呼び出し可能なスタックを確立する。</td>
+          </tr>
+          <tr>
+            <td>T03</td>
+            <td>mov #__gp_data, gp / mov #__ep_data, ep</td>
+            <td>GP, EP</td>
+            <td>small data / tiny data の参照基準を初期化する。</td>
+          </tr>
+          <tr>
+            <td>T04</td>
+            <td>mov #__s.INIT_*, r6-r9</td>
+            <td>r6-r9</td>
+            <td>初期化テーブル範囲をランタイム関数へ受け渡すため設定する。</td>
+          </tr>
+          <tr>
+            <td>T05</td>
+            <td>jarl32 __INITSCT_RH, lp</td>
+            <td>LP, data/bss</td>
+            <td>初期値コピーとゼロクリアを実行し、C変数領域を確定する。</td>
+          </tr>
+          <tr>
+            <td>T06</td>
+            <td>stsr 6, r10, 1 ～ bz .L1</td>
+            <td>r10, PC</td>
+            <td>PIDからFPU有無を判定し、非搭載ならFPU初期化をスキップする。</td>
+          </tr>
+          <tr>
+            <td>T07</td>
+            <td>stsr/ldsr (PSW, FPSR, FPEPC)</td>
+            <td>PSW, FPSR, FPEPC</td>
+            <td>FPU搭載時のみ演算例外関連レジスタを初期化する。</td>
+          </tr>
+          <tr>
+            <td>T08</td>
+            <td>stsr 5, r10, 0 / andi 0xffdf</td>
+            <td>r10(PSW値)</td>
+            <td>IDビットをクリアして、feret 復帰後にEIを許可する状態を作る。</td>
+          </tr>
+          <tr>
+            <td>T09</td>
+            <td>ldsr r10, 3, 0</td>
+            <td>FEPSW</td>
+            <td>feret 復帰時に適用するPSWをFEPSWへ設定する。</td>
+          </tr>
+          <tr>
+            <td>T10</td>
+            <td>jarl _Platform_Constructor, lp</td>
+            <td>LP</td>
+            <td>main開始前のPlatform依存初期化（例:クロック系）を実行する。</td>
+          </tr>
+          <tr>
+            <td>T11</td>
+            <td>mov #_exit, lp</td>
+            <td>LP</td>
+            <td>main 関数復帰先を _exit に固定する。</td>
+          </tr>
+          <tr>
+            <td>T12</td>
+            <td>mov #_main, r10 / ldsr r10, 2, 0</td>
+            <td>FEPC</td>
+            <td>feret 復帰先PCとして main エントリを設定する。</td>
+          </tr>
+          <tr>
+            <td>T13</td>
+            <td>feret</td>
+            <td>PC, PSW</td>
+            <td>FEPC/FEPSWを適用して main へ制御移行する。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3.5 特殊レジスタ遷移表</h3>
+      <table>
+        <thead>
+          <tr><th>特殊レジスタ</th><th>読/書</th><th>実行箇所</th><th>意図</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PID (sr6, sel1)</td>
+            <td>読出し</td>
+            <td>FPU判定ブロック</td>
+            <td>FPU搭載CPUのみ追加初期化を実施するため。</td>
+          </tr>
+          <tr>
+            <td>PSW (sr5, sel0)</td>
+            <td>読出し/書込み</td>
+            <td>FPU有効化・FEPSW設定前</td>
+            <td>CUビット操作およびIDビット調整の元値として使用。</td>
+          </tr>
+          <tr>
+            <td>FPSR (sr6, sel0)</td>
+            <td>書込み</td>
+            <td>FPU初期化</td>
+            <td>浮動小数点状態を既知値に初期化。</td>
+          </tr>
+          <tr>
+            <td>FPEPC (sr7, sel0)</td>
+            <td>書込み</td>
+            <td>FPU初期化</td>
+            <td>FPU例外PCを初期化。</td>
+          </tr>
+          <tr>
+            <td>FEPSW (sr3, sel0)</td>
+            <td>書込み</td>
+            <td>main 遷移直前</td>
+            <td>feret 復帰後のPSW状態を定義。</td>
+          </tr>
+          <tr>
+            <td>FEPC (sr2, sel0)</td>
+            <td>書込み</td>
+            <td>main 遷移直前</td>
+            <td>feret 復帰先を main に設定。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>4. 終了シーケンス</h2>
+      <ol class="flow">
+        <li><span class="mono">_exit</span> ラベルで <span class="mono">_Platform_Destructor</span> を呼び出す。</li>
+        <li>その後、<span class="mono">.L._exit_loop</span> の無限ループへ入る。</li>
+      </ol>
+      <table>
+        <thead>
+          <tr><th>ラベル</th><th>処理</th><th>目的</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>_exit</td>
+            <td>Platform_Destructor 呼び出し</td>
+            <td>終了前の後始末</td>
+          </tr>
+          <tr>
+            <td>.L._exit_loop</td>
+            <td>無限分岐</td>
+            <td>復帰不能点として停止</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>5. 外部インタフェース</h2>
+      <table>
+        <thead>
+          <tr><th>シンボル</th><th>方向</th><th>用途</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>__INITSCT_RH</td>
+            <td>cstart.asm → ランタイム</td>
+            <td>セクション初期化処理</td>
+          </tr>
+          <tr>
+            <td>_Platform_Constructor</td>
+            <td>cstart.asm → C</td>
+            <td>main 前プラットフォーム初期化</td>
+          </tr>
+          <tr>
+            <td>_Platform_Destructor</td>
+            <td>cstart.asm → C</td>
+            <td>終了時プラットフォーム終了処理</td>
+          </tr>
+          <tr>
+            <td>_main</td>
+            <td>cstart.asm → C</td>
+            <td>アプリケーションエントリ</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>6. MemoryMap</h2>
+
+      <h3>6.1 セクションマップ</h3>
+      <table>
+        <thead>
+          <tr><th>セクション</th><th>種別</th><th>内容</th><th>備考</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>.stack.bss</td>
+            <td>bss</td>
+            <td>実行時スタック領域</td>
+            <td>STACKSIZE=4096, _stacktop をSPに設定</td>
+          </tr>
+          <tr>
+            <td>.INIT_DSEC.const</td>
+            <td>const</td>
+            <td>data コピー定義テーブル</td>
+            <td>__s.data / __e.data / __s.data.R</td>
+          </tr>
+          <tr>
+            <td>.INIT_BSEC.const</td>
+            <td>const</td>
+            <td>bss 初期化定義テーブル</td>
+            <td>__s.bss / __e.bss</td>
+          </tr>
+          <tr>
+            <td>.text</td>
+            <td>text</td>
+            <td>__cstart 本体、_exit ラベル</td>
+            <td>実行コード領域</td>
+          </tr>
+          <tr>
+            <td>.data/.bss/.const/.text (TraptHandler)</td>
+            <td>各種</td>
+            <td>ダミーラベル配置</td>
+            <td>リンカ最適化抑制/セクション保持目的</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>6.2 レジスタマップ（初期設定対象）</h3>
+      <table>
+        <thead>
+          <tr><th>レジスタ</th><th>設定値/操作</th><th>目的</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SP</td>
+            <td>#_stacktop</td>
+            <td>システムスタック確立</td>
+          </tr>
+          <tr>
+            <td>GP / EP</td>
+            <td>#__gp_data / #__ep_data</td>
+            <td>small data/extended data 参照基準設定</td>
+          </tr>
+          <tr>
+            <td>PSW (FEPSW経由)</td>
+            <td>現PSW &amp; 0xFFDF</td>
+            <td>IDクリアによるEI許可</td>
+          </tr>
+          <tr>
+            <td>FEPC</td>
+            <td>#_main</td>
+            <td>feret 復帰先指定</td>
+          </tr>
+          <tr>
+            <td>LP</td>
+            <td>#_exit</td>
+            <td>main からの戻り先指定</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>7. 設計上の注意点</h2>
+      <ul>
+        <li>PSW操作は FEPSW 経由で main 開始時の状態へ反映される。</li>
+        <li>FPU有無判定に依存するため、CPU構成差分時は PID 判定条件を再確認すること。</li>
+        <li>Platform_Constructor 内で長時間ブロックすると main 到達が遅延する。</li>
+        <li>_exit は戻らない設計のため、終了処理方針変更時は cstart 側の見直しが必要。</li>
+      </ul>
+    </section>
+
+    <footer>
+      Generated: 2026-02-14
+    </footer>
+  </div>
+</body>
+</html>

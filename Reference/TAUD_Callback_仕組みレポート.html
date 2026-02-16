@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAUD / OSTM Callback 仕組みレポート</title>
+  <style>
+    body { font-family: "Yu Gothic UI", "Meiryo", sans-serif; line-height: 1.6; margin: 24px; color: #222; }
+    h1, h2 { margin-top: 1.2em; }
+    code, pre { font-family: Consolas, "Courier New", monospace; }
+    pre { background: #f6f8fa; padding: 12px; border: 1px solid #ddd; border-radius: 6px; overflow-x: auto; }
+    .box { border: 1px solid #d0d7de; border-radius: 6px; padding: 12px; background: #fbfbfc; }
+    .ok { color: #0a7a2f; font-weight: bold; }
+    ul { margin-top: 0.4em; }
+  </style>
+</head>
+<body>
+  <h1>TAUD / OSTM Callback 仕組みレポート</h1>
+  <p>対象: <code>src/MCAL/TAUD/TAUD.c</code> / <code>src/MCAL/ICU/ICU.c</code> / <code>src/MCAL/boot.asm</code><br>
+     前提: 現在の実装は <strong>RegisterSet/TMR依存を廃止</strong> し、TAUDが直接レジスタ操作する構成。</p>
+
+  <h2>1. 全体フロー</h2>
+  <div class="box">
+    <ol>
+      <li><code>TAUD_SetCallback(this, userCb)</code> で <code>this-&gt;callback = userCb</code> を保存</li>
+      <li>同時に <code>ICU_SetCallback(channel, s_taudIrqHandler[channel])</code> を登録</li>
+      <li><code>ICU_Enable(channel)</code> で割り込み許可</li>
+      <li>TAUD割り込み発生時、EIベクタから <code>_ICU_EI</code> → <code>_ICU_HandleInterrupt</code> が呼ばれる</li>
+      <li><code>ICU_HandleInterrupt(channel)</code> が登録済みハンドラ <code>s_taudIrqHandler[channel]</code> を呼ぶ</li>
+      <li><code>TAUD_IrqHandler_n()</code> → <code>TAUD_IrqDispatch(n)</code> → <code>TAUD_HandleInterrupt(instance)</code></li>
+      <li><code>TAUD_HandleInterrupt()</code> 内で <code>CSC</code> クリア後、<code>this-&gt;callback()</code> を実行</li>
+    </ol>
+  </div>
+
+  <h2>2. 主要実装ポイント</h2>
+  <h3>2.1 コールバック登録</h3>
+  <pre><code>void TAUD_SetCallback ( TAUD * const this , Callback callback )
+{
+    this-&gt;callback = callback;
+    ICU_SetCallback ( this-&gt;channel , s_taudIrqHandler[ this-&gt;channel ] );
+    ICU_Enable      ( this-&gt;channel );
+}</code></pre>
+
+  <h3>2.2 割り込み実行</h3>
+  <pre><code>void TAUD_HandleInterrupt ( TAUD * const this )
+{
+    TAUD_CSC( this-&gt;channel ) = TAUD_CSC_CLOV;
+
+    if ( this-&gt;callback != NULL )
+    {
+        this-&gt;callback();
+    }
+}</code></pre>
+
+  <h3>2.3 EI入口（boot）</h3>
+  <pre><code>_ICU_EI:
+    stsr    13, r6, 0
+    andi    0x01FF, r6, r6
+    jarl    _ICU_HandleInterrupt, lp
+    eiret</code></pre>
+
+  <h2>3. チャネル対応</h2>
+  <p><code>s_taudIrqHandler[16]</code> に <code>TAUD_IrqHandler_0 ... TAUD_IrqHandler_15</code> を固定配列で保持。<br>
+     <code>TAUD.channel</code> に対応する要素が ICU 側へ登録される。</p>
+
+  <h2>4. 動作確認チェックリスト</h2>
+  <ul>
+    <li><code>TAUD_Constructor</code> 後に <code>TAUD_SetCallback</code> を呼んでいること</li>
+    <li><code>TAUD_Start</code> で <code>TAUD_TS</code> が設定されること</li>
+    <li><code>ICU_Enable(channel)</code> 後、対象チャネルの <code>MK=0</code> であること</li>
+    <li><code>TAUD_HandleInterrupt</code> 到達時に <code>this-&gt;callback != NULL</code> であること</li>
+  </ul>
+
+  <h2>5. 補足（設計上の特徴）</h2>
+  <p class="ok">現在のTAUDは、TMR層を介さずに直接レジスタアクセスで割り込み処理を完結する。</p>
+  <ul>
+    <li>利点: 処理経路が短く、追跡しやすい</li>
+    <li>注意: チャネル範囲チェックやNULLチェックは呼び出し側前提があるため運用に注意</li>
+  </ul>
+
+  <hr>
+
+  <h2>6. OSTM Callback の仕組み</h2>
+  <p>対象: <code>src/MCAL/OSTM/OSTM.c</code> / <code>src/MCAL/ICU/ICU.c</code> / <code>src/MCAL/boot.asm</code><br>
+     前提: 現在の実装は <strong>OSTM側も RegisterSet/TMR依存を廃止</strong> し、直接レジスタ操作で構成。</p>
+
+  <h3>6.1 全体フロー</h3>
+  <div class="box">
+    <ol>
+      <li><code>OSTM_SetCallback(this, userCb)</code> で <code>this-&gt;base.callback = userCb</code> を保存</li>
+      <li><code>ICU_SetCallback(84, s_ostmIrqHandler[devCh])</code> を登録し、<code>ICU_Enable(84)</code> 実行</li>
+      <li>OSTM割り込み発生時、<code>_ICU_EI</code> → <code>_ICU_HandleInterrupt</code></li>
+      <li><code>ICU_HandleInterrupt(84)</code> が <code>s_ostmIrqHandler[devCh]</code> を呼ぶ</li>
+      <li><code>OSTM_IrqHandler_0()</code> → <code>OSTM_IrqDispatch(devCh)</code> → <code>OSTM_HandleInterrupt(instance)</code></li>
+      <li><code>OSTM_HandleInterrupt()</code> が <code>this-&gt;base.callback()</code> を実行</li>
+    </ol>
+  </div>
+
+  <h3>6.2 主要実装ポイント</h3>
+  <pre><code>void OSTM_SetCallback ( OSTM * const this , Callback callback )
+{
+    this-&gt;base.callback = callback;
+    ICU_SetCallback( this-&gt;intCh, s_ostmIrqHandler[ this-&gt;devCh ] );
+    ICU_Enable( this-&gt;intCh );
+}</code></pre>
+
+  <pre><code>void OSTM_HandleInterrupt ( OSTM * const this )
+{
+    if ( this-&gt;base.callback != NULL )
+    {
+        this-&gt;base.callback();
+    }
+}</code></pre>
+
+  <h3>6.3 OSTM確認ポイント</h3>
+  <ul>
+    <li><code>OSTM_SetInterval</code> で意図する周期値が <code>OSTMnCMP</code> に設定されていること</li>
+    <li><code>OSTM_Start</code> 後に <code>OSTMnTS</code> がトリガされ、タイマが進行すること</li>
+    <li><code>ICU</code> のチャネル84が有効（<code>MK=0</code>）であること</li>
+    <li><code>OSTM_IrqDispatch</code> 到達時に <code>s_ostmInstance[devCh] != NULL</code> であること</li>
+  </ul>
+
+  <h2>7. フロー図（TAUD / OSTM）</h2>
+
+  <h3>7.0 Module凡例</h3>
+  <div class="box">
+    <ul>
+      <li><span style="display:inline-block;width:14px;height:10px;background:#e8f1ff;border:1px solid #3b6fb6;"></span> <strong>[APP]</strong> : アプリ層（ユーザーコールバック、初期化呼び出し）</li>
+      <li><span style="display:inline-block;width:14px;height:10px;background:#eaf7ea;border:1px solid #3d8b3d;"></span> <strong>[MCAL]</strong> : ドライバ層（TAUD / OSTM / ICU）</li>
+      <li><span style="display:inline-block;width:14px;height:10px;background:#fff2df;border:1px solid #c27a1a;"></span> <strong>[boot]</strong> : 例外・割込み入口（<code>boot.asm</code>）</li>
+    </ul>
+  </div>
+
+  <h3>7.1 TAUD Callback フロー</h3>
+  <svg width="980" height="280" viewBox="0 0 980 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TAUD Callback Flow">
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+        <path d="M0,0 L10,4 L0,8 z" fill="#555" />
+      </marker>
+      <style>
+        .n { fill:#f8f9fb; stroke:#666; stroke-width:1; }
+        .app { fill:#e8f1ff; stroke:#3b6fb6; }
+        .mcal { fill:#eaf7ea; stroke:#3d8b3d; }
+        .boot { fill:#fff2df; stroke:#c27a1a; }
+        .t { font:12px 'Yu Gothic UI', Meiryo, sans-serif; fill:#111; }
+        .m { font:10px 'Yu Gothic UI', Meiryo, sans-serif; fill:#444; }
+        .a { stroke:#555; stroke-width:1.4; fill:none; marker-end:url(#arrow); }
+      </style>
+    </defs>
+    <text class="m" x="24" y="24">APP</text><rect class="n app" x="20" y="30" width="190" height="36" rx="6"/><text class="t" x="30" y="52">TAUD_SetCallback</text>
+    <text class="m" x="254" y="24">TAUD</text><rect class="n mcal" x="250" y="30" width="190" height="36" rx="6"/><text class="t" x="262" y="52">callback保存</text>
+    <text class="m" x="484" y="24">ICU</text><rect class="n mcal" x="480" y="30" width="170" height="36" rx="6"/><text class="t" x="492" y="52">Enable(channel)</text>
+    <text class="m" x="694" y="24">TAUD</text><rect class="n mcal" x="690" y="30" width="150" height="36" rx="6"/><text class="t" x="700" y="52">割込み発生</text>
+
+    <text class="m" x="694" y="94">boot/ICU</text><rect class="n boot" x="690" y="100" width="150" height="36" rx="6"/><text class="t" x="698" y="122">_ICU_EI</text>
+    <text class="m" x="484" y="94">TAUD</text><rect class="n mcal" x="480" y="100" width="170" height="36" rx="6"/><text class="t" x="490" y="122">IrqHandler[n]</text>
+    <text class="m" x="254" y="94">TAUD</text><rect class="n mcal" x="250" y="100" width="190" height="36" rx="6"/><text class="t" x="258" y="122">IrqDispatch(n)</text>
+    <text class="m" x="24" y="94">TAUD</text><rect class="n mcal" x="20" y="100" width="190" height="36" rx="6"/><text class="t" x="28" y="122">HandleInterrupt</text>
+
+    <text class="m" x="24" y="174">TAUD</text><rect class="n mcal" x="20" y="180" width="190" height="36" rx="6"/><text class="t" x="42" y="202">CSCクリア</text>
+    <text class="m" x="254" y="174">TAUD</text><rect class="n mcal" x="250" y="180" width="190" height="36" rx="6"/><text class="t" x="266" y="202">callback判定</text>
+    <text class="m" x="484" y="174">APP</text><rect class="n app" x="480" y="180" width="170" height="36" rx="6"/><text class="t" x="500" y="202">userCb()実行</text>
+    <rect class="n" x="690" y="180" width="150" height="36" rx="6"/><text class="t" x="748" y="202">終了</text>
+
+    <path class="a" d="M210,48 L250,48"/><path class="a" d="M440,48 L480,48"/><path class="a" d="M650,48 L690,48"/>
+    <path class="a" d="M765,66 L765,100"/><path class="a" d="M690,118 L650,118"/><path class="a" d="M480,118 L440,118"/><path class="a" d="M250,118 L210,118"/>
+    <path class="a" d="M115,136 L115,180"/><path class="a" d="M210,198 L250,198"/><path class="a" d="M440,198 L480,198"/><path class="a" d="M650,198 L690,198"/>
+  </svg>
+
+  <h3>7.2 OSTM Callback フロー</h3>
+  <svg width="980" height="280" viewBox="0 0 980 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OSTM Callback Flow">
+    <defs>
+      <marker id="arrow2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+        <path d="M0,0 L10,4 L0,8 z" fill="#555" />
+      </marker>
+      <style>
+        .n2 { fill:#f8f9fb; stroke:#666; stroke-width:1; }
+        .app2 { fill:#e8f1ff; stroke:#3b6fb6; }
+        .mcal2 { fill:#eaf7ea; stroke:#3d8b3d; }
+        .boot2 { fill:#fff2df; stroke:#c27a1a; }
+        .t2 { font:12px 'Yu Gothic UI', Meiryo, sans-serif; fill:#111; }
+        .m2 { font:10px 'Yu Gothic UI', Meiryo, sans-serif; fill:#444; }
+        .a2 { stroke:#555; stroke-width:1.4; fill:none; marker-end:url(#arrow2); }
+      </style>
+    </defs>
+    <text class="m2" x="24" y="24">APP</text><rect class="n2 app2" x="20" y="30" width="210" height="36" rx="6"/><text class="t2" x="30" y="52">OSTM_SetCallback</text>
+    <text class="m2" x="264" y="24">OSTM</text><rect class="n2 mcal2" x="260" y="30" width="220" height="36" rx="6"/><text class="t2" x="278" y="52">callback保存</text>
+    <text class="m2" x="514" y="24">ICU</text><rect class="n2 mcal2" x="510" y="30" width="150" height="36" rx="6"/><text class="t2" x="520" y="52">Enable(84)</text>
+    <text class="m2" x="694" y="24">OSTM</text><rect class="n2 mcal2" x="690" y="30" width="160" height="36" rx="6"/><text class="t2" x="700" y="52">割込み発生</text>
+
+    <text class="m2" x="694" y="94">boot/ICU</text><rect class="n2 boot2" x="690" y="100" width="160" height="36" rx="6"/><text class="t2" x="700" y="122">_ICU_EI</text>
+    <text class="m2" x="514" y="94">OSTM</text><rect class="n2 mcal2" x="510" y="100" width="150" height="36" rx="6"/><text class="t2" x="516" y="122">IrqHandler</text>
+    <text class="m2" x="264" y="94">OSTM</text><rect class="n2 mcal2" x="260" y="100" width="220" height="36" rx="6"/><text class="t2" x="270" y="122">IrqDispatch(devCh)</text>
+    <text class="m2" x="24" y="94">OSTM</text><rect class="n2 mcal2" x="20" y="100" width="210" height="36" rx="6"/><text class="t2" x="25" y="122">HandleInterrupt</text>
+
+    <text class="m2" x="24" y="174">OSTM</text><rect class="n2 mcal2" x="20" y="180" width="210" height="36" rx="6"/><text class="t2" x="36" y="202">callback判定</text>
+    <text class="m2" x="264" y="174">APP</text><rect class="n2 app2" x="260" y="180" width="220" height="36" rx="6"/><text class="t2" x="306" y="202">userCb()実行</text>
+    <rect class="n2" x="510" y="180" width="150" height="36" rx="6"/><text class="t2" x="565" y="202">終了</text>
+
+    <path class="a2" d="M230,48 L260,48"/><path class="a2" d="M480,48 L510,48"/><path class="a2" d="M660,48 L690,48"/>
+    <path class="a2" d="M770,66 L770,100"/><path class="a2" d="M690,118 L660,118"/><path class="a2" d="M510,118 L480,118"/><path class="a2" d="M260,118 L230,118"/>
+    <path class="a2" d="M125,136 L125,180"/><path class="a2" d="M230,198 L260,198"/><path class="a2" d="M480,198 L510,198"/>
+  </svg>
+
+  <h2>8. 割込みベクタテーブル / Callbackテーブルの位置</h2>
+
+  <h3>8.1 ソース上の配置</h3>
+  <svg width="980" height="330" viewBox="0 0 980 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interrupt Vector and Callback Table Locations">
+    <defs>
+      <marker id="arrow3" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+        <path d="M0,0 L10,4 L0,8 z" fill="#555" />
+      </marker>
+      <style>
+        .f { fill:#f6f8fa; stroke:#7a869a; stroke-width:1; }
+        .th { fill:#e8f1ff; stroke:#3b6fb6; stroke-width:1; }
+        .tb { fill:#eaf7ea; stroke:#3d8b3d; stroke-width:1; }
+        .ti { fill:#fff2df; stroke:#c27a1a; stroke-width:1; }
+        .tx { font:12px 'Yu Gothic UI', Meiryo, sans-serif; fill:#111; }
+        .hd { font:13px 'Yu Gothic UI', Meiryo, sans-serif; fill:#111; font-weight:700; }
+        .ln { stroke:#555; stroke-width:1.4; fill:none; marker-end:url(#arrow3); }
+      </style>
+    </defs>
+
+    <rect class="f" x="20" y="20" width="290" height="280" rx="8"/>
+    <text class="hd" x="34" y="46">src/MCAL/boot.asm</text>
+    <rect class="ti" x="34" y="64" width="262" height="62" rx="6"/>
+    <text class="tx" x="46" y="88">exception vector table</text>
+    <text class="tx" x="46" y="108">INTn(priority0..3) → _TraptHandler_EI</text>
+    <rect class="ti" x="34" y="142" width="262" height="62" rx="6"/>
+    <text class="tx" x="46" y="166">_ICU_EI</text>
+    <text class="tx" x="46" y="186">jarl _ICU_HandleInterrupt, lp</text>
+
+    <rect class="f" x="345" y="20" width="290" height="280" rx="8"/>
+    <text class="hd" x="359" y="46">src/MCAL/ICU/ICU.c</text>
+    <rect class="tb" x="359" y="64" width="262" height="72" rx="6"/>
+    <text class="tx" x="371" y="88">static Callback ICU_Callback[ICU_CHANNEL_MAX]</text>
+    <text class="tx" x="371" y="108">ICU_SetCallback(ch, cb) で格納</text>
+    <rect class="tb" x="359" y="152" width="262" height="62" rx="6"/>
+    <text class="tx" x="371" y="176">ICU_HandleInterrupt(ch)</text>
+    <text class="tx" x="371" y="196">ICU_Callback[ch]() を実行</text>
+
+    <rect class="f" x="670" y="20" width="290" height="280" rx="8"/>
+    <text class="hd" x="684" y="46">src/MCAL/TAUD|OSTM/*.c</text>
+    <rect class="th" x="684" y="64" width="262" height="72" rx="6"/>
+    <text class="tx" x="696" y="88">s_taudIrqHandler[TAUD_CHANNEL_MAX]</text>
+    <text class="tx" x="696" y="108">TAUD_IrqHandler_0..15 のテーブル</text>
+    <rect class="th" x="684" y="152" width="262" height="72" rx="6"/>
+    <text class="tx" x="696" y="176">s_ostmIrqHandler[OSTM_INSTANCE_MAX]</text>
+    <text class="tx" x="696" y="196">OSTM_IrqHandler_0.. のテーブル</text>
+    <rect class="th" x="684" y="240" width="262" height="46" rx="6"/>
+    <text class="tx" x="696" y="268">各 driver instance の user callback</text>
+
+    <path class="ln" d="M296,172 L359,172"/>
+    <path class="ln" d="M621,100 L684,100"/>
+    <path class="ln" d="M621,184 L684,184"/>
+  </svg>
+
+  <h3>8.2 参照関係（どのテーブルを引くか）</h3>
+  <div class="box">
+    <ul>
+      <li>割込み入口: <code>boot.asm</code> の例外ベクタ → <code>_ICU_EI</code> → <code>ICU_HandleInterrupt(channel)</code></li>
+      <li>ICUのCallbackテーブル: <code>ICU_Callback[channel]</code>（<code>ICU.c</code>）</li>
+      <li>TAUD側の割込みハンドラテーブル: <code>s_taudIrqHandler[channel]</code>（<code>TAUD.c</code>）</li>
+      <li>OSTM側の割込みハンドラテーブル: <code>s_ostmIrqHandler[devCh]</code>（<code>OSTM.c</code>）</li>
+      <li>最終ユーザーコールバック格納位置: <code>TAUD.callback</code> / <code>OSTM.base.callback</code>（各インスタンス）</li>
+    </ul>
+  </div>
+
+  <h3>8.3 メモリ配置イメージ（想定）</h3>
+  <svg width="980" height="330" viewBox="0 0 980 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ROM and RAM placement image">
+    <defs>
+      <style>
+        .mem { fill:#f6f8fa; stroke:#7a869a; stroke-width:1; }
+        .romh { fill:#fff2df; stroke:#c27a1a; stroke-width:1; }
+        .ramh { fill:#e8f1ff; stroke:#3b6fb6; stroke-width:1; }
+        .tbl { fill:#eaf7ea; stroke:#3d8b3d; stroke-width:1; }
+        .txt { font:12px 'Yu Gothic UI', Meiryo, sans-serif; fill:#111; }
+        .ttl { font:13px 'Yu Gothic UI', Meiryo, sans-serif; fill:#111; font-weight:700; }
+      </style>
+    </defs>
+
+    <rect class="mem" x="30" y="24" width="430" height="280" rx="10"/>
+    <text class="ttl" x="46" y="50">ROM / Flash（コード領域）</text>
+    <rect class="romh" x="46" y="66" width="398" height="52" rx="6"/>
+    <text class="txt" x="60" y="88">exception vector table（boot.asm）</text>
+    <text class="txt" x="60" y="106">_TraptHandler_EI / _ICU_EI への分岐エントリ</text>
+
+    <rect class="tbl" x="46" y="132" width="398" height="60" rx="6"/>
+    <text class="txt" x="60" y="154">s_taudIrqHandler[]（TAUD.c, static）</text>
+    <text class="txt" x="60" y="172">s_ostmIrqHandler[]（OSTM.c, static）</text>
+
+    <rect class="tbl" x="46" y="206" width="398" height="82" rx="6"/>
+    <text class="txt" x="60" y="228">各 IrqHandler 関数本体（TAUD_IrqHandler_n / OSTM_IrqHandler_0）</text>
+    <text class="txt" x="60" y="246">ICU_HandleInterrupt 関数本体</text>
+    <text class="txt" x="60" y="264">※ 関数ポインタ配列の指し先は主にROM上の関数</text>
+
+    <rect class="mem" x="520" y="24" width="430" height="280" rx="10"/>
+    <text class="ttl" x="536" y="50">RAM（可変データ領域）</text>
+    <rect class="ramh" x="536" y="66" width="398" height="60" rx="6"/>
+    <text class="txt" x="550" y="88">ICU_Callback[]（ICU.c, static）</text>
+    <text class="txt" x="550" y="106">ICU_SetCallback() で更新される callback テーブル</text>
+
+    <rect class="ramh" x="536" y="140" width="398" height="72" rx="6"/>
+    <text class="txt" x="550" y="162">TAUD インスタンス（this->callback）</text>
+    <text class="txt" x="550" y="180">OSTM インスタンス（this->base.callback）</text>
+    <text class="txt" x="550" y="198">ユーザーコールバックの実体ポインタを保持</text>
+
+    <rect class="ramh" x="536" y="226" width="398" height="62" rx="6"/>
+    <text class="txt" x="550" y="248">タイマ状態・チャネル状態などのランタイム値</text>
+    <text class="txt" x="550" y="266">割込み時に参照される可変データ</text>
+  </svg>
+  <p>注: 最終的な配置はリンカスクリプト／セクション割付に依存するため、本図は現実装に基づく「想定配置」です。</p>
+
+  <h3>8.4 実ビルド結果ベース配置（Minepyon.map）</h3>
+  <svg width="980" height="360" viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map verified memory layout">
+    <defs>
+      <style>
+        .mframe { fill:#f6f8fa; stroke:#7a869a; stroke-width:1; }
+        .mrom { fill:#fff2df; stroke:#c27a1a; stroke-width:1; }
+        .mram { fill:#e8f1ff; stroke:#3b6fb6; stroke-width:1; }
+        .mtbl { fill:#eaf7ea; stroke:#3d8b3d; stroke-width:1; }
+        .mt { font:12px 'Yu Gothic UI', Meiryo, sans-serif; fill:#111; }
+        .mh { font:13px 'Yu Gothic UI', Meiryo, sans-serif; fill:#111; font-weight:700; }
+      </style>
+    </defs>
+
+    <rect class="mframe" x="20" y="20" width="450" height="320" rx="10"/>
+    <text class="mh" x="36" y="46">ROM 側（Map実値）</text>
+    <rect class="mrom" x="36" y="62" width="418" height="64" rx="6"/>
+    <text class="mt" x="50" y="86">RESET      : 0x00000000 - 0x000001F7</text>
+    <text class="mt" x="50" y="106">EIINTTBL   : 0x00000200 - 0x00000797（_INT_Vectors）</text>
+
+    <rect class="mrom" x="36" y="136" width="418" height="60" rx="6"/>
+    <text class="mt" x="50" y="160">.text       : 0x00008040 - 0x00008E59</text>
+    <text class="mt" x="50" y="180">_ICU_EI / _TraptHandler_EI / _ICU_HandleInterrupt を含む</text>
+
+    <rect class="mtbl" x="36" y="206" width="418" height="64" rx="6"/>
+    <text class="mt" x="50" y="230">.data.R     : 0xFEDE8000 - 0xFEDE8043</text>
+    <text class="mt" x="50" y="250">s_ostmIrqHandler @ 0xFEDE8000 / s_taudIrqHandler @ 0xFEDE8004</text>
+
+    <rect class="mframe" x="500" y="20" width="460" height="320" rx="10"/>
+    <text class="mh" x="516" y="46">RAM 側（Map実値）</text>
+    <rect class="mram" x="516" y="62" width="428" height="74" rx="6"/>
+    <text class="mt" x="530" y="86">.bss         : 0xFEDE8044 - 0xFEDE867B</text>
+    <text class="mt" x="530" y="106">ICU_Callback : 0xFEDE8080 - 0xFEDE8617</text>
+    <text class="mt" x="530" y="126">（ICU_SetCallback で更新される実体）</text>
+
+    <rect class="mram" x="516" y="146" width="428" height="84" rx="6"/>
+    <text class="mt" x="530" y="170">s_ostmInstance : 0xFEDE8638 - 0xFEDE863B</text>
+    <text class="mt" x="530" y="190">s_taudInstance : 0xFEDE863C - 0xFEDE867B</text>
+    <text class="mt" x="530" y="210">各 instance が user callback ポインタを保持</text>
+
+    <rect class="mram" x="516" y="240" width="428" height="78" rx="6"/>
+    <text class="mt" x="530" y="264">stack.bss    : 0xFEDE867C - 0xFEDE967B</text>
+    <text class="mt" x="530" y="284">_stacktop     : 0xFEDE967C</text>
+    <text class="mt" x="530" y="304">（割込み処理時のスタック利用領域）</text>
+  </svg>
+  <p>根拠: <code>build/Minepyon.map</code> の SECTION/SYMBOL一覧（ビルド時刻 2026-02-15）。</p>
+</body>
+</html>

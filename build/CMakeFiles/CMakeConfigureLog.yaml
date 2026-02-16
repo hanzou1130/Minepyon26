@@ -1,0 +1,1792 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:205 (message)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      The system is: Windows - 10.0.26200 - AMD64
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: CMAKE_C_COMPILER-NOTFOUND 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      no such file or directory
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: CMAKE_C_COMPILER-NOTFOUND 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      no such file or directory
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: CMAKE_C_COMPILER-NOTFOUND 
+      Build flags: 
+      Id flags: -Aa 
+      
+      The output was:
+      no such file or directory
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: CMAKE_C_COMPILER-NOTFOUND 
+      Build flags: 
+      Id flags: -D__CLASSIC_C__ 
+      
+      The output was:
+      no such file or directory
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: CMAKE_C_COMPILER-NOTFOUND 
+      Build flags: 
+      Id flags: --target=arm-arm-none-eabi;-mcpu=cortex-m3 
+      
+      The output was:
+      no such file or directory
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: CMAKE_C_COMPILER-NOTFOUND 
+      Build flags: 
+      Id flags: -c;-I__does_not_exist__ 
+      
+      The output was:
+      no such file or directory
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: CMAKE_C_COMPILER-NOTFOUND 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      no such file or directory
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: CMAKE_C_COMPILER-NOTFOUND 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      no such file or directory
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: CMAKE_C_COMPILER-NOTFOUND 
+      Build flags: 
+      Id flags: -Aa 
+      
+      The output was:
+      no such file or directory
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: CMAKE_C_COMPILER-NOTFOUND 
+      Build flags: 
+      Id flags: -D__CLASSIC_C__ 
+      
+      The output was:
+      no such file or directory
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: CMAKE_C_COMPILER-NOTFOUND 
+      Build flags: 
+      Id flags: --target=arm-arm-none-eabi;-mcpu=cortex-m3 
+      
+      The output was:
+      no such file or directory
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: CMAKE_C_COMPILER-NOTFOUND 
+      Build flags: 
+      Id flags: -c;-I__does_not_exist__ 
+      
+      The output was:
+      no such file or directory
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is GNU using "--version" did not match "(GNU assembler)|(GCC)|(Free Software Foundation)":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is AppleClang using "--version" did not match "(Apple (clang|LLVM) version)":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is Clang using "--version" did not match "(clang version)":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is ARMClang using "--version" did not match "armclang":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is OrangeC using "--version" did not match "occ \\(OrangeC\\) Version":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is HP using "-V" did not match "HP C":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is Intel using "--version" did not match "(ICC)":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is IntelLLVM using "--version" did not match "(Intel[^
+      ]+oneAPI)":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is SunPro using "-V" did not match "Sun C":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is XL using "-qversion" did not match "XL C":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is MSVC using "-?" did not match "Microsoft":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is TI using "-h" did not match "Texas Instruments":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is TIClang using "--version" did not match "(TI (.*) Clang Compiler)":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is IAR using "" did not match "IAR Assembler":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is ARMCC using "" did not match "(ARM Compiler)|(ARM Assembler)|(Arm Compiler)":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is NASM using "-v" did not match "(NASM version)":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is YASM using "--version" did not match "(yasm)":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is ADSP using "-version" did not match "Analog Devices":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is QCC using "-V" did not match "gcc_nto":
+...
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+      
+      W0561120:Section address is not assigned to ".text"
+      W0561120:Section address is not assigned to ".data"
+      W0561120:Section address is not assigned to ".const"
+      
+      Renesas Optimizing Linker Completed
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.abs"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.abs
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -Aa 
+      
+      The output was:
+      -1
+      E0511108:"-Aa"は認識されないオプションです。
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -D__CLASSIC_C__ 
+      
+      The output was:
+      0
+      
+      W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+      
+      W0561120:Section address is not assigned to ".text"
+      W0561120:Section address is not assigned to ".data"
+      W0561120:Section address is not assigned to ".const"
+      
+      Renesas Optimizing Linker Completed
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.abs"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.abs
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: --target=arm-arm-none-eabi;-mcpu=cortex-m3 
+      
+      The output was:
+      -1
+      E0511108:"--target"は認識されないオプションです。
+      E0511113:"-Xcpu"オプションに指定された引数が不正です。
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -c;-I__does_not_exist__ 
+      
+      The output was:
+      0
+      W0511106:"-I"オプションで指定されたフォルダ "__does_not_exist__" が見つかりません。
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+      
+      W0561120:Section address is not assigned to ".text"
+      W0561120:Section address is not assigned to ".data"
+      W0561120:Section address is not assigned to ".const"
+      
+      Renesas Optimizing Linker Completed
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.abs"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.abs
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -Aa 
+      
+      The output was:
+      -1
+      E0511108:"-Aa"は認識されないオプションです。
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -D__CLASSIC_C__ 
+      
+      The output was:
+      0
+      
+      W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+      
+      W0561120:Section address is not assigned to ".text"
+      W0561120:Section address is not assigned to ".data"
+      W0561120:Section address is not assigned to ".const"
+      
+      Renesas Optimizing Linker Completed
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.abs"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.abs
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: --target=arm-arm-none-eabi;-mcpu=cortex-m3 
+      
+      The output was:
+      -1
+      E0511108:"--target"は認識されないオプションです。
+      E0511113:"-Xcpu"オプションに指定された引数が不正です。
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -c;-I__does_not_exist__ 
+      
+      The output was:
+      0
+      W0511106:"-I"オプションで指定されたフォルダ "__does_not_exist__" が見つかりません。
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:86 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the C compiler is IAR using "" did not match "IAR .+ Compiler":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:86 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the C compiler is IAR using "" did not match "IAR .+ Compiler":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is GNU using "--version" did not match "(GNU assembler)|(GCC)|(Free Software Foundation)":
+      E0511108:"--version"は認識されないオプションです。
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is AppleClang using "--version" did not match "(Apple (clang|LLVM) version)":
+      E0511108:"--version"は認識されないオプションです。
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is Clang using "--version" did not match "(clang version)":
+      E0511108:"--version"は認識されないオプションです。
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is ARMClang using "--version" did not match "armclang":
+      E0511108:"--version"は認識されないオプションです。
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is OrangeC using "--version" did not match "occ \\(OrangeC\\) Version":
+      E0511108:"--version"は認識されないオプションです。
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is HP using "-V" did not match "HP C":
+      RH850 Family Compiler V2.07.00  [06 Dec 2024]
+      RH850 Family Assembler V2.07.00.03 [19 Nov 2024]
+      Renesas Optimizing Linker W3.07.00  [06 Dec 2024]
+      Copyright (C) 2011, 2024 Renesas Electronics Corporation
+      Copyright (C) 2003-2024 University of Illinois at Urbana-Champaign.
+      All rights reserved.
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is Intel using "--version" did not match "(ICC)":
+      E0511108:"--version"は認識されないオプションです。
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is IntelLLVM using "--version" did not match "(Intel[^
+      ]+oneAPI)":
+      E0511108:"--version"は認識されないオプションです。
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is SunPro using "-V" did not match "Sun C":
+      RH850 Family Compiler V2.07.00  [06 Dec 2024]
+      RH850 Family Assembler V2.07.00.03 [19 Nov 2024]
+      Renesas Optimizing Linker W3.07.00  [06 Dec 2024]
+      Copyright (C) 2011, 2024 Renesas Electronics Corporation
+      Copyright (C) 2003-2024 University of Illinois at Urbana-Champaign.
+      All rights reserved.
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is XL using "-qversion" did not match "XL C":
+      E0511108:"-qversion"は認識されないオプションです。
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is MSVC using "-?" did not match "Microsoft":
+      E0511108:"-?"は認識されないオプションです。
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is TI using "-h" did not match "Texas Instruments":
+      RH850 Family Compiler V2.07.00  [06 Dec 2024]
+      ------------------------------------------------------------------------------
+      -V                     バージョン表示
+      -h                     オプションの説明の表示
+      -ofile                 出力ファイル名の指定
+      -Xobj_path[=path]      コンパイル途中に生成される
+                             オブジェクト・モジュール・ファイルの保存先指定
+      -Xasm_path[=path]      コンパイル途中に生成される
+                             アセンブラ・ソース・ファイルの保存先指定
+      -Xprep_path[=path]     前処理済みファイルの保存先指定
+      -g                     ソース・デバッグ用情報の出力
+      -g_line                最適化時デバッグ情報の強化
+      -Xcommon=series        マイクロコントローラ共通オブジェクト生成の指定
+      -Xcpu=core             cpu コアの指定
+      -P                     前処理のみ実行
+      -S                     アセンブラの前まで実行
+      -c                     リンカの前まで実行
+      -Dname[=def][,name[=def]]...
+                             プリプロセッサ・マクロ／アセンブラ・シンボルの定義
+      -Uname[,name]...       -Dオプションの無効化
+      -Ipath[,path]...       インクルード・ファイルを検索するフォルダの指定
+      -Xpreinclude=file,[file]...
+                             プレインクルードファイルの指定
+      -Xpreprocess=string[,string]
+                             プリプロセス結果の制御
+      -lang=string           言語規格の指定
+      -strict_std            厳密C言語規格指定
+      -Xenum_type=string     enumの型の指定
+      -Xvolatile             外部変数のvolatile 化の指定
+      -Xdbl_size             浮動小数点型の演算精度の指定
+      -Xcheck=comp           C プログラムの互換性をチェック
+      -Xmisra2004=string     MISRA-C:2004 ルールによるソースチェック
+      -Xmisra2012=string     MISRA-C:2012 ルールによるソースチェック
+      -Xignore_files_misra=file[,file]... 
+                             MISRA-Cチェック対象外のファイルを指定
+      -Xcheck_language_extension 
+                             言語拡張により部分抑止されたMISRA-Cルールの有効化
+      -misra_intermodule=file
+                             複数ファイルにまたがるMISRA-C:2012ルールによる
+                             ソースチェック情報の出力先指定
+      -Xuse_fp16[={on|off}]  半精度型使用の指定
+      -Xcharacter_set=code   日本語の文字コードの指定
+      -Olevel                最適化レベルの指定
+      -Oitem[=value][,item[=value]]...
+                             最適化項目の詳細指定
+      -Xintermodule          大域最適化
+      -Xinline_strcpy        strcpy, strcmp, memcpy, memset関数のインライン展開の
+                             指定
+      -Xmerge_string         文字列定数のマージ
+      -Xalias=level          ポインタ指示先型を考慮した最適化の指定
+      -Xmerge_files          複数ファイルを1 つにマージしてコンパイル
+      -Xwhole_program        入力ファイルがプログラム全体であることを仮定して
+                             最適化を実施
+      -library={ function    標準ライブラリ関数のインライン展開抑止
+               | intrinsic } 標準ライブラリ関数のインライン展開指定
+      -goptimize             リンク時最適化用情報の生成
+      -Xpack=num             構造体のパッキング
+      -misalign              ミスアライン・メモリ・アクセスコード生成
+      -Xbit_order=pos        ビットフィールドメンバの並び順指定
+      -Xpass_source          アセンブラ・ソース・ファイルのコメント中へのCソース出力
+      -Xswitch=type          switch文の出力形式の指定
+      -Xreg_mode=mode        レジスタ・モードの指定
+      -Xreserve_r2           r2 レジスタの予約の指定
+      -r4=mode               r4 レジスタの扱いの指定
+      -Xep=mode              ep レジスタの扱い方を指定
+      -Xfloat=type           浮動小数点演算命令生成の制御
+      -Xfxu={on|off}         FXU命令使用の制御
+      -Xcall_jump=num        関数呼び出し命令の指定
+      -Xfar_jump=file[,file]...
+                             far jump出力制御(Cソース・ファイル)
+      -Xdiv                  div／divu命令生成の指定
+      -Xcheck_div_ov         除算時のOVフラグチェックの指定
+      -relaxed_math          厳密でない浮動小数点演算の指定
+      -Xuse_fmaf             積和演算命令生成の指定
+      -use_recipf            recipf命令生成の指定
+      -approximate           近似演算コード生成の指定
+      -Xunordered_cmpf       浮動小数点比較で無効演算例外の検出を指定
+      -Xmulti_level=level    マルチコア用プログラムの生成指定
+      -Xpatch=string         CPU不具合を回避するパッチの適用
+      -Xround=mode           浮動小数点定数の丸めモードの指定
+      -Xalign4[=mode]        分岐先アドレスのアライメントの指定
+      -Xstack_protector      スタック破壊検出コード生成の指定
+      -Xstack_protector_all  スタック破壊検出コード生成の指定
+      -Xsection=string=value データのデフォルトセクションを指定
+      -stuff[=type][,type]...
+                             変数をアライメントに応じたセクションに配置
+      -Xcheck_exclusion_control=file
+                             排他制御チェックの有効化
+      -Xresbank_mode=num     resbank命令の動作モード指定
+      -insert_dbtag_with_label=file,line,label,tagid
+                             指定した位置にローカル・ラベルと DBTAG 命令を挿入
+      -store_reg[=item]      制御レジスタへの書き込み処理の検出、および同期化処理挿入
+      -control_flow_integrity
+                             不正な間接関数呼び出しを検出するコードの生成
+      -pic                   PICコードの生成
+      -pirod                 PIRODコードの生成
+      -pid                   PIDコードの生成
+      -Xcref=path            静的解析情報の出力
+      -Xerror_file=file      エラー・メッセージ・ファイルの出力
+      -Xno_warning={num|num1-num2}[,{num|num1-num2}]...
+                             警告メッセージの個別抑止指定
+      -change_message=error[={num|num1-num2}[,{num|num1-num2}]...]
+                             コンパイラ出力メッセージのレベル変更
+      -Xasm_option=arg1[,arg2]...
+                             アセンブラ・オプションの指定
+      -Xlk_option=arg1[,arg2]...
+                             リンカ・オプションの指定
+      ------------------------------------------------------------------------------
+      @file                  コマンド・ファイルの指定
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is TIClang using "--version" did not match "(TI (.*) Clang Compiler)":
+      E0511108:"--version"は認識されないオプションです。
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is IAR using "" did not match "IAR Assembler":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is ARMCC using "" did not match "(ARM Compiler)|(ARM Assembler)|(Arm Compiler)":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is NASM using "-v" did not match "(NASM version)":
+      RH850 Family Compiler V2.07.00  [06 Dec 2024]
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is YASM using "--version" did not match "(yasm)":
+      E0511108:"--version"は認識されないオプションです。
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is ADSP using "-version" did not match "Analog Devices":
+      E0511108:"-version"は認識されないオプションです。
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineASMCompiler.cmake:135 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is QCC using "-V" did not match "gcc_nto":
+      RH850 Family Compiler V2.07.00  [06 Dec 2024]
+      RH850 Family Assembler V2.07.00.03 [19 Nov 2024]
+      Renesas Optimizing Linker W3.07.00  [06 Dec 2024]
+      Copyright (C) 2011, 2024 Renesas Electronics Corporation
+      Copyright (C) 2003-2024 University of Illinois at Urbana-Champaign.
+      All rights reserved.
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:6 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-hwibbp"
+      binary: "C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-hwibbp"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "C:/Minepyon/cmake"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-hwibbp'
+        
+        Run Build Command(s): c:/Users/baoma/.renesas/platform/ninja-build/ninja.exe -v cmTC_1d350
+        [1/2] C:\\PROGRA~2\\RENESA~1\\CS_~1\\CC\\CC-RH\\V207~1.00\\bin\\ccrh.exe    -o CMakeFiles\\cmTC_1d350.dir\\CMakeCCompilerABI.c.obj -c C:\\Users\\baoma\\.renesas\\platform\\cmake\\3.31.8\\cmake-3.31.8-windows-x86_64\\share\\cmake-3.31\\Modules\\CMakeCCompilerABI.c
+        FAILED: [code=4294967295] CMakeFiles/cmTC_1d350.dir/CMakeCCompilerABI.c.obj 
+        C:\\PROGRA~2\\RENESA~1\\CS_~1\\CC\\CC-RH\\V207~1.00\\bin\\ccrh.exe    -o CMakeFiles\\cmTC_1d350.dir\\CMakeCCompilerABI.c.obj -c C:\\Users\\baoma\\.renesas\\platform\\cmake\\3.31.8\\cmake-3.31.8-windows-x86_64\\share\\cmake-3.31\\Modules\\CMakeCCompilerABI.c
+        E0511110:"-o"オプションに引数を指定してください。
+        E0511134:指定された入力ファイル "CMakeFiles\\cmTC_1d350.dir\\CMakeCCompilerABI.c.obj" が見つかりません。
+        ninja: build stopped: subcommand failed.
+        
+      exitCode: -1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:56 (try_compile)"
+      - "CMakeLists.txt:6 (project)"
+    checks:
+      - "Check for working C compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe"
+    directories:
+      source: "C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-a7xd7q"
+      binary: "C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-a7xd7q"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "C:/Minepyon/cmake"
+    buildResult:
+      variable: "CMAKE_C_COMPILER_WORKS"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-a7xd7q'
+        
+        Run Build Command(s): c:/Users/baoma/.renesas/platform/ninja-build/ninja.exe -v cmTC_22f42
+        [1/2] C:\\PROGRA~2\\RENESA~1\\CS_~1\\CC\\CC-RH\\V207~1.00\\bin\\ccrh.exe    -o CMakeFiles\\cmTC_22f42.dir\\testCCompiler.c.obj -c C:\\Minepyon\\build\\CMakeFiles\\CMakeScratch\\TryCompile-a7xd7q\\testCCompiler.c
+        FAILED: [code=4294967295] CMakeFiles/cmTC_22f42.dir/testCCompiler.c.obj 
+        C:\\PROGRA~2\\RENESA~1\\CS_~1\\CC\\CC-RH\\V207~1.00\\bin\\ccrh.exe    -o CMakeFiles\\cmTC_22f42.dir\\testCCompiler.c.obj -c C:\\Minepyon\\build\\CMakeFiles\\CMakeScratch\\TryCompile-a7xd7q\\testCCompiler.c
+        E0511110:"-o"オプションに引数を指定してください。
+        E0511134:指定された入力ファイル "CMakeFiles\\cmTC_22f42.dir\\testCCompiler.c.obj" が見つかりません。
+        ninja: build stopped: subcommand failed.
+        
+      exitCode: -1
+...
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+      
+      W0561120:Section address is not assigned to ".text"
+      W0561120:Section address is not assigned to ".data"
+      W0561120:Section address is not assigned to ".const"
+      
+      Renesas Optimizing Linker Completed
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.abs"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.abs
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -Aa 
+      
+      The output was:
+      -1
+      E0511108:"-Aa"は認識されないオプションです。
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -D__CLASSIC_C__ 
+      
+      The output was:
+      0
+      
+      W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+      
+      W0561120:Section address is not assigned to ".text"
+      W0561120:Section address is not assigned to ".data"
+      W0561120:Section address is not assigned to ".const"
+      
+      Renesas Optimizing Linker Completed
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.abs"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.abs
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: --target=arm-arm-none-eabi;-mcpu=cortex-m3 
+      
+      The output was:
+      -1
+      E0511108:"--target"は認識されないオプションです。
+      E0511113:"-Xcpu"オプションに指定された引数が不正です。
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -c;-I__does_not_exist__ 
+      
+      The output was:
+      0
+      W0511106:"-I"オプションで指定されたフォルダ "__does_not_exist__" が見つかりません。
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+      
+      W0561120:Section address is not assigned to ".text"
+      W0561120:Section address is not assigned to ".data"
+      W0561120:Section address is not assigned to ".const"
+      
+      Renesas Optimizing Linker Completed
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.abs"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.abs
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -Aa 
+      
+      The output was:
+      -1
+      E0511108:"-Aa"は認識されないオプションです。
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -D__CLASSIC_C__ 
+      
+      The output was:
+      0
+      
+      W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+      
+      W0561120:Section address is not assigned to ".text"
+      W0561120:Section address is not assigned to ".data"
+      W0561120:Section address is not assigned to ".const"
+      
+      Renesas Optimizing Linker Completed
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.abs"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.abs
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: --target=arm-arm-none-eabi;-mcpu=cortex-m3 
+      
+      The output was:
+      -1
+      E0511108:"--target"は認識されないオプションです。
+      E0511113:"-Xcpu"オプションに指定された引数が不正です。
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -c;-I__does_not_exist__ 
+      
+      The output was:
+      0
+      W0511106:"-I"オプションで指定されたフォルダ "__does_not_exist__" が見つかりません。
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:86 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the C compiler is IAR using "" did not match "IAR .+ Compiler":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:86 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the C compiler is IAR using "" did not match "IAR .+ Compiler":
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:6 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-0w203k"
+      binary: "C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-0w203k"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "C:/Minepyon/cmake"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-0w203k'
+        
+        Run Build Command(s): c:/Users/baoma/.renesas/platform/ninja-build/ninja.exe -v cmTC_5710a
+        [1/2] C:\\PROGRA~2\\RENESA~1\\CS_~1\\CC\\CC-RH\\V207~1.00\\bin\\ccrh.exe    -o CMakeFiles\\cmTC_5710a.dir\\CMakeCCompilerABI.c.obj -c C:\\Users\\baoma\\.renesas\\platform\\cmake\\3.31.8\\cmake-3.31.8-windows-x86_64\\share\\cmake-3.31\\Modules\\CMakeCCompilerABI.c
+        FAILED: [code=4294967295] CMakeFiles/cmTC_5710a.dir/CMakeCCompilerABI.c.obj 
+        C:\\PROGRA~2\\RENESA~1\\CS_~1\\CC\\CC-RH\\V207~1.00\\bin\\ccrh.exe    -o CMakeFiles\\cmTC_5710a.dir\\CMakeCCompilerABI.c.obj -c C:\\Users\\baoma\\.renesas\\platform\\cmake\\3.31.8\\cmake-3.31.8-windows-x86_64\\share\\cmake-3.31\\Modules\\CMakeCCompilerABI.c
+        E0511110:"-o"オプションに引数を指定してください。
+        E0511134:指定された入力ファイル "CMakeFiles\\cmTC_5710a.dir\\CMakeCCompilerABI.c.obj" が見つかりません。
+        ninja: build stopped: subcommand failed.
+        
+      exitCode: -1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:56 (try_compile)"
+      - "CMakeLists.txt:6 (project)"
+    checks:
+      - "Check for working C compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe"
+    directories:
+      source: "C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-bd82u4"
+      binary: "C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-bd82u4"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "C:/Minepyon/cmake"
+    buildResult:
+      variable: "CMAKE_C_COMPILER_WORKS"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-bd82u4'
+        
+        Run Build Command(s): c:/Users/baoma/.renesas/platform/ninja-build/ninja.exe -v cmTC_b6532
+        [1/2] C:\\PROGRA~2\\RENESA~1\\CS_~1\\CC\\CC-RH\\V207~1.00\\bin\\ccrh.exe    -o CMakeFiles\\cmTC_b6532.dir\\testCCompiler.c.obj -c C:\\Minepyon\\build\\CMakeFiles\\CMakeScratch\\TryCompile-bd82u4\\testCCompiler.c
+        FAILED: [code=4294967295] CMakeFiles/cmTC_b6532.dir/testCCompiler.c.obj 
+        C:\\PROGRA~2\\RENESA~1\\CS_~1\\CC\\CC-RH\\V207~1.00\\bin\\ccrh.exe    -o CMakeFiles\\cmTC_b6532.dir\\testCCompiler.c.obj -c C:\\Minepyon\\build\\CMakeFiles\\CMakeScratch\\TryCompile-bd82u4\\testCCompiler.c
+        E0511110:"-o"オプションに引数を指定してください。
+        E0511134:指定された入力ファイル "CMakeFiles\\cmTC_b6532.dir\\testCCompiler.c.obj" が見つかりません。
+        ninja: build stopped: subcommand failed.
+        
+      exitCode: -1
+...
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+      
+      W0561120:Section address is not assigned to ".text"
+      W0561120:Section address is not assigned to ".data"
+      W0561120:Section address is not assigned to ".const"
+      
+      Renesas Optimizing Linker Completed
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.abs"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.abs
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -Aa 
+      
+      The output was:
+      -1
+      E0511108:"-Aa"は認識されないオプションです。
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -D__CLASSIC_C__ 
+      
+      The output was:
+      0
+      
+      W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+      
+      W0561120:Section address is not assigned to ".text"
+      W0561120:Section address is not assigned to ".data"
+      W0561120:Section address is not assigned to ".const"
+      
+      Renesas Optimizing Linker Completed
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.abs"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.abs
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: --target=arm-arm-none-eabi;-mcpu=cortex-m3 
+      
+      The output was:
+      -1
+      E0511108:"--target"は認識されないオプションです。
+      E0511113:"-Xcpu"オプションに指定された引数が不正です。
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -c;-I__does_not_exist__ 
+      
+      The output was:
+      0
+      W0511106:"-I"オプションで指定されたフォルダ "__does_not_exist__" が見つかりません。
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+      
+      W0561120:Section address is not assigned to ".text"
+      W0561120:Section address is not assigned to ".data"
+      W0561120:Section address is not assigned to ".const"
+      
+      Renesas Optimizing Linker Completed
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.abs"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.abs
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -Aa 
+      
+      The output was:
+      -1
+      E0511108:"-Aa"は認識されないオプションです。
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -D__CLASSIC_C__ 
+      
+      The output was:
+      0
+      
+      W0561017:Paid license of CC-RH V2 is not found, and the evaluation period has expired. Please consider purchasing the product.
+      
+      W0561120:Section address is not assigned to ".text"
+      W0561120:Section address is not assigned to ".data"
+      W0561120:Section address is not assigned to ".const"
+      
+      Renesas Optimizing Linker Completed
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.abs"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.abs
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: --target=arm-arm-none-eabi;-mcpu=cortex-m3 
+      
+      The output was:
+      -1
+      E0511108:"--target"は認識されないオプションです。
+      E0511113:"-Xcpu"オプションに指定された引数が不正です。
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe 
+      Build flags: 
+      Id flags: -c;-I__does_not_exist__ 
+      
+      The output was:
+      0
+      W0511106:"-I"オプションで指定されたフォルダ "__does_not_exist__" が見つかりません。
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.obj"
+      
+      The C compiler identification could not be found in:
+        C:/Minepyon/build/CMakeFiles/3.31.8/CompilerIdC/CMakeCCompilerId.obj
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:86 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the C compiler is IAR using "" did not match "IAR .+ Compiler":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:1251 (message)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:86 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the C compiler is IAR using "" did not match "IAR .+ Compiler":
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "C:/Users/baoma/.renesas/platform/cmake/3.31.8/cmake-3.31.8-windows-x86_64/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:6 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-mo02nm"
+      binary: "C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-mo02nm"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "C:/Minepyon/cmake"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Minepyon/build/CMakeFiles/CMakeScratch/TryCompile-mo02nm'
+        
+        Run Build Command(s): c:/Users/baoma/.renesas/platform/ninja-build/ninja.exe -v cmTC_119fb
+        [1/2] C:\\PROGRA~2\\RENESA~1\\CS_~1\\CC\\CC-RH\\V207~1.00\\bin\\ccrh.exe    -o CMakeFiles\\cmTC_119fb.dir\\CMakeCCompilerABI.c.obj -c C:\\Users\\baoma\\.renesas\\platform\\cmake\\3.31.8\\cmake-3.31.8-windows-x86_64\\share\\cmake-3.31\\Modules\\CMakeCCompilerABI.c
+        FAILED: [code=4294967295] CMakeFiles/cmTC_119fb.dir/CMakeCCompilerABI.c.obj 
+        C:\\PROGRA~2\\RENESA~1\\CS_~1\\CC\\CC-RH\\V207~1.00\\bin\\ccrh.exe    -o CMakeFiles\\cmTC_119fb.dir\\CMakeCCompilerABI.c.obj -c C:\\Users\\baoma\\.renesas\\platform\\cmake\\3.31.8\\cmake-3.31.8-windows-x86_64\\share\\cmake-3.31\\Modules\\CMakeCCompilerABI.c
+        E0511110:"-o"オプションに引数を指定してください。
+        E0511134:指定された入力ファイル "CMakeFiles\\cmTC_119fb.dir\\CMakeCCompilerABI.c.obj" が見つかりません。
+        ninja: build stopped: subcommand failed.
+        
+      exitCode: -1
+...

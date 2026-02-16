@@ -1,0 +1,55 @@
+{
+  "cmake.configureSettings": {
+    "CMAKE_TOOLCHAIN_FILE": "${workspaceFolder}/cmake/cross.cmake",
+    "CMAKE_TOOLS_FOLDER": "${command:renesas.utilities.folder}/tools",
+    "CMAKE_MAKE_PROGRAM": "c:/Users/baoma/.renesas/platform/ninja-build/ninja.exe",
+    "CMAKE_C_COMPILER": "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe",
+    "CMAKE_ASM_COMPILER": "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe",
+    "CMAKE_BUILD_TYPE": "Debug",
+    "CMAKE_EXPORT_COMPILE_COMMANDS": true
+  },
+  "cmake.sourceDirectory": "${workspaceFolder}",
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "cmake.preferredGenerators": [
+    "Ninja",
+    "MinGW Makefiles",
+    "Unix Makefiles"
+  ],
+  "cmake.generator": "Ninja",
+  "cmake.configureOnOpen": true,
+  "C_Cpp.intelliSenseEngine": "Disabled",
+  "C_Cpp.intelliSenseEngineFallback": "enabled",
+  "C_Cpp.errorSquiggles": "disabled",
+  "C_Cpp.default.compilerArgs": [
+    "-m32"
+  ],
+  "C_Cpp.default.compilerPath": "",
+  "C_Cpp.default.systemIncludePath": [
+    "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/inc",
+    "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/../inc"
+  ],
+  "C_Cpp.default.includePath": [
+    "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/inc",
+    "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/../inc",
+    "${workspaceFolder}/src",
+    "${workspaceFolder}/src/MCAL",
+    "${workspaceFolder}/src/**"
+  ],
+  "C_Cpp.default.browse.path": [
+    "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/inc",
+    "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/../inc",
+    "${workspaceFolder}/src",
+    "${workspaceFolder}/src/MCAL"
+  ],
+  "C_Cpp.default.cStandard": "c99",
+  "C_Cpp.default.cppStandard": "c++17",
+  "files.associations": {
+    "*.h": "c"
+  },
+  "C_Cpp.default.intelliSenseMode": "windows-clang-x64",
+  "files.encoding": "utf8",
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.env.windows": {
+    "LANG": "ja_JP.UTF-8"
+  }
+}

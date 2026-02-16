@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RH850 EIINTTBL メカニズム解説</title>
+  <style>
+    body { font-family: "Yu Gothic UI", "Meiryo", sans-serif; line-height: 1.65; margin: 24px; color: #222; }
+    h1, h2, h3 { margin-top: 1.2em; }
+    code, pre { font-family: Consolas, "Courier New", monospace; }
+    pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 12px; overflow-x: auto; }
+    .box { border: 1px solid #d0d7de; border-radius: 6px; padding: 12px; background: #fbfbfc; }
+    .note { font-size: 0.95em; color: #444; }
+  </style>
+</head>
+<body>
+  <h1>RH850 EIINTTBL メカニズム解説</h1>
+  <p>対象コード: <code>src/MCAL/boot.asm</code>（<code>.section "EIINTTBL"</code> ～ <code>_ICU_EI</code>）</p>
+
+  <h2>1. 何をしているコードか</h2>
+  <div class="box">
+    <p>この実装は、<strong>EI割込みをテーブル参照方式</strong>で受け、すべてのEIチャネルを一旦 <code>_ICU_EI</code> に集約してから、
+       <code>_ICU_HandleInterrupt(channel)</code> にチャネル番号を渡す構成です。</p>
+    <ul>
+      <li><code>EIINTTBL</code> セクションに EIチャネル数分のエントリを生成</li>
+      <li>各エントリは同一ハンドラ <code>_ICU_EI</code> を指す</li>
+      <li><code>_ICU_EI</code> で例外要因レジスタからチャネル番号を抽出</li>
+      <li><code>_ICU_HandleInterrupt</code> に渡して C 側のコールバックディスパッチへ接続</li>
+    </ul>
+  </div>
+
+  <h2>2. 対象アセンブリ</h2>
+  <pre><code>.section "EIINTTBL", const
+.align 512
+
+_INT_Vectors:
+  .rept EI_CHANNEL_COUNT
+  .dw   #_ICU_EI ; INTn
+  .endm
+
+.section ".text", text
+.align 2
+_TraptHandler:
+  br _TraptHandler
+
+_TraptHandler_EI:
+  br _TraptHandler_EI
+
+_ICU_EI:
+  stsr 13, r6, 0
+  andi 0x01FF, r6, r6
+  jarl _ICU_HandleInterrupt, lp
+  eiret</code></pre>
+
+  <h2>3. 命令ごとの意味</h2>
+  <h3>3.1 EIベクタテーブル生成</h3>
+  <ul>
+    <li><code>.section "EIINTTBL", const</code>: EIベクタテーブル用のセクションを定義</li>
+    <li><code>.align 512</code>: 512バイト境界に整列（INTBPテーブル参照で要求される整列要件に対応）</li>
+    <li><code>.rept EI_CHANNEL_COUNT</code>: チャネル数分だけ繰り返しエントリ作成</li>
+    <li><code>.dw #_ICU_EI</code>: 各エントリを <code>_ICU_EI</code> のアドレスにする</li>
+  </ul>
+
+  <h3>3.2 共通EIハンドラ</h3>
+  <ul>
+    <li><code>stsr 13, r6, 0</code>: 例外情報レジスタ（EI要因番号を含む）を <code>r6</code> に読み出し</li>
+    <li><code>andi 0x01FF, r6, r6</code>: 下位9bitを取り出してチャネル番号化（0～511）</li>
+    <li><code>jarl _ICU_HandleInterrupt, lp</code>: C関数へ分岐（戻り先は <code>lp</code>）</li>
+    <li><code>eiret</code>: EI例外から復帰</li>
+  </ul>
+
+  <h2>4. 処理フロー図</h2>
+  <svg width="980" height="260" viewBox="0 0 980 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EIINTTBL flow">
+    <defs>
+      <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+        <path d="M0,0 L10,4 L0,8 z" fill="#555" />
+      </marker>
+      <style>
+        .n { fill:#f8f9fb; stroke:#666; stroke-width:1; }
+        .boot { fill:#fff2df; stroke:#c27a1a; }
+        .c { fill:#eaf7ea; stroke:#3d8b3d; }
+        .t { font:12px 'Yu Gothic UI', Meiryo, sans-serif; fill:#111; }
+        .m { font:10px 'Yu Gothic UI', Meiryo, sans-serif; fill:#444; }
+        .a { stroke:#555; stroke-width:1.4; fill:none; marker-end:url(#arr); }
+      </style>
+    </defs>
+
+    <text class="m" x="24" y="24">boot.asm</text>
+    <rect class="n boot" x="20" y="30" width="220" height="40" rx="6"/>
+    <text class="t" x="34" y="54">EIINTTBL[n] = #_ICU_EI</text>
+
+    <text class="m" x="274" y="24">CPU</text>
+    <rect class="n" x="270" y="30" width="190" height="40" rx="6"/>
+    <text class="t" x="288" y="54">EI割込み発生 (INTn)</text>
+
+    <text class="m" x="490" y="24">boot.asm</text>
+    <rect class="n boot" x="486" y="30" width="210" height="40" rx="6"/>
+    <text class="t" x="504" y="54">_ICU_EI に分岐</text>
+
+    <text class="m" x="724" y="24">boot.asm</text>
+    <rect class="n boot" x="720" y="30" width="230" height="40" rx="6"/>
+    <text class="t" x="736" y="54">stsr/andi で channel 抽出</text>
+
+    <text class="m" x="720" y="104">ICU.c</text>
+    <rect class="n c" x="720" y="110" width="230" height="40" rx="6"/>
+    <text class="t" x="734" y="134">ICU_HandleInterrupt(channel)</text>
+
+    <text class="m" x="486" y="184">ICU.c + TAUD/OSTM</text>
+    <rect class="n c" x="486" y="190" width="464" height="40" rx="6"/>
+    <text class="t" x="500" y="214">ICU_Callback[channel]() → s_taudIrqHandler / s_ostmIrqHandler → user callback</text>
+
+    <path class="a" d="M240,50 L270,50"/>
+    <path class="a" d="M460,50 L486,50"/>
+    <path class="a" d="M696,50 L720,50"/>
+    <path class="a" d="M835,70 L835,110"/>
+    <path class="a" d="M835,150 L835,190"/>
+  </svg>
+
+  <h2>5. 重要ポイント</h2>
+  <div class="box">
+    <ul>
+      <li><strong>ベクタ数</strong>: <code>EI_CHANNEL_COUNT = 358</code> なので、EIINTTBLには358エントリが生成される</li>
+      <li><strong>集約設計</strong>: すべて <code>_ICU_EI</code> に集めることで、チャネル抽出と分配ロジックを一元化できる</li>
+      <li><strong>C側分配</strong>: 実際の機能分岐は <code>ICU_HandleInterrupt(channel)</code> と callback テーブルで実施する</li>
+      <li><strong>テーブル参照方式</strong>: <code>__start</code> 内の <code>_set_table_reference_method</code> で <code>INTBP</code> 設定と対象チャネルのテーブル方式有効化を行う</li>
+    </ul>
+  </div>
+
+  <h2>6. デバッグ時の見方</h2>
+  <ul>
+    <li><code>_ICU_EI</code> で <code>r6</code> の値（mask後）を見ると割込みチャネル番号を確認できる</li>
+    <li><code>ICU_HandleInterrupt</code> 入口の引数 <code>channel</code> が期待値か確認する</li>
+    <li><code>ICU_Callback[channel]</code> が <code>NULL</code> でないことを確認する</li>
+    <li>その先の <code>TAUD_HandleInterrupt</code> / <code>OSTM_HandleInterrupt</code> へ到達することを追跡する</li>
+  </ul>
+
+  <h2>7. 実ビルド結果との対応（Minepyon.map）</h2>
+  <div class="box">
+    <ul>
+      <li><strong>EIINTTBLセクション</strong>: <code>0x00000200 - 0x00000797</code>（サイズ <code>0x598</code>）</li>
+      <li><strong>_INT_Vectors</strong>: <code>0x00000200</code>（EIテーブル先頭）</li>
+      <li><strong>_ICU_EI</strong>: <code>0x00008A04</code>（共通EIハンドラ本体）</li>
+      <li><strong>_ICU_HandleInterrupt</strong>: <code>0x0000827E</code>（C側ディスパッチ）</li>
+    </ul>
+  </div>
+
+  <h3>7.1 エントリサイズの読み方</h3>
+  <ul>
+    <li><code>EI_CHANNEL_COUNT = 358</code></li>
+    <li><code>.dw</code> は1エントリ4バイトとして配置されるため、<code>358 × 4 = 1432 (0x598)</code></li>
+    <li>このため、map上の <code>EIINTTBL</code> サイズ <code>0x598</code> と一致する</li>
+  </ul>
+
+  <h3>7.2 実配置フロー（アドレス付き）</h3>
+  <svg width="980" height="210" viewBox="0 0 980 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Addressed EIINT flow">
+    <defs>
+      <marker id="arr2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+        <path d="M0,0 L10,4 L0,8 z" fill="#555" />
+      </marker>
+      <style>
+        .n2 { fill:#f8f9fb; stroke:#666; stroke-width:1; }
+        .boot2 { fill:#fff2df; stroke:#c27a1a; }
+        .icu2 { fill:#eaf7ea; stroke:#3d8b3d; }
+        .t2 { font:12px 'Yu Gothic UI', Meiryo, sans-serif; fill:#111; }
+        .a2 { stroke:#555; stroke-width:1.4; fill:none; marker-end:url(#arr2); }
+      </style>
+    </defs>
+
+    <rect class="n2 boot2" x="20" y="30" width="240" height="54" rx="6"/>
+    <text class="t2" x="34" y="52">_INT_Vectors @ 0x00000200</text>
+    <text class="t2" x="34" y="72">EIINTTBL[0..357] = #_ICU_EI</text>
+
+    <rect class="n2 boot2" x="300" y="30" width="220" height="54" rx="6"/>
+    <text class="t2" x="314" y="52">_ICU_EI @ 0x00008A04</text>
+    <text class="t2" x="314" y="72">stsr/andi で channel抽出</text>
+
+    <rect class="n2 icu2" x="560" y="30" width="260" height="54" rx="6"/>
+    <text class="t2" x="574" y="52">_ICU_HandleInterrupt</text>
+    <text class="t2" x="574" y="72">@ 0x0000827E (ICU.c)</text>
+
+    <rect class="n2 icu2" x="300" y="126" width="520" height="54" rx="6"/>
+    <text class="t2" x="314" y="148">ICU_Callback[channel]() → TAUD/OSTM irq handler → user callback</text>
+    <text class="t2" x="314" y="168">（callback table は RAM 上の .bss に配置）</text>
+
+    <path class="a2" d="M260,57 L300,57"/>
+    <path class="a2" d="M520,57 L560,57"/>
+    <path class="a2" d="M690,84 L690,126"/>
+  </svg>
+
+  <p class="note">注: レジスタ番号やテーブル方式の詳細仕様はRH850ハードウェアマニュアルに準拠します。本書は現行ソース実装の読解に焦点を当てています。</p>
+</body>
+</html>

@@ -1,0 +1,435 @@
+{
+	"artifacts" : 
+	[
+		{
+			"path" : "Minepyon.exe"
+		},
+		{
+			"path" : "Minepyon.pdb"
+		}
+	],
+	"backtrace" : 3,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_executable",
+			"include",
+			"target_include_directories"
+		],
+		"files" : 
+		[
+			"cmake/GeneratedSrc.cmake",
+			"CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 13,
+				"parent" : 0
+			},
+			{
+				"file" : 0,
+				"parent" : 1
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 17,
+				"parent" : 2
+			},
+			{
+				"command" : 2,
+				"file" : 0,
+				"line" : 54,
+				"parent" : 2
+			}
+		]
+	},
+	"compileGroups" : 
+	[
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "  -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/Platform"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/IOD"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/PORT"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/CGC"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/TMR"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/I2C"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/TAUD"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/ICU"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/OSTM"
+				}
+			],
+			"language" : "C",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				3,
+				5,
+				8,
+				10,
+				12,
+				14,
+				16,
+				18,
+				20,
+				22,
+				24,
+				28
+			]
+		},
+		{
+			"compileCommandFragments" : 
+			[
+				{
+					"fragment" : "  -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -g_line"
+				}
+			],
+			"includes" : 
+			[
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/Platform"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/IOD"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/PORT"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/CGC"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/TMR"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/I2C"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/TAUD"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/ICU"
+				},
+				{
+					"backtrace" : 4,
+					"path" : "C:/Minepyon/src/MCAL/OSTM"
+				}
+			],
+			"language" : "ASM",
+			"sourceIndexes" : 
+			[
+				26,
+				27
+			]
+		}
+	],
+	"id" : "Minepyon::@6890427a1f51a3e7e1df",
+	"link" : 
+	{
+		"commandFragments" : 
+		[
+			{
+				"fragment" : "-c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "-form=absolute -output=Minepyon.abs -list -start=RESET,EIINTTBL/0,.const,.INIT_DSEC.const,.INIT_BSEC.const,.text,.data/08000,.data.R,.bss,.stack.bss/0FEDE8000  -rom=.data=.data.R -nologo -nomessage -show=symbol -debug",
+				"role" : "flags"
+			}
+		],
+		"language" : "C"
+	},
+	"name" : "Minepyon",
+	"nameOnDisk" : "Minepyon.exe",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "Source Files",
+			"sourceIndexes" : 
+			[
+				0,
+				1,
+				3,
+				5,
+				8,
+				10,
+				12,
+				14,
+				16,
+				18,
+				20,
+				22,
+				24,
+				28
+			]
+		},
+		{
+			"name" : "Header Files",
+			"sourceIndexes" : 
+			[
+				2,
+				4,
+				6,
+				7,
+				9,
+				11,
+				13,
+				15,
+				17,
+				19,
+				21,
+				23,
+				25,
+				29
+			]
+		},
+		{
+			"name" : "",
+			"sourceIndexes" : 
+			[
+				26,
+				27
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/APP/main.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/IOD/I2C_CharDisplay.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/IOD/I2C_CharDisplay.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/MCAL/CGC/CGC.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/MCAL/CGC/CGC.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/MCAL/I2C/I2C.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/MCAL/I2C/I2C.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/MCAL/I2C/I2C_Config.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/MCAL/I2C/I2C_RIIC.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/MCAL/I2C/I2C_RIIC.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/MCAL/I2C/I2C_SW.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/MCAL/I2C/I2C_SW.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/MCAL/ICU/ICU.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/MCAL/ICU/ICU.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/MCAL/JTAG/JTAG.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/MCAL/JTAG/JTAG.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/MCAL/MCAL.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/MCAL/MCAL.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/MCAL/OSTM/OSTM.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/MCAL/OSTM/OSTM.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/MCAL/PORT/PORT.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/MCAL/PORT/PORT.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/MCAL/TAUD/TAUD.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/MCAL/TAUD/TAUD.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/MCAL/TMR/TMR.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/MCAL/TMR/TMR.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 1,
+			"path" : "src/MCAL/boot.asm",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 1,
+			"path" : "src/MCAL/cstart.asm",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 3,
+			"compileGroupIndex" : 0,
+			"path" : "src/PLATFORM/Platform.c",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 3,
+			"path" : "src/PLATFORM/Platform.h",
+			"sourceGroupIndex" : 1
+		}
+	],
+	"type" : "EXECUTABLE"
+}

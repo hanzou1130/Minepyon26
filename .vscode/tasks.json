@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Project",
+      "type": "shell",
+      "command": "chcp 932 > $null; cmake --build build --config Debug --target all --parallel 4",
+      "group": "build",
+      "problemMatcher": [
+        "$renesas-cc-build-errors",
+        "$renesas-cc-build-warnings"
+      ]
+    },
+    {
+      "label": "renesas-configure",
+      "type": "renesas-build",
+      "command": "configure",
+      "deviceFamily": "RH850",
+      "toolchain": "cc-rh"
+    },
+    {
+      "label": "cmake-configure",
+      "command": "configure",
+      "type": "cmake",
+      "problemMatcher": [
+        "$renesas-configure",
+        "$renesas-configure-wf"
+      ]
+    },
+    {
+      "label": "cmake-build",
+      "type": "shell",
+      "command": "cmake --build build --config Debug --target clean; cmake --build build --config Debug --parallel 4",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$renesas-cc-build-errors",
+        "$renesas-cc-build-warnings"
+      ]
+    },
+    {
+      "label": "CMake: クリーンしてリビルド",
+      "type": "shell",
+      "command": "cmake --build build --config Debug --target clean; cmake --build build --config Debug --parallel 4",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "problemMatcher": [
+        "$renesas-cc-build-errors",
+        "$renesas-cc-build-warnings"
+      ]
+    }
+  ]
+}

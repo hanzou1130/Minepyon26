@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "renesas-hardware",
+            "request": "launch",
+            "name": "Renesas GDB Hardware Debugging",
+            "program": "${workspaceFolder}/build/Minepyon.abs",
+            "target": {
+                "deviceFamily": "RH850",
+                "device": "R7F701684",
+                "debuggerType": "E2", // Select debuggerType: E1, E2
+                "serverParameters": ["-umFreq=", "16.00","-w", "1", "-usupplyVoltage=","5"]
+            }
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+CompileFlags:
+  CompilationDatabase: build
+  Add:
+    - -IC:/Minepyon/src/MCAL
+    - -IC:/Minepyon/src/MCAL/CGC
+    - -IC:/Minepyon/src/MCAL/ICU
+    - -IC:/Minepyon/src/MCAL/OSTM
+    - -IC:/Minepyon/src/MCAL/TAUD
+    - -IC:/Minepyon/src/MCAL/TMR
+    - -Wno-main-return-type
+    - -Wno-implicit-function-declaration
+    - -Wno-typedef-redefinition
+    - -Wno-error=typedef-redefinition
+    - -Wno-int-conversion
+    - -Wno-incompatible-pointer-types
+    - -ferror-limit=0
+    - -m32
+    - --target=v850-unknown-elf
+  Remove:
+    - -Xcpu=g3kh
+    - -Xcharacter_set=utf8
+    - -Xmsg_lang=english
+    - -gdb_compatible
+    - -std=C99
+    - -Osize
+    - -Werror
+
+Diagnostics:
+  UnusedIncludes: None
+  Suppress:
+    - clang-diagnostic-typedef-redefinition
+    - clang-diagnostic-int-conversion
+    - clang-diagnostic-incompatible-pointer-types
+

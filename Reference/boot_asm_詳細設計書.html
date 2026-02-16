@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>boot.asm 詳細設計書</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --head: #111827;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    h1, h2, h3 {
+      color: var(--head);
+      margin-top: 0;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .meta {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f4f6;
+      color: #111827;
+      width: 24%;
+    }
+    .flow {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .flow li {
+      margin: 4px 0;
+    }
+    .mono {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f3f4f6;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .notice {
+      border-left: 4px solid var(--accent);
+      background: #eff6ff;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    footer {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 10px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>boot.asm 詳細設計書</h1>
+    <div class="meta">
+      対象: RH850/F1KM-S1 起動ファイル / ファイル: src/MCAL/boot.asm
+    </div>
+
+    <section class="card">
+      <h2>1. 目的と責務</h2>
+      <p>
+        boot.asm はリセット直後の最小初期化、例外ベクタ定義、EIINT テーブル参照方式の設定、
+        ならびに C 起動点への遷移を担当する。
+      </p>
+      <div>
+        <span class="tag">RESET エントリ</span>
+        <span class="tag">例外ベクタ</span>
+        <span class="tag">EIINT ディスパッチ</span>
+        <span class="tag">ハード初期化</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 定数・マクロ設計</h2>
+      <table>
+        <thead>
+          <tr><th>識別子</th><th>値</th><th>用途</th><th>備考</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>USE_TABLE_REFERENCE_METHOD</td>
+            <td>1</td>
+            <td>EIINT をテーブル参照方式で運用する有効化スイッチ</td>
+            <td>有効時に INTBP 設定処理を実行</td>
+          </tr>
+          <tr>
+            <td>EI_CHANNEL_COUNT</td>
+            <td>358</td>
+            <td>EIINT テーブルエントリ数</td>
+            <td>ICU 側チャネル上限と整合が必要</td>
+          </tr>
+          <tr>
+            <td>ICBASE</td>
+            <td>0xfffeea00</td>
+            <td>INTC1 の IC レジスタベース</td>
+            <td>INT0-2 の TB ビット設定に使用</td>
+          </tr>
+          <tr>
+            <td>GLOBAL_RAM_ADDR/END</td>
+            <td>0 / 0</td>
+            <td>Global RAM クリア範囲</td>
+            <td>プロジェクト実機値に変更前提</td>
+          </tr>
+          <tr>
+            <td>LOCAL_RAM_ADDR/END</td>
+            <td>0 / 0</td>
+            <td>Local RAM クリア範囲</td>
+            <td>プロジェクト実機値に変更前提</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>3. 例外ベクタ構成</h2>
+      <p>
+        RESET 以外の多くの例外はダミーへ分岐し、EIINT は優先度 0-15 の入口を
+        <span class="mono">_TraptHandler_EI</span> へ統一している。
+        実際のチャネル別分岐は EIINT テーブルで行う。
+      </p>
+      <table>
+        <thead>
+          <tr><th>ベクタ種別</th><th>遷移先</th><th>目的</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>RESET</td>
+            <td>__start</td>
+            <td>起動初期化シーケンスへ遷移</td>
+          </tr>
+          <tr>
+            <td>SYSERR/FETRAP 等</td>
+            <td>_TraptHandler</td>
+            <td>未実装例外の停止ループ</td>
+          </tr>
+          <tr>
+            <td>INTn priority0-15</td>
+            <td>_TraptHandler_EI</td>
+            <td>ベクタ側の統一入口</td>
+          </tr>
+          <tr>
+            <td>EIINTTBL</td>
+            <td>_ICU_EI を 358 個配置</td>
+            <td>チャネル番号を ICU に引き渡す</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>4. EIINT 処理詳細</h2>
+      <ol class="flow">
+        <li><span class="mono">_ICU_EI</span> で EIC 由来のチャネル番号を取得し、9bit でマスクする。</li>
+        <li><span class="mono">EI_CHANNEL_COUNT</span> と比較し、範囲内チャネルのみ ICU へ渡す。</li>
+        <li>範囲内なら <span class="mono">_ICU_HandleInterrupt</span> を呼び出し、完了後 <span class="mono">eiret</span>。</li>
+        <li>範囲外は即 <span class="mono">eiret</span>。</li>
+      </ol>
+      <div class="notice">
+        備考: 分岐条件の向きは実装依存のため、評価ボードで意図したチャネルが
+        ICU に到達することを実機で確認すること。
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. 起動シーケンス</h2>
+      <ol class="flow">
+        <li>汎用レジスタ、EIPC、CTPC を初期化。</li>
+        <li><span class="mono">_hdwinit</span> 呼び出しで RAM クリア実行。</li>
+        <li>テーブル参照方式が有効なら INTBP を設定し、INT0-INT2 を TB=1 に設定。</li>
+        <li><span class="mono">__cstart</span> へ分岐して C ランタイム初期化へ移行。</li>
+      </ol>
+      <table>
+        <thead>
+          <tr><th>サブルーチン</th><th>責務</th><th>入力レジスタ</th><th>出力</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>_hdwinit</td>
+            <td>Global/Local RAM クリア呼び出し</td>
+            <td>固定アドレス定数</td>
+            <td>初期化済み RAM</td>
+          </tr>
+          <tr>
+            <td>_zeroclr4</td>
+            <td>4byte 単位ゼロクリア</td>
+            <td>r6 開始, r7 終了</td>
+            <td>対象領域ゼロ化</td>
+          </tr>
+          <tr>
+            <td>_set_table_reference_method</td>
+            <td>INTBP と一部チャネル TB 設定</td>
+            <td>r6 テーブル先頭</td>
+            <td>テーブル参照方式有効</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>6. 外部インタフェース</h2>
+      <table>
+        <thead>
+          <tr><th>シンボル</th><th>呼び出し方向</th><th>目的</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>_ICU_HandleInterrupt</td>
+            <td>boot.asm → C</td>
+            <td>EIINT チャネルごとの C 側ディスパッチ</td>
+          </tr>
+          <tr>
+            <td>__cstart</td>
+            <td>boot.asm → C/ASM</td>
+            <td>C ランタイム初期化と main への移行</td>
+          </tr>
+          <tr>
+            <td>__INITSCT_RH</td>
+            <td>cstart 側で参照</td>
+            <td>データ/BSS 初期化</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>7. 設計上の注意点</h2>
+      <ul>
+        <li>EIチャネル数は ICU 側上限と常に同期すること。</li>
+        <li>TB 設定対象が INT0-2 のみのため、他チャネルは ICU 側有効化時の TB 設定方針と整合を取ること。</li>
+        <li>RAM クリア範囲定数が 0 のままの場合、実機仕様に合わせた更新が必要。</li>
+        <li>未実装例外は無限ループ停止となるため、デバッグ時に意図せぬ停留を確認すること。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>8. MemoryMap</h2>
+      <p>
+        boot.asm が直接扱うメモリマップ（セクション配置・SFR/領域定数）の一覧を示す。
+      </p>
+
+      <h3>8.1 セクション配置</h3>
+      <table>
+        <thead>
+          <tr><th>セクション</th><th>種別</th><th>主な内容</th><th>備考</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>RESET</td>
+            <td>text</td>
+            <td>リセットベクタ（__start への分岐）</td>
+            <td>512byte アライン</td>
+          </tr>
+          <tr>
+            <td>EIINTTBL</td>
+            <td>const</td>
+            <td>EIINT テーブル（_ICU_EI エントリ列）</td>
+            <td>512byte アライン</td>
+          </tr>
+          <tr>
+            <td>.text</td>
+            <td>text</td>
+            <td>_ICU_EI / __start / _hdwinit / _zeroclr4 など</td>
+            <td>実行コード本体</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>8.2 boot.asm で使用する主要アドレス</h3>
+      <table>
+        <thead>
+          <tr><th>識別子</th><th>アドレス/値</th><th>用途</th><th>設定元</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ICBASE</td>
+            <td>0xFFFEEA00</td>
+            <td>IC レジスタ先頭（INT0-2 の TB 設定）</td>
+            <td>boot.asm 内定義</td>
+          </tr>
+          <tr>
+            <td>INTBP</td>
+            <td>システムレジスタ (sr4, selID=1)</td>
+            <td>EIINT テーブル基底アドレス格納</td>
+            <td>_set_table_reference_method</td>
+          </tr>
+          <tr>
+            <td>GLOBAL_RAM_ADDR / END</td>
+            <td>0 / 0（現状）</td>
+            <td>Global RAM クリア範囲</td>
+            <td>プロジェクト定義値へ更新想定</td>
+          </tr>
+          <tr>
+            <td>LOCAL_RAM_ADDR / END</td>
+            <td>0 / 0（現状）</td>
+            <td>Local RAM クリア範囲</td>
+            <td>プロジェクト定義値へ更新想定</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      Generated: 2026-02-14
+    </footer>
+  </div>
+</body>
+</html>
