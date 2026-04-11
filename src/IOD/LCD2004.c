@@ -27,6 +27,7 @@
 -------------------------------------------------------------------------------------------------*/
 static void       LCD_WaitLoop         ( uint32_t loop );
 static I2C_Result LCD_WriteRaw         ( LCD2004 * const this , uint8_t data );
+static I2C_Result LCD_WriteBurst       ( LCD2004 * const this , const uint8_t *data , uint16_t size );
 static I2C_Result LCD_PulseNibble      ( LCD2004 * const this , uint8_t nibble4 , uint8_t rs );
 static I2C_Result LCD_WriteByte        ( LCD2004 * const this , uint8_t value , uint8_t rs );
 static I2C_Result LCD_WriteCommand     ( LCD2004 * const this , uint8_t command );
@@ -86,11 +87,26 @@ static I2C_Result LCD_WriteRaw         ( LCD2004 * const this , uint8_t data )
 }
 
 /*-------------------------------------------------------------------------------------------------
+    WriteBurst
+-------------------------------------------------------------------------------------------------*/
+static I2C_Result LCD_WriteBurst       ( LCD2004 * const this , const uint8_t *data , uint16_t size )
+{
+    I2C_Result result;
+
+    I2C_SetAddress7 ( this->i2c , this->address7 );
+    result = I2C_Write ( this->i2c , data , size , 1U );
+    this->lastResult = result;
+
+    return result;
+}
+
+/*-------------------------------------------------------------------------------------------------
     PulseNibble
 -------------------------------------------------------------------------------------------------*/
 static I2C_Result LCD_PulseNibble      ( LCD2004 * const this , uint8_t nibble4 , uint8_t rs )
 {
     uint8_t base;
+    uint8_t seq[ 2 ];
     I2C_Result result;
 
     base = (uint8_t)( ( nibble4 & 0x0FU ) << 4 );
@@ -107,15 +123,10 @@ static I2C_Result LCD_PulseNibble      ( LCD2004 * const this , uint8_t nibble4 
 
     base &= (uint8_t)( ~LCD_RW_BIT );
 
-    result = LCD_WriteRaw ( this , (uint8_t)( base | LCD_EN_BIT ) );
-    if ( result != I2C_RESULT_OK )
-    {
-        return result;
-    }
+    seq[ 0 ] = (uint8_t)( base | LCD_EN_BIT );
+    seq[ 1 ] = (uint8_t)( base & (uint8_t)( ~LCD_EN_BIT ) );
 
-    LCD_WaitLoop ( this->delayLoop );
-
-    result = LCD_WriteRaw ( this , (uint8_t)( base & (uint8_t)( ~LCD_EN_BIT ) ) );
+    result = LCD_WriteBurst ( this , seq , 2U );
     if ( result != I2C_RESULT_OK )
     {
         return result;
@@ -130,15 +141,43 @@ static I2C_Result LCD_PulseNibble      ( LCD2004 * const this , uint8_t nibble4 
 -------------------------------------------------------------------------------------------------*/
 static I2C_Result LCD_WriteByte        ( LCD2004 * const this , uint8_t value , uint8_t rs )
 {
+    uint8_t highBase;
+    uint8_t lowBase;
+    uint8_t seq[ 4 ];
     I2C_Result result;
 
-    result = LCD_PulseNibble ( this , (uint8_t)( value >> 4 ) , rs );
+    highBase = (uint8_t)( ( (uint8_t)( value >> 4 ) & 0x0FU ) << 4 );
+    lowBase  = (uint8_t)( ( value & 0x0FU ) << 4 );
+
+    if ( this->backlightOn != 0U )
+    {
+        highBase |= LCD_BL_BIT;
+        lowBase  |= LCD_BL_BIT;
+    }
+
+    if ( rs != 0U )
+    {
+        highBase |= LCD_RS_BIT;
+        lowBase  |= LCD_RS_BIT;
+    }
+
+    highBase &= (uint8_t)( ~LCD_RW_BIT );
+    lowBase  &= (uint8_t)( ~LCD_RW_BIT );
+
+    seq[ 0 ] = (uint8_t)( highBase | LCD_EN_BIT );
+    seq[ 1 ] = (uint8_t)( highBase & (uint8_t)( ~LCD_EN_BIT ) );
+    seq[ 2 ] = (uint8_t)( lowBase | LCD_EN_BIT );
+    seq[ 3 ] = (uint8_t)( lowBase & (uint8_t)( ~LCD_EN_BIT ) );
+
+    result = LCD_WriteBurst ( this , seq , 4U );
     if ( result != I2C_RESULT_OK )
     {
         return result;
     }
 
-    return LCD_PulseNibble ( this , (uint8_t)( value & 0x0FU ) , rs );
+    LCD_WaitLoop ( this->delayLoop );
+
+    return I2C_RESULT_OK;
 }
 
 /*-------------------------------------------------------------------------------------------------

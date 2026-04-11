@@ -29,9 +29,14 @@ extern  DMA DMA_SPI0_TX;
 extern  DMA DMA_SPI0_RX;
 extern  DMA_Controller DMA_SPI0_TX_CTRL;
 extern  DMA_Controller DMA_SPI0_RX_CTRL;
+extern  DMA DMA_I2C0_TX;
+extern  DMA DMA_I2C0_RX;
+extern  DMA_Controller DMA_I2C0_TX_CTRL;
+extern  DMA_Controller DMA_I2C0_RX_CTRL;
 extern  OSTM OS_TMR;
 extern  I2C  I2C0;
 extern  I2C_RIIC I2C_RIIC_0;
+extern  I2C_DMA I2C_DMA_0;
 extern  SPI SPI0;
 extern  SPI_DMA SPI0_DMA_IF;
 

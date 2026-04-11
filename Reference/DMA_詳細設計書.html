@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMA 詳細設計書</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1, h2, h3 { color: #2c3e50; }
+        h1 { border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { margin-top: 30px; border-left: 5px solid #3498db; padding-left: 10px; }
+        h3 { color: #34495e; }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 15px 0;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #ecf0f1;
+        }
+        .code-block {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 3px;
+        }
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 3px;
+        }
+        .diagram {
+            background-color: white;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            text-align: center;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .section {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>DMA（ダイレクトメモリアクセス）詳細設計書</h1>
+    <p><strong>対象MCU:</strong> Renesas RH850/F1KM-S1 (R7F701684)</p>
+    <p><strong>レイヤ:</strong> MCAL（マイクロコントローラアブストラクションレイヤ）</p>
+    <p><strong>作成日:</strong> 2026年4月11日</p>
+
+    <div class="section">
+        <h2>1. 概要</h2>
+        <p>DMAモジュールは、データ転送を高速化するためのダイレクトメモリアクセス機能を提供する抽象レイヤです。</p>
+        <p>本設計では、<strong>ハードウェア非依存な汎用API</strong>と<strong>ハードウェア依存な実装層（フック関数）</strong>を分離し、異なるDMAコントローラの実装を容易にしています。</p>
+
+        <h3>1.1 目的</h3>
+        <ul>
+            <li>ペリフェラル（SPI、I2C等）からのデータ転送を高速化</li>
+            <li>ハードウェア非依存なDMA抽象インターフェース提供</li>
+            <li>複数DMAチャネルの管理</li>
+            <li>転送完了コールバック機能</li>
+        </ul>
+
+        <h3>1.2 適用対象</h3>
+        <ul>
+            <li>SPI（CSIH）の DMA転送</li>
+            <li>I2C（RIIC）の DMA転送（将来対応）</li>
+            <li>その他ペリフェラルの DMA転送</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>2. アーキテクチャ</h2>
+
+        <h3>2.1 レイヤ構成</h3>
+        <svg width="100%" height="600" viewBox="0 0 800 600" class="diagram">
+            <!-- Application Layer -->
+            <rect x="50" y="20" width="700" height="60" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
+            <text x="400" y="45" text-anchor="middle" font-size="16" font-weight="bold" fill="#1976d2">Application Layer (App)</text>
+            <text x="400" y="65" text-anchor="middle" font-size="13" fill="#555">例: SPI_DMA_Transfer()</text>
+            
+            <!-- Arrow down -->
+            <path d="M 400 80 L 400 110" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+            
+            <!-- IOD / Driver Layer -->
+            <rect x="50" y="110" width="700" height="60" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+            <text x="400" y="135" text-anchor="middle" font-size="16" font-weight="bold" fill="#7b1fa2">IOD / Driver Layer (LCD2004, etc)</text>
+            <text x="400" y="155" text-anchor="middle" font-size="13" fill="#555"></text>
+            
+            <!-- Arrow down -->
+            <path d="M 400 170 L 400 200" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+            
+            <!-- MCAL: DMA Abstraction Container -->
+            <rect x="30" y="200" width="740" height="240" fill="#f1f8e9" stroke="#558b2f" stroke-width="2"/>
+            <text x="50" y="220" font-size="14" font-weight="bold" fill="#558b2f">MCAL: DMA Abstraction Layer</text>
+            
+            <!-- Public API -->
+            <rect x="50" y="230" width="680" height="70" fill="#fff9c4" stroke="#f57f17" stroke-width="1.5"/>
+            <text x="60" y="250" font-size="12" font-weight="bold" fill="#333">Public API:</text>
+            <text x="60" y="268" font-size="11" fill="#555">DMA_Configure() • DMA_Start() • DMA_Wait() • DMA_Abort()</text>
+            <text x="60" y="285" font-size="11" fill="#555">DMA_SetCallback() • DMA_HandleInterrupt()</text>
+            
+            <!-- Arrow down -->
+            <path d="M 400 300 L 400 320" stroke="#666" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+            
+            <!-- DMA_Ops Virtual Function Table -->
+            <rect x="50" y="320" width="680" height="60" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+            <text x="60" y="340" font-size="12" font-weight="bold" fill="#333">DMA_Ops Virtual Function Table:</text>
+            <text x="60" y="358" font-size="11" fill="#555">Configure Hook • Start Hook • Wait Hook • Abort Hook</text>
+            
+            <!-- Arrow down -->
+            <path d="M 400 380 L 400 400" stroke="#666" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+            
+            <!-- DMA_Controller Hooks -->
+            <rect x="50" y="400" width="680" height="65" fill="#fce4ec" stroke="#c2185b" stroke-width="1.5"/>
+            <text x="60" y="420" font-size="12" font-weight="bold" fill="#333">DMA_Controller Hooks (HW specific):</text>
+            <text x="60" y="438" font-size="11" fill="#555">openHook() • closeHook() • configureHook() • startHook()• waitHook() • abortHook()</text>
+            
+            <!-- Arrow down -->
+            <path d="M 400 465 L 400 490" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+            
+            <!-- HAL: PDMA -->
+            <rect x="50" y="490" width="700" height="80" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+            <text x="400" y="515" text-anchor="middle" font-size="14" font-weight="bold" fill="#00695c">HAL: PDMA (Peripheral DMA Controller)</text>
+            <text x="400" y="535" text-anchor="middle" font-size="12" fill="#333">RH850/F1KM-S1: PDMA0, PDMA1</text>
+            <text x="400" y="555" text-anchor="middle" font-size="11" fill="#666">Register Base: 0xFFEB0000 / 0xFFEC0000</text>
+            
+            <!-- Arrow marker definition -->
+            <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                    <polygon points="0 0, 10 5, 0 10" fill="#666"/>
+                </marker>
+            </defs>
+        </svg>
+
+        <h3>2.2 オブジェクト設計</h3>
+        <p>DMA モジュールは以下の 2 つの主要なオブジェクト型を定義します。</p>
+
+        <h4>2.2.1 DMA オブジェクト</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>メンバ変数</th>
+                    <th>型</th>
+                    <th>説明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>channel</td>
+                    <td>uint8_t</td>
+                    <td>DMAチャネル番号（0～15等、HW依存）</td>
+                </tr>
+                <tr>
+                    <td>activationSource</td>
+                    <td>uint16_t</td>
+                    <td>DMA起動要因（ペリフェラル割り込み等）</td>
+                </tr>
+                <tr>
+                    <td>opened</td>
+                    <td>uint8_t</td>
+                    <td>オープン状態フラグ</td>
+                </tr>
+                <tr>
+                    <td>busy</td>
+                    <td>uint8_t</td>
+                    <td>転送中フラグ</td>
+                </tr>
+                <tr>
+                    <td>sourceAddress</td>
+                    <td>uintptr_t</td>
+                    <td>転送元アドレス</td>
+                </tr>
+                <tr>
+                    <td>destinationAddress</td>
+                    <td>uintptr_t</td>
+                    <td>転送先アドレス</td>
+                </tr>
+                <tr>
+                    <td>transferCount</td>
+                    <td>uint16_t</td>
+                    <td>転送バイト数</td>
+                </tr>
+                <tr>
+                    <td>direction</td>
+                    <td>DMA_TransferDirection</td>
+                    <td>転送方向（M→P / P→M）</td>
+                </tr>
+                <tr>
+                    <td>sourceIncrement</td>
+                    <td>DMA_AddressIncrement</td>
+                    <td>転送元アドレスインクリメント制御</td>
+                </tr>
+                <tr>
+                    <td>destinationIncrement</td>
+                    <td>DMA_AddressIncrement</td>
+                    <td>転送先アドレスインクリメント制御</td>
+                </tr>
+                <tr>
+                    <td>timeoutLoop</td>
+                    <td>uint32_t</td>
+                    <td>タイムアウトループ数</td>
+                </tr>
+                <tr>
+                    <td>callback</td>
+                    <td>DMA_Callback</td>
+                    <td>転送完了コールバック関数ポインタ</td>
+                </tr>
+                <tr>
+                    <td>callbackContext</td>
+                    <td>void*</td>
+                    <td>コールバック引数</td>
+                </tr>
+                <tr>
+                    <td>ops</td>
+                    <td>const DMA_Ops*</td>
+                    <td>操作関数テーブル（ポリモーフィズム）</td>
+                </tr>
+                <tr>
+                    <td>context</td>
+                    <td>void*</td>
+                    <td>DMA_Controller へのポインタ</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>2.2.2 DMA_Controller オブジェクト</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>メンバ変数</th>
+                    <th>型</th>
+                    <th>説明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>channel</td>
+                    <td>uint8_t</td>
+                    <td>コントローラチャネル</td>
+                </tr>
+                <tr>
+                    <td>baseAddress</td>
+                    <td>uintptr_t</td>
+                    <td>DMAコントローラレジスタベースアドレス</td>
+                </tr>
+                <tr>
+                    <td>activationSource</td>
+                    <td>uint16_t</td>
+                    <td>デフォルト起動要因</td>
+                </tr>
+                <tr>
+                    <td>maxTransferCount</td>
+                    <td>uint16_t</td>
+                    <td>最大転送数（0=無制限）</td>
+                </tr>
+                <tr>
+                    <td>defaultTimeoutLoop</td>
+                    <td>uint32_t</td>
+                    <td>デフォルトタイムアウト</td>
+                </tr>
+                <tr>
+                    <td>openHook</td>
+                    <td>DMA_ControllerOpen</td>
+                    <td>ハードウェア初期化フック</td>
+                </tr>
+                <tr>
+                    <td>closeHook</td>
+                    <td>DMA_ControllerClose</td>
+                    <td>ハードウェア終了フック</td>
+                </tr>
+                <tr>
+                    <td>configureHook</td>
+                    <td>DMA_ControllerConfigure</td>
+                    <td>ハードウェア設定フック</td>
+                </tr>
+                <tr>
+                    <td>startHook</td>
+                    <td>DMA_ControllerStart</td>
+                    <td>ハードウェア起動フック</td>
+                </tr>
+                <tr>
+                    <td>waitHook</td>
+                    <td>DMA_ControllerWait</td>
+                    <td>ハードウェア完了待機フック</td>
+                </tr>
+                <tr>
+                    <td>abortHook</td>
+                    <td>DMA_ControllerAbort</td>
+                    <td>ハードウェア中止フック</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>3. インターフェース定義</h2>
+
+        <h3>3.1 戻り値型（DMA_Result）</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>値</th>
+                    <th>説明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>DMA_RESULT_OK</td>
+                    <td>成功</td>
+                </tr>
+                <tr>
+                    <td>DMA_RESULT_INVALID</td>
+                    <td>無効な引数またはポインタ</td>
+                </tr>
+                <tr>
+                    <td>DMA_RESULT_NOT_READY</td>
+                    <td>DMAが初期化されていない</td>
+                </tr>
+                <tr>
+                    <td>DMA_RESULT_BUSY</td>
+                    <td>前の転送がまだ実行中</td>
+                </tr>
+                <tr>
+                    <td>DMA_RESULT_TIMEOUT</td>
+                    <td>転送完了がタイムアウト</td>
+                </tr>
+                <tr>
+                    <td>DMA_RESULT_UNSUPPORTED</td>
+                    <td>機能がサポートされていない</td>
+                </tr>
+                <tr>
+                    <td>DMA_RESULT_ERROR</td>
+                    <td>その他のエラー</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>3.2 転送方向（DMA_TransferDirection）</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>値</th>
+                    <th>説明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>DMA_TRANSFER_MEMORY_TO_PERIPHERAL</td>
+                    <td>メモリ → ペリフェラル（アップロード、TX）</td>
+                </tr>
+                <tr>
+                    <td>DMA_TRANSFER_PERIPHERAL_TO_MEMORY</td>
+                    <td>ペリフェラル → メモリ（ダウンロード、RX）</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>3.3 アドレスインクリメント（DMA_AddressIncrement）</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>値</th>
+                    <th>説明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>DMA_ADDRESS_FIXED</td>
+                    <td>アドレス固定（FIFOレジスタなど）</td>
+                </tr>
+                <tr>
+                    <td>DMA_ADDRESS_INCREMENTED</td>
+                    <td>アドレスインクリメント（メモリなど）</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>3.4 公開API</h3>
+
+        <h4>3.4.1 DMA_Constructor()</h4>
+        <div class="code-block">
+DMA_result DMA_Constructor ( DMA * const dma );
+        </div>
+        <p><strong>機能:</strong> DMAオブジェクトを初期化し、コントローラのopenHook()を呼び出す</p>
+        <ul>
+            <li><strong>引数:</strong> dma - DMAオブジェクトへのポインタ</li>
+            <li><strong>戻り値:</strong> DMA_RESULT_OK / DMA_RESULT_INVALID / その他</li>
+            <li><strong>前提条件:</strong> DMA_SetOps()でオペレーション関数テーブルが設定されていること</li>
+        </ul>
+
+        <h4>3.4.2 DMA_Destructor()</h4>
+        <div class="code-block">
+DMA_result DMA_Destructor ( DMA * const dma );
+        </div>
+        <p><strong>機能:</strong> DMAオブジェクトをクローズし、リソースを解放する</p>
+
+        <h4>3.4.3 DMA_SetOps()</h4>
+        <div class="code-block">
+void DMA_SetOps ( DMA * const dma,
+                  const DMA_Ops *ops,
+                  void *context );
+        </div>
+        <p><strong>機能:</strong> オペレーション関数テーブルとコンテキスト（通常はDMA_Controller）を設定</p>
+
+        <h4>3.4.4 DMA_Configure()</h4>
+        <div class="code-block">
+DMA_result DMA_Configure ( DMA * const dma,
+                           uintptr_t sourceAddress,
+                           uintptr_t destinationAddress,
+                           uint16_t transferCount,
+                           DMA_TransferDirection direction,
+                           DMA_AddressIncrement sourceIncrement,
+                           DMA_AddressIncrement destinationIncrement );
+        </div>
+        <p><strong>機能:</strong> DMA転送パラメータを設定</p>
+        <ul>
+            <li><strong>前提条件:</strong> DMA_Constructorが成功していること、transferCount &gt; 0</li>
+            <li><strong>注意:</strong> 前の転送がまだ実行中の場合、DMA_RESULT_BUSYが返される</li>
+        </ul>
+
+        <h4>3.4.5 DMA_Start()</h4>
+        <div class="code-block">
+DMA_result DMA_Start ( DMA * const dma );
+        </div>
+        <p><strong>機能:</strong> DMA転送を開始</p>
+
+        <h4>3.4.6 DMA_Wait()</h4>
+        <div class="code-block">
+DMA_result DMA_Wait ( DMA * const dma,
+                      uint32_t timeoutLoop );
+        </div>
+        <p><strong>機能:</strong> DMA転送完了を待機（ポーリング）</p>
+        <ul>
+            <li><strong>注意:</strong> ブロッキング呼び出し。割り込みハンドラから呼び出してはいけない</li>
+        </ul>
+
+        <h4>3.4.7 DMA_Abort()</h4>
+        <div class="code-block">
+DMA_result DMA_Abort ( DMA * const dma );
+        </div>
+        <p><strong>機能:</strong> 進行中のDMA転送を中止する</p>
+
+        <h4>3.4.8 DMA_HandleInterrupt()</h4>
+        <div class="code-block">
+void DMA_HandleInterrupt ( DMA * const dma );
+        </div>
+        <p><strong>機能:</strong> DMA完了割り込みハンドラ（設定済みのコールバックを実行）</p>
+
+        <h4>3.4.9 DMA_Controller_InitConfig()</h4>
+        <div class="code-block">
+void DMA_Controller_InitConfig ( DMA_Controller * const controller,
+                                 uint8_t channel );
+        </div>
+        <p><strong>機能:</strong> DMA_Controllerオブジェクトをデフォルト値で初期化</p>
+
+        <h4>3.4.10 DMA_Attach()</h4>
+        <div class="code-block">
+void DMA_Attach ( DMA * const dma,
+                  DMA_Controller * const controller );
+        </div>
+        <p><strong>機能:</strong> DMAオブジェクトにDMA_Controllerを接続</p>
+    </div>
+
+    <div class="section">
+        <h2>4. 処理フロー</h2>
+
+        <h3>4.1 初期化シーケンス</h3>
+        <svg width="100%" height="750" viewBox="0 0 950 750" class="diagram">
+            <!-- Column headers -->
+            <text x="100" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">App層</text>
+            <text x="300" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">DMA</text>
+            <text x="550" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">DMA_Ops / Controller</text>
+            <text x="800" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Hardware</text>
+            
+            <!-- Vertical lifelines -->
+            <line x1="100" y1="50" x2="100" y2="730" stroke="#ccc" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <line x1="300" y1="50" x2="300" y2="730" stroke="#ccc" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <line x1="550" y1="50" x2="550" y2="730" stroke="#ccc" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <line x1="800" y1="50" x2="800" y2="730" stroke="#ccc" stroke-width="0.5" stroke-dasharray="3,3"/>
+            
+            <!-- Step 1: DMA_Controller_InitConfig -->
+            <line x1="100" y1="80" x2="300" y2="80" stroke="#2196f3" stroke-width="1" marker-end="url(#arrowblue)"/>
+            <line x1="300" y1="80" x2="300" y2="100" stroke="#2196f3" stroke-width="1" marker-end="url(#arrowblue)"/>
+            <text x="200" y="70" text-anchor="middle" font-size="10" fill="#2196f3">① DMA_Controller_InitConfig(&controller, ch)</text>
+            <rect x="305" y="105" width="155" height="35" fill="#e3f2fd" stroke="#2196f3" stroke-width="0.5"/>
+            <text x="318" y="125" font-size="9" fill="#1976d2">controller メンバを初期化</text>
+            
+            <!-- Step 2: DMA_Attach -->
+            <line x1="100" y1="160" x2="300" y2="160" stroke="#4caf50" stroke-width="1" marker-end="url(#arrowgreen)"/>
+            <line x1="300" y1="160" x2="300" y2="180" stroke="#4caf50" stroke-width="1" marker-end="url(#arrowgreen)"/>
+            <text x="200" y="150" text-anchor="middle" font-size="10" fill="#4caf50">② DMA_Attach(&dma, &controller)</text>
+            <rect x="305" y="185" width="155" height="50" fill="#e8f5e9" stroke="#4caf50" stroke-width="0.5"/>
+            <text x="318" y="203" font-size="9" fill="#2e7d32">dma-&gt;context = &controller</text>
+            <text x="318" y="220" font-size="9" fill="#2e7d32">dma-&gt;ops = s_dmaOps</text>
+            
+            <!-- Step 3: DMA_Constructor -->
+            <line x1="100" y1="260" x2="300" y2="260" stroke="#ff9800" stroke-width="1" marker-end="url(#arroworange)"/>
+            <line x1="300" y1="260" x2="300" y2="280" stroke="#ff9800" stroke-width="1" marker-end="url(#arroworange)"/>
+            <text x="200" y="250" text-anchor="middle" font-size="10" fill="#ff9800">③ DMA_Constructor(&dma)</text>
+            
+            <!-- Sub: Initialize members -->
+            <rect x="305" y="285" width="155" height="30" fill="#fff3e0" stroke="#ff9800" stroke-width="0.5"/>
+            <text x="318" y="305" font-size="9" fill="#e65100">DMA メンバを初期化</text>
+            
+            <!-- Sub: Call ops->Open vertical down -->
+            <line x1="300" y1="320" x2="300" y2="340" stroke="#ff9800" stroke-width="1"/>
+            
+            <!-- Sub: ops->Open horizontal -->
+            <line x1="300" y1="340" x2="550" y2="340" stroke="#ff9800" stroke-width="1" marker-end="url(#arroworange)"/>
+            <text x="425" y="335" text-anchor="middle" font-size="9" fill="#ff9800">ops-&gt;Open(dma)</text>
+            
+            <!-- Sub: DMA_Controller_Open dispatch -->
+            <rect x="555" y="345" width="155" height="30" fill="#fff3e0" stroke="#ff9800" stroke-width="0.5"/>
+            <text x="568" y="365" font-size="9" fill="#e65100">DMA_Controller_Open()</text>
+            
+            <!-- Sub: Call controller->openHook vertical down -->
+            <line x1="550" y1="380" x2="550" y2="400" stroke="#d32f2f" stroke-width="1"/>
+            
+            <!-- Sub: controller->openHook horizontal -->
+            <line x1="550" y1="400" x2="800" y2="400" stroke="#d32f2f" stroke-width="1" marker-end="url(#arrowred)"/>
+            <text x="675" y="395" text-anchor="middle" font-size="9" fill="#d32f2f">controller-&gt;openHook()</text>
+            
+            <!-- Sub: HW init -->
+            <rect x="805" y="405" width="140" height="45" fill="#ffebee" stroke="#d32f2f" stroke-width="0.5"/>
+            <text x="815" y="423" font-size="9" fill="#c62828">PDMA Register Init</text>
+            <text x="815" y="438" font-size="9" fill="#c62828">Enable DMA Channel</text>
+            
+            <!-- Sub: Return path HW -> Controller -->
+            <line x1="800" y1="455" x2="550" y2="455" stroke="#d32f2f" stroke-width="1" marker-end="url(#arrowred)" stroke-dasharray="2,2"/>
+            
+            <!-- Sub: Return path Controller -> DMA -->
+            <line x1="550" y1="455" x2="300" y2="455" stroke="#ff9800" stroke-width="1" marker-end="url(#arroworange)" stroke-dasharray="2,2"/>
+            
+            <!-- Step 4: Mark open state vertical down -->
+            <line x1="300" y1="455" x2="300" y2="480" stroke="#ff9800" stroke-width="1"/>
+            
+            <!-- Step 4: Mark open state -->
+            <rect x="305" y="485" width="155" height="30" fill="#fff3e0" stroke="#ff9800" stroke-width="0.5"/>
+            <text x="318" y="505" font-size="9" fill="#e65100">dma-&gt;opened = 1</text>
+            
+            <!-- Return to App vertical down -->
+            <line x1="300" y1="520" x2="300" y2="540" stroke="#ff9800" stroke-width="1"/>
+            
+            <!-- Return to App horizontal -->
+            <line x1="300" y1="540" x2="100" y2="540" stroke="#ff9800" stroke-width="1" marker-end="url(#arroworange)" stroke-dasharray="2,2"/>
+            <text x="200" y="535" text-anchor="middle" font-size="9" fill="#ff9800">完了</text>
+            
+            <!-- Legend -->
+            <text x="50" y="600" font-size="11" font-weight="bold" fill="#333">補足:</text>
+            <text x="50" y="620" font-size="9" fill="#666">• 実線: 関数呼び出し</text>
+            <text x="50" y="635" font-size="9" fill="#666">• 点線: 戻り値/完了通知</text>
+            <text x="50" y="650" font-size="9" fill="#666">• 色: 青=設定, 緑=接続, 橙=初期化, 赤=HW操作</text>
+            
+            <!-- Arrow markers -->
+            <defs>
+                <marker id="arrowblue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <polygon points="0 0, 6 3, 0 6" fill="#2196f3"/>
+                </marker>
+                <marker id="arrowgreen" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <polygon points="0 0, 6 3, 0 6" fill="#4caf50"/>
+                </marker>
+                <marker id="arroworange" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <polygon points="0 0, 6 3, 0 6" fill="#ff9800"/>
+                </marker>
+                <marker id="arrowred" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <polygon points="0 0, 6 3, 0 6" fill="#d32f2f"/>
+                </marker>
+            </defs>
+        </svg>
+
+        <h3>4.2 転送シーケンス</h3>
+        <svg width="100%" height="700" viewBox="0 0 950 700" class="diagram">
+            <!-- Column headers -->
+            <text x="100" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">App層</text>
+            <text x="300" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">DMA</text>
+            <text x="550" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Ops/Controller</text>
+            <text x="800" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Hardware</text>
+            
+            <!-- Vertical lifelines -->
+            <line x1="100" y1="50" x2="100" y2="680" stroke="#ccc" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <line x1="300" y1="50" x2="300" y2="680" stroke="#ccc" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <line x1="550" y1="50" x2="550" y2="680" stroke="#ccc" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <line x1="800" y1="50" x2="800" y2="680" stroke="#ccc" stroke-width="0.5" stroke-dasharray="3,3"/>
+            
+            <!-- Phase 1: Configure -->
+            <text x="50" y="80" font-size="11" font-weight="bold" fill="#1976d2">① DMA_Configure()</text>
+            <rect x="50" y="85" width="900" height="28" fill="#e3f2fd" stroke="#1976d2" stroke-width="0.5"/>
+            <text x="60" y="105" font-size="9" fill="#1976d2">dma-&gt;sourceAddress, destinationAddress, transferCount, direction をセット</text>
+            
+            <!-- Validation - App to DMA -->
+            <line x1="100" y1="125" x2="300" y2="125" stroke="#2196f3" stroke-width="1" marker-end="url(#arrowblue)"/>
+            <text x="200" y="120" text-anchor="middle" font-size="9" fill="#2196f3">バリデーション</text>
+            
+            <!-- DMA to Ops -->
+            <line x1="300" y1="125" x2="300" y2="145" stroke="#2196f3" stroke-width="1"/>
+            <line x1="300" y1="145" x2="550" y2="145" stroke="#2196f3" stroke-width="1" marker-end="url(#arrowblue)"/>
+            <text x="425" y="140" text-anchor="middle" font-size="9" fill="#2196f3">ops-&gt;Configure()</text>
+            
+            <!-- Ops to HW -->
+            <line x1="550" y1="145" x2="550" y2="165" stroke="#2196f3" stroke-width="1"/>
+            <line x1="550" y1="165" x2="800" y2="165" stroke="#2196f3" stroke-width="1" marker-end="url(#arrowblue)"/>
+            <text x="675" y="160" text-anchor="middle" font-size="9" fill="#2196f3">configureHook()</text>
+            
+            <!-- HW config -->
+            <rect x="805" y="170" width="130" height="45" fill="#e3f2fd" stroke="#1976d2" stroke-width="0.5"/>
+            <text x="815" y="188" font-size="8" fill="#1976d2">SAR, DAR設定</text>
+            <text x="815" y="202" font-size="8" fill="#1976d2">転送カウント設定</text>
+            
+            <!-- Return HW -> Ops -->
+            <line x1="800" y1="220" x2="550" y2="220" stroke="#2196f3" stroke-width="1" marker-end="url(#arrowblue)" stroke-dasharray="2,2"/>
+            
+            <!-- Return Ops -> App -->
+            <line x1="550" y1="220" x2="300" y2="240" stroke="#2196f3" stroke-width="1" marker-end="url(#arrowblue)" stroke-dasharray="2,2"/>
+            
+            <!-- Phase 2: Start -->
+            <text x="50" y="270" font-size="11" font-weight="bold" fill="#f57f17">② DMA_Start()</text>
+            <rect x="50" y="275" width="900" height="28" fill="#fff3e0" stroke="#f57f17" stroke-width="0.5"/>
+            <text x="60" y="295" font-size="9" fill="#f57f17">dma-&gt;busy = 1 をセット、DMA転送開始</text>
+            
+            <!-- App to DMA -->
+            <line x1="100" y1="315" x2="300" y2="315" stroke="#f57f17" stroke-width="1" marker-end="url(#arrowyellow)"/>
+            <text x="200" y="310" text-anchor="middle" font-size="9" fill="#f57f17">ops-&gt;Start()</text>
+            
+            <!-- DMA to Ops -->
+            <line x1="300" y1="315" x2="300" y2="335" stroke="#f57f17" stroke-width="1"/>
+            <line x1="300" y1="335" x2="550" y2="335" stroke="#f57f17" stroke-width="1" marker-end="url(#arrowyellow)"/>
+            
+            <!-- Ops to HW -->
+            <line x1="550" y1="335" x2="550" y2="355" stroke="#f57f17" stroke-width="1"/>
+            <line x1="550" y1="355" x2="800" y2="355" stroke="#f57f17" stroke-width="1" marker-end="url(#arrowyellow)"/>
+            <text x="675" y="350" text-anchor="middle" font-size="9" fill="#f57f17">startHook()</text>
+            
+            <!-- HW start -->
+            <rect x="805" y="360" width="130" height="40" fill="#fff3e0" stroke="#f57f17" stroke-width="0.5"/>
+            <text x="815" y="378" font-size="8" fill="#f57f17">チャネル有効化</text>
+            <text x="815" y="392" font-size="8" fill="#f57f17">転送開始</text>
+            
+            <!-- Return path HW -> App -->
+            <line x1="800" y1="405" x2="550" y2="405" stroke="#f57f17" stroke-width="1" marker-end="url(#arrowyellow)" stroke-dasharray="2,2"/>
+            <line x1="550" y1="405" x2="100" y2="425" stroke="#f57f17" stroke-width="1" marker-end="url(#arrowyellow)" stroke-dasharray="2,2"/>
+            
+            <!-- Phase 3: Wait -->
+            <text x="50" y="455" font-size="11" font-weight="bold" fill="#d32f2f">③ DMA_Wait()</text>
+            <rect x="50" y="460" width="900" height="28" fill="#ffebee" stroke="#d32f2f" stroke-width="0.5"/>
+            <text x="60" y="480" font-size="9" fill="#d32f2f">ポーリングループで転送完了を待機、完了後 dma-&gt;busy = 0</text>
+            
+            <!-- App to DMA -->
+            <line x1="100" y1="500" x2="300" y2="500" stroke="#d32f2f" stroke-width="1" marker-end="url(#arrowred)"/>
+            <text x="200" y="495" text-anchor="middle" font-size="9" fill="#d32f2f">ops-&gt;Wait()</text>
+            
+            <!-- DMA to Ops -->
+            <line x1="300" y1="500" x2="300" y2="520" stroke="#d32f2f" stroke-width="1"/>
+            <line x1="300" y1="520" x2="550" y2="520" stroke="#d32f2f" stroke-width="1" marker-end="url(#arrowred)"/>
+            
+            <!-- Ops to HW -->
+            <line x1="550" y1="520" x2="550" y2="540" stroke="#d32f2f" stroke-width="1"/>
+            <line x1="550" y1="540" x2="800" y2="540" stroke="#d32f2f" stroke-width="1" marker-end="url(#arrowred)"/>
+            <text x="675" y="535" text-anchor="middle" font-size="9" fill="#d32f2f">waitHook()</text>
+            
+            <!-- HW status check -->
+            <rect x="805" y="545" width="130" height="40" fill="#ffebee" stroke="#d32f2f" stroke-width="0.5"/>
+            <text x="815" y="563" font-size="8" fill="#d32f2f">ステータスレジスタ確認</text>
+            <text x="815" y="577" font-size="8" fill="#d32f2f">完了判定</text>
+            
+            <!-- Return path HW -> App -->
+            <line x1="800" y1="590" x2="550" y2="590" stroke="#d32f2f" stroke-width="1" marker-end="url(#arrowred)" stroke-dasharray="2,2"/>
+            <line x1="550" y1="590" x2="300" y2="610" stroke="#d32f2f" stroke-width="1" marker-end="url(#arrowred)" stroke-dasharray="2,2"/>
+            <line x1="300" y1="610" x2="100" y2="630" stroke="#d32f2f" stroke-width="1" marker-end="url(#arrowred)" stroke-dasharray="2,2"/>
+            <text x="150" y="625" text-anchor="middle" font-size="8" fill="#d32f2f">完了</text>
+            
+            <!-- Arrow markers -->
+            <defs>
+                <marker id="arrowblue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <polygon points="0 0, 6 3, 0 6" fill="#2196f3"/>
+                </marker>
+                <marker id="arrowyellow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <polygon points="0 0, 6 3, 0 6" fill="#f57f17"/>
+                </marker>
+                <marker id="arrowred" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <polygon points="0 0, 6 3, 0 6" fill="#d32f2f"/>
+                </marker>
+            </defs>
+        </svg>
+    </div>
+
+    <div class="section">
+        <h2>5. 実装例：SPI DMA統合</h2>
+
+        <h3>5.1 MCAL初期化での設定</h3>
+        <div class="code-block">
+void MCAL_Constructor ( void )
+{
+    /* DMA TX チャネル初期化 */
+    DMA_Controller_InitConfig( &DMA_SPI0_TX_CTRL, 0U );
+    DMA_Attach( &DMA_SPI0_TX, &DMA_SPI0_TX_CTRL );
+
+    /* DMA RX チャネル初期化 */
+    DMA_Controller_InitConfig( &DMA_SPI0_RX_CTRL, 1U );
+    DMA_Attach( &DMA_SPI0_RX, &DMA_SPI0_RX_CTRL );
+
+    /* SPI0 DMA バックエンド設定 */
+    SPI_DMA_InitConfig( &SPI0_DMA_IF, 2U );
+    SPI_DMA_SetPins( &SPI0_DMA_IF,
+                     CSIH2_SCK_PORT, CSIH2_SCK_PIN,
+                     CSIH2_MOSI_PORT, CSIH2_MOSI_PIN,
+                     CSIH2_MISO_PORT, CSIH2_MISO_PIN );
+    SPI_DMA_SetRegisterMap( &SPI0_DMA_IF,
+                            CSIH2_TX0H_ADDR, CSIH2_RX0H_ADDR );
+    SPI_DMA_AttachDma( &SPI0_DMA_IF, &DMA_SPI0_TX, &DMA_SPI0_RX );
+    SPI_AttachDma( &SPI0, &SPI0_DMA_IF );
+}
+        </div>
+
+        <h3>5.2 SPI転送での使用</h3>
+        <div class="code-block">
+/* SPI_DMA_Transfer() 内部フロー */
+SPI_DMA_Transfer(spi, txData, rxData, size)
+{
+    /* RX DMA 設定 */
+    result = DMA_Configure( rxDma,
+                            rxRegisterAddr,
+                            (uintptr_t)rxData,
+                            size,
+                            DMA_TRANSFER_PERIPHERAL_TO_MEMORY,
+                            DMA_ADDRESS_FIXED,
+                            DMA_ADDRESS_INCREMENTED );
+
+    /* TX DMA 設定 */
+    result = DMA_Configure( txDma,
+                            (uintptr_t)txData,
+                            txRegisterAddr,
+                            size,
+                            DMA_TRANSFER_MEMORY_TO_PERIPHERAL,
+                            DMA_ADDRESS_INCREMENTED,
+                            DMA_ADDRESS_FIXED );
+
+    /* RX 起動（受け側先行） */
+    DMA_Start( rxDma );
+
+    /* TX 起動 */
+    DMA_Start( txDma );
+
+    /* 完了待機 */
+    DMA_Wait( txDma, ... );
+    DMA_Wait( rxDma, ... );
+}
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>6. エラーハンドリング</h2>
+
+        <h3>6.1 一般的なエラーケース</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>エラー</th>
+                    <th>原因</th>
+                    <th>対処方法</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>DMA_RESULT_NOT_READY</td>
+                    <td>DMA_Constructor()が呼ばれていない</td>
+                    <td>初期化処理の確認、オブジェクト構成の見直し</td>
+                </tr>
+                <tr>
+                    <td>DMA_RESULT_BUSY</td>
+                    <td>前の転送がまだ完了していない</td>
+                    <td>DMA_Wait()で完了を待つか、タイムアウト値を増やす</td>
+                </tr>
+                <tr>
+                    <td>DMA_RESULT_TIMEOUT</td>
+                    <td>転送完了がタイムアウト</td>
+                    <td>HW設定確認、DMA起動要因の確認、timeoutLoop値の見直し</td>
+                </tr>
+                <tr>
+                    <td>DMA_RESULT_UNSUPPORTED</td>
+                    <td>フック関数が設定されていない</td>
+                    <td>DMA_Controller のフック関数ポインタを設定</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="warning">
+            <strong>⚠ 警告:</strong> DMA_Wait()はブロッキング呼び出しです。割り込みハンドラから呼び出さないでください。
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>7. 制限事項と今後の拡張</h2>
+
+        <h3>7.1 現在の制限事項</h3>
+        <ul>
+            <li>DMAハードウェアレジスタプログラミングは未実装（フック関数のスケルトンのみ）</li>
+            <li>割り込みベースの完了通知は未実装（ポーリングのみ）</li>
+            <li>チェーン転送（複数転送の連続実行）はサポートしていない</li>
+            <li>2D転送パターンはサポートしていない</li>
+        </ul>
+
+        <h3>7.2 今後の拡張予定</h3>
+        <ul>
+            <li>PDMA（Peripheral DMA）コントローラの具体的な実装</li>
+            <li>割り込みハンドラの統合</li>
+            <li>DMAチャネルの動的割り当て機構</li>
+            <li>エラー割り込み（ABE: Address Boundary Error等）の処理</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>8. 参考資料</h2>
+        <ul>
+            <li>Renesas RH850/F1KH, RH850/F1KM ユーザーズマニュアル（第19章 CSIH、第20章 DMA）</li>
+            <li>RH850/F1KM-S1 Starter Kit マニュアル</li>
+            <li>SPI詳細設計書（別ドキュメント）</li>
+        </ul>
+    </div>
+
+    <hr>
+    <footer>
+        <p><small>最終更新: 2026年4月11日 | DMA Module v1.0</small></p>
+    </footer>
+</body>
+</html>
