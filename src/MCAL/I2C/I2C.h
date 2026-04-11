@@ -33,22 +33,10 @@ typedef enum
 } I2C_Result;
 
 /*-------------------------------------------------------------------------------------------------
-    software I2C pin mapping
--------------------------------------------------------------------------------------------------*/
-#define I2C_SW0_SCL_PORT   9U
-#define I2C_SW0_SCL_PIN    1U
-#define I2C_SW0_SDA_PORT   9U
-#define I2C_SW0_SDA_PIN    0U
-
-/*-------------------------------------------------------------------------------------------------
     RIIC mapping
 -------------------------------------------------------------------------------------------------*/
 #define I2C_RIIC0_CHANNEL  0U
 #define I2C_RIIC1_CHANNEL  1U
-
-#ifndef I2C_RIIC_USE_SW_FALLBACK
-#define I2C_RIIC_USE_SW_FALLBACK 1U
-#endif
 
 #ifndef I2C_RIIC_INTERNAL_CLOCK_HZ
 #define I2C_RIIC_INTERNAL_CLOCK_HZ 40000000UL
@@ -63,6 +51,10 @@ typedef enum
 #define I2C_RIIC1_SCL_PIN   1U
 #define I2C_RIIC1_SDA_PORT  9U
 #define I2C_RIIC1_SDA_PIN   0U
+
+#ifndef I2C_RIIC_USE_SW_FALLBACK
+#define I2C_RIIC_USE_SW_FALLBACK 1U
+#endif
 
 #ifndef RIIC0_BASE_ADDR
 #define RIIC0_BASE_ADDR 0xFFCA0000UL
@@ -118,14 +110,6 @@ typedef struct
     uint8_t   opened;
 } I2C_RIIC;
 
-typedef struct
-{
-    Port     scl;
-    Port     sda;
-    uint16_t delayLoop;
-    uint8_t  opened;
-} I2C_SW;
-
 /*-------------------------------------------------------------------------------------------------
     signature
 -------------------------------------------------------------------------------------------------*/
@@ -143,10 +127,5 @@ I2C_Result I2C_WriteRead      ( I2C * const this ,
 
 void I2C_RIIC_InitConfig ( I2C_RIIC * const this , uint8_t channel );
 void I2C_RIIC_Attach     ( I2C * const i2c , I2C_RIIC * const riic );
-
-void I2C_SW_InitConfig   ( I2C_SW * const this ,
-                           uint8_t sclPort , uint8_t sclPin ,
-                           uint8_t sdaPort , uint8_t sdaPin );
-void I2C_SW_Attach       ( I2C * const i2c , I2C_SW * const sw );
 
 #endif

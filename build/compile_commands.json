@@ -7,9 +7,9 @@
 },
 {
   "directory": "C:/Minepyon/build",
-  "command": "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe   -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -Osize -lang=c99 -IC:\\Minepyon\\src -IC:\\Minepyon\\src\\MCAL -IC:\\Minepyon\\src\\Platform -IC:\\Minepyon\\src\\IOD -IC:\\Minepyon\\src\\MCAL\\PORT -IC:\\Minepyon\\src\\MCAL\\CGC -IC:\\Minepyon\\src\\MCAL\\TMR -IC:\\Minepyon\\src\\MCAL\\I2C -IC:\\Minepyon\\src\\MCAL\\TAUD -IC:\\Minepyon\\src\\MCAL\\ICU -IC:\\Minepyon\\src\\MCAL\\OSTM -oCMakeFiles\\Minepyon.dir\\src\\IOD\\I2C_CharDisplay.c.obj C:\\Minepyon\\src\\IOD\\I2C_CharDisplay.c",
-  "file": "C:\\Minepyon\\src\\IOD\\I2C_CharDisplay.c",
-  "output": "CMakeFiles\\Minepyon.dir\\src\\IOD\\I2C_CharDisplay.c.obj"
+  "command": "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe   -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -Osize -lang=c99 -IC:\\Minepyon\\src -IC:\\Minepyon\\src\\MCAL -IC:\\Minepyon\\src\\Platform -IC:\\Minepyon\\src\\IOD -IC:\\Minepyon\\src\\MCAL\\PORT -IC:\\Minepyon\\src\\MCAL\\CGC -IC:\\Minepyon\\src\\MCAL\\TMR -IC:\\Minepyon\\src\\MCAL\\I2C -IC:\\Minepyon\\src\\MCAL\\TAUD -IC:\\Minepyon\\src\\MCAL\\ICU -IC:\\Minepyon\\src\\MCAL\\OSTM -oCMakeFiles\\Minepyon.dir\\src\\IOD\\LCD2004.c.obj C:\\Minepyon\\src\\IOD\\LCD2004.c",
+  "file": "C:\\Minepyon\\src\\IOD\\LCD2004.c",
+  "output": "CMakeFiles\\Minepyon.dir\\src\\IOD\\LCD2004.c.obj"
 },
 {
   "directory": "C:/Minepyon/build",
@@ -19,27 +19,33 @@
 },
 {
   "directory": "C:/Minepyon/build",
+  "command": "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe   -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -Osize -lang=c99 -IC:\\Minepyon\\src -IC:\\Minepyon\\src\\MCAL -IC:\\Minepyon\\src\\Platform -IC:\\Minepyon\\src\\IOD -IC:\\Minepyon\\src\\MCAL\\PORT -IC:\\Minepyon\\src\\MCAL\\CGC -IC:\\Minepyon\\src\\MCAL\\TMR -IC:\\Minepyon\\src\\MCAL\\I2C -IC:\\Minepyon\\src\\MCAL\\TAUD -IC:\\Minepyon\\src\\MCAL\\ICU -IC:\\Minepyon\\src\\MCAL\\OSTM -oCMakeFiles\\Minepyon.dir\\src\\MCAL\\DMA\\DMA.c.obj C:\\Minepyon\\src\\MCAL\\DMA\\DMA.c",
+  "file": "C:\\Minepyon\\src\\MCAL\\DMA\\DMA.c",
+  "output": "CMakeFiles\\Minepyon.dir\\src\\MCAL\\DMA\\DMA.c.obj"
+},
+{
+  "directory": "C:/Minepyon/build",
+  "command": "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe   -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -Osize -lang=c99 -IC:\\Minepyon\\src -IC:\\Minepyon\\src\\MCAL -IC:\\Minepyon\\src\\Platform -IC:\\Minepyon\\src\\IOD -IC:\\Minepyon\\src\\MCAL\\PORT -IC:\\Minepyon\\src\\MCAL\\CGC -IC:\\Minepyon\\src\\MCAL\\TMR -IC:\\Minepyon\\src\\MCAL\\I2C -IC:\\Minepyon\\src\\MCAL\\TAUD -IC:\\Minepyon\\src\\MCAL\\ICU -IC:\\Minepyon\\src\\MCAL\\OSTM -oCMakeFiles\\Minepyon.dir\\src\\MCAL\\DMAI2C\\DMAI2C.c.obj C:\\Minepyon\\src\\MCAL\\DMAI2C\\DMAI2C.c",
+  "file": "C:\\Minepyon\\src\\MCAL\\DMAI2C\\DMAI2C.c",
+  "output": "CMakeFiles\\Minepyon.dir\\src\\MCAL\\DMAI2C\\DMAI2C.c.obj"
+},
+{
+  "directory": "C:/Minepyon/build",
   "command": "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe   -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -Osize -lang=c99 -IC:\\Minepyon\\src -IC:\\Minepyon\\src\\MCAL -IC:\\Minepyon\\src\\Platform -IC:\\Minepyon\\src\\IOD -IC:\\Minepyon\\src\\MCAL\\PORT -IC:\\Minepyon\\src\\MCAL\\CGC -IC:\\Minepyon\\src\\MCAL\\TMR -IC:\\Minepyon\\src\\MCAL\\I2C -IC:\\Minepyon\\src\\MCAL\\TAUD -IC:\\Minepyon\\src\\MCAL\\ICU -IC:\\Minepyon\\src\\MCAL\\OSTM -oCMakeFiles\\Minepyon.dir\\src\\MCAL\\I2C\\I2C.c.obj C:\\Minepyon\\src\\MCAL\\I2C\\I2C.c",
   "file": "C:\\Minepyon\\src\\MCAL\\I2C\\I2C.c",
   "output": "CMakeFiles\\Minepyon.dir\\src\\MCAL\\I2C\\I2C.c.obj"
 },
 {
   "directory": "C:/Minepyon/build",
-  "command": "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe   -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -Osize -lang=c99 -IC:\\Minepyon\\src -IC:\\Minepyon\\src\\MCAL -IC:\\Minepyon\\src\\Platform -IC:\\Minepyon\\src\\IOD -IC:\\Minepyon\\src\\MCAL\\PORT -IC:\\Minepyon\\src\\MCAL\\CGC -IC:\\Minepyon\\src\\MCAL\\TMR -IC:\\Minepyon\\src\\MCAL\\I2C -IC:\\Minepyon\\src\\MCAL\\TAUD -IC:\\Minepyon\\src\\MCAL\\ICU -IC:\\Minepyon\\src\\MCAL\\OSTM -oCMakeFiles\\Minepyon.dir\\src\\MCAL\\I2C\\I2C_RIIC.c.obj C:\\Minepyon\\src\\MCAL\\I2C\\I2C_RIIC.c",
-  "file": "C:\\Minepyon\\src\\MCAL\\I2C\\I2C_RIIC.c",
-  "output": "CMakeFiles\\Minepyon.dir\\src\\MCAL\\I2C\\I2C_RIIC.c.obj"
-},
-{
-  "directory": "C:/Minepyon/build",
-  "command": "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe   -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -Osize -lang=c99 -IC:\\Minepyon\\src -IC:\\Minepyon\\src\\MCAL -IC:\\Minepyon\\src\\Platform -IC:\\Minepyon\\src\\IOD -IC:\\Minepyon\\src\\MCAL\\PORT -IC:\\Minepyon\\src\\MCAL\\CGC -IC:\\Minepyon\\src\\MCAL\\TMR -IC:\\Minepyon\\src\\MCAL\\I2C -IC:\\Minepyon\\src\\MCAL\\TAUD -IC:\\Minepyon\\src\\MCAL\\ICU -IC:\\Minepyon\\src\\MCAL\\OSTM -oCMakeFiles\\Minepyon.dir\\src\\MCAL\\I2C\\I2C_SW.c.obj C:\\Minepyon\\src\\MCAL\\I2C\\I2C_SW.c",
-  "file": "C:\\Minepyon\\src\\MCAL\\I2C\\I2C_SW.c",
-  "output": "CMakeFiles\\Minepyon.dir\\src\\MCAL\\I2C\\I2C_SW.c.obj"
-},
-{
-  "directory": "C:/Minepyon/build",
   "command": "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe   -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -Osize -lang=c99 -IC:\\Minepyon\\src -IC:\\Minepyon\\src\\MCAL -IC:\\Minepyon\\src\\Platform -IC:\\Minepyon\\src\\IOD -IC:\\Minepyon\\src\\MCAL\\PORT -IC:\\Minepyon\\src\\MCAL\\CGC -IC:\\Minepyon\\src\\MCAL\\TMR -IC:\\Minepyon\\src\\MCAL\\I2C -IC:\\Minepyon\\src\\MCAL\\TAUD -IC:\\Minepyon\\src\\MCAL\\ICU -IC:\\Minepyon\\src\\MCAL\\OSTM -oCMakeFiles\\Minepyon.dir\\src\\MCAL\\ICU\\ICU.c.obj C:\\Minepyon\\src\\MCAL\\ICU\\ICU.c",
   "file": "C:\\Minepyon\\src\\MCAL\\ICU\\ICU.c",
   "output": "CMakeFiles\\Minepyon.dir\\src\\MCAL\\ICU\\ICU.c.obj"
+},
+{
+  "directory": "C:/Minepyon/build",
+  "command": "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe   -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -Osize -lang=c99 -IC:\\Minepyon\\src -IC:\\Minepyon\\src\\MCAL -IC:\\Minepyon\\src\\Platform -IC:\\Minepyon\\src\\IOD -IC:\\Minepyon\\src\\MCAL\\PORT -IC:\\Minepyon\\src\\MCAL\\CGC -IC:\\Minepyon\\src\\MCAL\\TMR -IC:\\Minepyon\\src\\MCAL\\I2C -IC:\\Minepyon\\src\\MCAL\\TAUD -IC:\\Minepyon\\src\\MCAL\\ICU -IC:\\Minepyon\\src\\MCAL\\OSTM -oCMakeFiles\\Minepyon.dir\\src\\MCAL\\INTP\\INTP.c.obj C:\\Minepyon\\src\\MCAL\\INTP\\INTP.c",
+  "file": "C:\\Minepyon\\src\\MCAL\\INTP\\INTP.c",
+  "output": "CMakeFiles\\Minepyon.dir\\src\\MCAL\\INTP\\INTP.c.obj"
 },
 {
   "directory": "C:/Minepyon/build",
@@ -64,6 +70,12 @@
   "command": "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe   -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -Osize -lang=c99 -IC:\\Minepyon\\src -IC:\\Minepyon\\src\\MCAL -IC:\\Minepyon\\src\\Platform -IC:\\Minepyon\\src\\IOD -IC:\\Minepyon\\src\\MCAL\\PORT -IC:\\Minepyon\\src\\MCAL\\CGC -IC:\\Minepyon\\src\\MCAL\\TMR -IC:\\Minepyon\\src\\MCAL\\I2C -IC:\\Minepyon\\src\\MCAL\\TAUD -IC:\\Minepyon\\src\\MCAL\\ICU -IC:\\Minepyon\\src\\MCAL\\OSTM -oCMakeFiles\\Minepyon.dir\\src\\MCAL\\PORT\\PORT.c.obj C:\\Minepyon\\src\\MCAL\\PORT\\PORT.c",
   "file": "C:\\Minepyon\\src\\MCAL\\PORT\\PORT.c",
   "output": "CMakeFiles\\Minepyon.dir\\src\\MCAL\\PORT\\PORT.c.obj"
+},
+{
+  "directory": "C:/Minepyon/build",
+  "command": "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/ccrh.exe   -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -Osize -lang=c99 -IC:\\Minepyon\\src -IC:\\Minepyon\\src\\MCAL -IC:\\Minepyon\\src\\Platform -IC:\\Minepyon\\src\\IOD -IC:\\Minepyon\\src\\MCAL\\PORT -IC:\\Minepyon\\src\\MCAL\\CGC -IC:\\Minepyon\\src\\MCAL\\TMR -IC:\\Minepyon\\src\\MCAL\\I2C -IC:\\Minepyon\\src\\MCAL\\TAUD -IC:\\Minepyon\\src\\MCAL\\ICU -IC:\\Minepyon\\src\\MCAL\\OSTM -oCMakeFiles\\Minepyon.dir\\src\\MCAL\\SPI\\SPI.c.obj C:\\Minepyon\\src\\MCAL\\SPI\\SPI.c",
+  "file": "C:\\Minepyon\\src\\MCAL\\SPI\\SPI.c",
+  "output": "CMakeFiles\\Minepyon.dir\\src\\MCAL\\SPI\\SPI.c.obj"
 },
 {
   "directory": "C:/Minepyon/build",

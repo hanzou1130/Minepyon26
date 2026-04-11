@@ -1,4 +1,4 @@
-Renesas Optimizing Linker (W3.07.00 )             16-Feb-2026 19:37:10
+Renesas Optimizing Linker (W3.07.00 )             11-Apr-2026 17:56:12
 
 *** Options ***
 
@@ -14,16 +14,18 @@ Renesas Optimizing Linker (W3.07.00 )             16-Feb-2026 19:37:10
 -library=C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/../lib/v850e3v5/rhs8n.lib
 -library=C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/../lib/v850e3v5/libmalloc.lib
 CMakeFiles\Minepyon.dir\src\APP\main.c.obj
-CMakeFiles\Minepyon.dir\src\IOD\I2C_CharDisplay.c.obj
+CMakeFiles\Minepyon.dir\src\IOD\LCD2004.c.obj
 CMakeFiles\Minepyon.dir\src\MCAL\CGC\CGC.c.obj
+CMakeFiles\Minepyon.dir\src\MCAL\DMA\DMA.c.obj
+CMakeFiles\Minepyon.dir\src\MCAL\DMAI2C\DMAI2C.c.obj
 CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C.c.obj
-CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C_RIIC.c.obj
-CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C_SW.c.obj
 CMakeFiles\Minepyon.dir\src\MCAL\ICU\ICU.c.obj
+CMakeFiles\Minepyon.dir\src\MCAL\INTP\INTP.c.obj
 CMakeFiles\Minepyon.dir\src\MCAL\JTAG\JTAG.c.obj
 CMakeFiles\Minepyon.dir\src\MCAL\MCAL.c.obj
 CMakeFiles\Minepyon.dir\src\MCAL\OSTM\OSTM.c.obj
 CMakeFiles\Minepyon.dir\src\MCAL\PORT\PORT.c.obj
+CMakeFiles\Minepyon.dir\src\MCAL\SPI\SPI.c.obj
 CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj
 CMakeFiles\Minepyon.dir\src\MCAL\TMR\TMR.c.obj
 CMakeFiles\Minepyon.dir\src\MCAL\boot.asm.obj
@@ -40,21 +42,21 @@ RESET
 EIINTTBL
                                   00000200  00000797       598   200
 .const
-                                  00008000  000080cf        d0   4
+                                  00008000  000080e7        e8   4
 .INIT_DSEC.const
-                                  000080d0  000080db         c   4
+                                  000080e8  000080f3         c   4
 .INIT_BSEC.const
-                                  000080dc  000080e3         8   4
+                                  000080f4  000080fb         8   4
 .text
-                                  000080e4  0000a843      2760   2
+                                  000080fc  0000b171      3076   2
 .data
-                                  0000a844  0000a887        44   4
+                                  0000b174  0000b1b7        44   4
 .data.R
                                   fede8000  fede8043        44   4
 .bss
-                                  fede8044  fede86e7       6a4   4
+                                  fede8044  fede89e3       9a0   4
 .stack.bss
-                                  fede86e8  fede96e7      1000   4
+                                  fede89e4  fede99e3      1000   4
 
 *** Symbol List ***
 
@@ -74,479 +76,575 @@ FILE=CMakeFiles\Minepyon.dir\src\MCAL\boot.asm.obj
 
 SECTION=.const
 FILE=CMakeFiles\Minepyon.dir\src\APP\main.c.obj
-                                  00008000  0000801a        1b
-FILE=CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C_RIIC.c.obj
-                                  0000801c  0000804b        30
+                                  00008000  00008008         9
+FILE=CMakeFiles\Minepyon.dir\src\MCAL\DMA\DMA.c.obj
+                                  0000800c  00008023        18
+  _s_dmaControllerOps.1
+                                  0000800c        18   data ,l         * 
+FILE=CMakeFiles\Minepyon.dir\src\MCAL\DMAI2C\DMAI2C.c.obj
+                                  00008024  0000803b        18
+  _s_dmaOps.1
+                                  00008024        18   data ,l         * 
+FILE=CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C.c.obj
+                                  0000803c  0000806b        30
   _s_riicBaseAddr.1
-                                  0000801c         8   data ,l         * 
+                                  0000803c         8   data ,l         * 
   _s_riicTiChannel.2
-                                  00008024         4   data ,l         * 
+                                  00008044         4   data ,l         * 
   _s_riicEeChannel.3
-                                  00008028         4   data ,l         * 
+                                  00008048         4   data ,l         * 
   _s_riicRiChannel.4
-                                  0000802c         4   data ,l         * 
+                                  0000804c         4   data ,l         * 
   _s_riicTeiChannel.5
-                                  00008030         4   data ,l         * 
+                                  00008050         4   data ,l         * 
   _s_riicOps.6
-                                  00008034        18   data ,l         * 
-FILE=CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C_SW.c.obj
-                                  0000804c  00008063        18
-  _s_swOps.1
-                                  0000804c        18   data ,l         * 
+                                  00008054        18   data ,l         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\OSTM\OSTM.c.obj
-                                  00008064  00008067         4
+                                  0000806c  0000806f         4
   _s_ostmBaseAddr.1
-                                  00008064         4   data ,l         * 
+                                  0000806c         4   data ,l         * 
+FILE=CMakeFiles\Minepyon.dir\src\MCAL\SPI\SPI.c.obj
+                                  00008070  0000807f        10
+  _s_spiDmaOps.1
+                                  00008070        10   data ,l         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj
-                                  00008068  000080a7        40
+                                  00008080  000080bf        40
   _s_taudToIcuChannel.2
-                                  00008068        20   data ,l         * 
+                                  00008080        20   data ,l         * 
   _s_taudToIcuChannelAlt.3
-                                  00008088        20   data ,l         * 
+                                  000080a0        20   data ,l         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\TMR\TMR.c.obj
-                                  000080a8  000080cf        28
+                                  000080c0  000080e7        28
   _s_tmrVMT.1
-                                  000080a8        28   data ,l         * 
+                                  000080c0        28   data ,l         * 
 
 SECTION=.INIT_DSEC.const
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\cstart.asm.obj
-                                  000080d0  000080db         c
+                                  000080e8  000080f3         c
 
 SECTION=.INIT_BSEC.const
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\cstart.asm.obj
-                                  000080dc  000080e3         8
+                                  000080f4  000080fb         8
 
 SECTION=.text
 FILE=CMakeFiles\Minepyon.dir\src\APP\main.c.obj
-                                  000080e4  0000822d       14a
-  _APP_WaitLoop.1
-                                  000080e4        1e   func ,l         * 
-  _APP_TAUD_Callback.1
-                                  00008102         a   func ,l         * 
-  _TAUD_Test
-                                  0000810c        3a   func ,g         * 
+                                  000080fc  00008137        3c
   _main
-                                  00008146        e8   func ,g         * 
-FILE=CMakeFiles\Minepyon.dir\src\IOD\I2C_CharDisplay.c.obj
-                                  0000822e  0000854f       322
-  _IOD_LCD_WaitLoop.1
-                                  0000822e        1e   func ,l         * 
-  _IOD_I2C_CharDisplay_InitConfig
-                                  0000824c        24   func ,g         * 
-  _IOD_LCD_WriteRaw.1
-                                  00008270        2e   func ,l         * 
-  _IOD_LCD_PulseNibble.1
-                                  0000829e        52   func ,l         * 
-  _IOD_LCD_WriteByte.1
-                                  000082f0        26   func ,l         * 
-  _IOD_LCD_WriteCommand.1
-                                  00008316        30   func ,l         * 
-  _IOD_LCD_WriteData.1
-                                  00008346        1e   func ,l         * 
-  _IOD_I2C_CharDisplay_Constructor
-                                  00008364       122   func ,g         * 
-  _IOD_I2C_CharDisplay_Clear
-                                  00008486         e   func ,g         * 
-  _IOD_I2C_CharDisplay_SetCursor
-                                  00008494        20   func ,g         * 
-  _IOD_I2C_CharDisplay_WriteString
-                                  000084b4        38   func ,g         * 
-  _IOD_I2C_CharDisplay_WriteLine16
-                                  000084ec        64   func ,g         * 
+                                  000080fc        3c   func ,g         * 
+FILE=CMakeFiles\Minepyon.dir\src\IOD\LCD2004.c.obj
+                                  00008138  00008477       340
+  _LCD_WaitLoop.1
+                                  00008138        1e   func ,l         * 
+  _LCD_InitConfig
+                                  00008156        22   func ,g         * 
+  _LCD_Connect
+                                  00008178         6   func ,g         * 
+  _LCD_WriteBurst.1
+                                  0000817e        2c   func ,l         * 
+  _LCD_PulseNibble.1
+                                  000081aa        4a   func ,l         * 
+  _LCD_WriteByte.1
+                                  000081f4        64   func ,l         * 
+  _LCD_WriteCommand.1
+                                  00008258        30   func ,l         * 
+  _LCD_WriteData.1
+                                  00008288        1e   func ,l         * 
+  _LCD_Constructor
+                                  000082a6       114   func ,g         * 
+  _LCD_Clear
+                                  000083ba         e   func ,g         * 
+  _LCD_SetCursor
+                                  000083c8        20   func ,g         * 
+  _LCD_WriteString
+                                  000083e8        2c   func ,g         * 
+  _LCD_WriteLine16
+                                  00008414        64   func ,g         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\CGC\CGC.c.obj
-                                  00008550  00008741       1f2
+                                  00008478  00008675       1fe
   _CGC_WaitWhileMasked.1
-                                  00008550        1c   func ,l         * 
+                                  00008478        1c   func ,l         * 
   _CGC_SetHSIntOSC
-                                  0000856c         a   func ,g         * 
+                                  00008494         a   func ,g         * 
   _MainOSC_WaitOperation.1
-                                  00008576        24   func ,l         * 
+                                  0000849e        24   func ,l         * 
   _CGC_SetMainOSC
-                                  0000859a        a2   func ,g         * 
+                                  000084c2        a2   func ,g         * 
   _CGC_MainOSC_Start
-                                  0000863c         2   func ,g         * 
+                                  00008564         2   func ,g         * 
   _CGC_Constructor
-                                  0000863e       104   func ,g         * 
+                                  00008566       110   func ,g         * 
+FILE=CMakeFiles\Minepyon.dir\src\MCAL\DMA\DMA.c.obj
+                                  00008676  000089e5       370
+  _DMA_Controller_Open.1
+                                  00008676        20   func ,l         * 
+  _DMA_Controller_Close.1
+                                  00008696        20   func ,l         * 
+  _DMA_Controller_Configure.1
+                                  000086b6        70   func ,l         * 
+  _DMA_Controller_Start.1
+                                  00008726        20   func ,l         * 
+  _DMA_Controller_Wait.1
+                                  00008746        24   func ,l         * 
+  _DMA_Controller_Abort.1
+                                  0000876a        20   func ,l         * 
+  _DMA_Constructor
+                                  0000878a        5a   func ,g         * 
+  _DMA_Destructor
+                                  000087e4        38   func ,g         * 
+  _DMA_SetOps
+                                  0000881c        10   func ,g         * 
+  _DMA_SetCallback
+                                  0000882c        10   func ,g         * 
+  _DMA_Configure
+                                  0000883c        58   func ,g         * 
+  _DMA_Start
+                                  00008894        48   func ,g         * 
+  _DMA_Wait
+                                  000088dc        4e   func ,g         * 
+  _DMA_Abort
+                                  0000892a        38   func ,g         * 
+  _DMA_HandleInterrupt
+                                  00008962        20   func ,g         * 
+  _DMA_Controller_InitConfig
+                                  00008982        36   func ,g         * 
+  _DMA_Attach
+                                  000089b8        2e   func ,g         * 
+FILE=CMakeFiles\Minepyon.dir\src\MCAL\DMAI2C\DMAI2C.c.obj
+                                  000089e6  00008e19       434
+  _I2C_DMA_InitConfig
+                                  000089e6        42   func ,g         * 
+  _I2C_DMA_AttachDma
+                                  00008a28        10   func ,g         * 
+  _I2C_DMA_Attach
+                                  00008a38        1e   func ,g         * 
+  _I2C_DMA_Open.1
+                                  00008a56        92   func ,l         * 
+  _I2C_DMA_Close.1
+                                  00008ae8        4c   func ,l         * 
+  _I2C_DMA_SetClock.1
+                                  00008b34        20   func ,l         * 
+  _I2C_DMA_Write.1
+                                  00008b54        7a   func ,l         * 
+  _I2C_DMA_Read.1
+                                  00008bce        94   func ,l         * 
+  _I2C_DMA_WriteRead.1
+                                  00008c62        d0   func ,l         * 
+  _I2C_DMA_CopyToTxShadow.1
+                                  00008d32        58   func ,l         * 
+  _I2C_DMA_CopyFromRxShadow.1
+                                  00008d8a        58   func ,l         * 
+  _I2C_DMA_MemoryCopy.1
+                                  00008de2        38   func ,l         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C.c.obj
-                                  00008742  00008943       202
-  _I2C_InitConfig
-                                  00008742        24   func ,g         * 
+                                  00008e1a  00009b5d       d44
   _I2C_Constructor
-                                  00008766        38   func ,g         * 
+                                  00008e1a        44   func ,g         * 
   _I2C_Destructor
-                                  0000879e        38   func ,g         * 
+                                  00008e5e        30   func ,g         * 
   _I2C_SetOps
-                                  000087d6        10   func ,g         * 
+                                  00008e8e         a   func ,g         * 
   _I2C_SetAddress7
-                                  000087e6        10   func ,g         * 
+                                  00008e98         a   func ,g         * 
   _I2C_SetClock
-                                  000087f6        2a   func ,g         * 
+                                  00008ea2        24   func ,g         * 
   _I2C_SetTimeoutLoop
-                                  00008820         c   func ,g         * 
+                                  00008ec6         6   func ,g         * 
   _I2C_Write
-                                  0000882c        4c   func ,g         * 
+                                  00008ecc        2a   func ,g         * 
   _I2C_Read
-                                  00008878        4c   func ,g         * 
+                                  00008ef6        2a   func ,g         * 
   _I2C_WriteRead
-                                  000088c4        60   func ,g         * 
-  _I2C_CheckTxArgs.1
-                                  00008924        10   func ,l         * 
-  _I2C_CheckRxArgs.1
-                                  00008934        10   func ,l         * 
-FILE=CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C_RIIC.c.obj
-                                  00008944  0000957d       c3a
+                                  00008f20        32   func ,g         * 
   _I2C_RIIC_InitConfig
-                                  00008944        ae   func ,g         * 
+                                  00008f52        a2   func ,g         * 
   _I2C_RIIC_Attach
-                                  000089f2        1e   func ,g         * 
+                                  00008ff4        14   func ,g         * 
   _I2C_RIIC_Open.1
-                                  00008a10       170   func ,l         * 
+                                  00009008       180   func ,l         * 
   _I2C_RIIC_Close.1
-                                  00008b80        58   func ,l         * 
+                                  00009188        40   func ,l         * 
   _I2C_RIIC_SetClock.1
-                                  00008bd8        c0   func ,l         * 
+                                  000091c8        bc   func ,l         * 
   _I2C_RIIC_Write.1
-                                  00008c98       160   func ,l         * 
+                                  00009284       15e   func ,l         * 
   _I2C_RIIC_Read.1
-                                  00008df8       162   func ,l         * 
+                                  000093e2       15c   func ,l         * 
   _I2C_RIIC_WriteRead.1
-                                  00008f5a       204   func ,l         * 
-  _I2C_RIIC_Reg8.1
-                                  0000915e         8   func ,l         * 
-  _I2C_RIIC_Read8.1
-                                  00009166        10   func ,l         * 
-  _I2C_RIIC_Write8.1
-                                  00009176        12   func ,l         * 
-  _I2C_RIIC_ClearStatus.1
-                                  00009188        1e   func ,l         * 
-  _I2C_RIIC_WaitSet.1
-                                  000091a6        2c   func ,l         * 
-  _I2C_RIIC_WaitClear.1
-                                  000091d2        28   func ,l         * 
-  _I2C_RIIC_WaitTxReady.1
-                                  000091fa        8a   func ,l         * 
-  _I2C_RIIC_WaitRxReady.1
-                                  00009284        3c   func ,l         * 
-  _I2C_RIIC_IssueStart.1
-                                  000092c0        7c   func ,l         * 
-  _I2C_RIIC_IssueStop.1
-                                  0000933c        36   func ,l         * 
+                                  0000953e       200   func ,l         * 
   _I2C_RIIC_Delay.1
-                                  00009372        26   func ,l         * 
+                                  0000973e        26   func ,l         * 
   _I2C_RIIC_SCL_Low.1
-                                  00009398        1e   func ,l         * 
+                                  00009764        1e   func ,l         * 
   _I2C_RIIC_SDA_Low.1
-                                  000093b6        1e   func ,l         * 
+                                  00009782        1e   func ,l         * 
   _I2C_RIIC_SDA_Read.1
-                                  000093d4        16   func ,l         * 
+                                  000097a0        16   func ,l         * 
   _I2C_RIIC_Start.1
-                                  000093ea        3c   func ,l         * 
+                                  000097b6        3c   func ,l         * 
   _I2C_RIIC_Stop.1
-                                  00009426        34   func ,l         * 
+                                  000097f2        34   func ,l         * 
   _I2C_RIIC_WriteByte.1
-                                  0000945a        8c   func ,l         * 
+                                  00009826        8c   func ,l         * 
   _I2C_RIIC_ReadByte.1
-                                  000094e6        98   func ,l         * 
-FILE=CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C_SW.c.obj
-                                  0000957e  00009a03       486
-  _I2C_SW_InitConfig
-                                  0000957e        2a   func ,g         * 
-  _I2C_SW_Attach
-                                  000095a8        16   func ,g         * 
-  _I2C_SW_Open.1
-                                  000095be        52   func ,l         * 
-  _I2C_SW_Close.1
-                                  00009610        2e   func ,l         * 
-  _I2C_SW_SetClock.1
-                                  0000963e        34   func ,l         * 
-  _I2C_SW_Write.1
-                                  00009672        72   func ,l         * 
-  _I2C_SW_Read.1
-                                  000096e4        7a   func ,l         * 
-  _I2C_SW_WriteRead.1
-                                  0000975e        aa   func ,l         * 
-  _I2C_SW_Delay.1
-                                  00009808        26   func ,l         * 
-  _I2C_SW_SCL_Low.1
-                                  0000982e        1a   func ,l         * 
-  _I2C_SW_SDA_Low.1
-                                  00009848        1e   func ,l         * 
-  _I2C_SW_SDA_Read.1
-                                  00009866        16   func ,l         * 
-  _I2C_SW_Start.1
-                                  0000987c        3a   func ,l         * 
-  _I2C_SW_Stop.1
-                                  000098b6        32   func ,l         * 
-  _I2C_SW_WriteByte.1
-                                  000098e8        88   func ,l         * 
-  _I2C_SW_ReadByte.1
-                                  00009970        94   func ,l         * 
+                                  000098b2        98   func ,l         * 
+  _I2C_RIIC_Reg8.1
+                                  0000994a         8   func ,l         * 
+  _I2C_RIIC_Read8.1
+                                  00009952        10   func ,l         * 
+  _I2C_RIIC_Write8.1
+                                  00009962        12   func ,l         * 
+  _I2C_RIIC_ClearStatus.1
+                                  00009974        1e   func ,l         * 
+  _I2C_RIIC_WaitSet.1
+                                  00009992        2c   func ,l         * 
+  _I2C_RIIC_WaitClear.1
+                                  000099be        28   func ,l         * 
+  _I2C_RIIC_WaitTxReady.1
+                                  000099e6        8a   func ,l         * 
+  _I2C_RIIC_WaitRxReady.1
+                                  00009a70        3c   func ,l         * 
+  _I2C_RIIC_IssueStart.1
+                                  00009aac        7c   func ,l         * 
+  _I2C_RIIC_IssueStop.1
+                                  00009b28        36   func ,l         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\ICU\ICU.c.obj
-                                  00009a04  00009b07       104
+                                  00009b5e  00009d19       1bc
+  _ICU_NormalizeChannel.1
+                                  00009b5e        24   func ,l         * 
   _ICU_GetICREG.1
-                                  00009a04        1e   func ,l         * 
+                                  00009b82        1e   func ,l         * 
+  _ICU_GetExternalSenseReg.1
+                                  00009ba0         e   func ,l         * 
   _TrapHandler
-                                  00009a22         2   func ,g         * 
+                                  00009bae         2   func ,g         * 
   _TrapHandler_EI
-                                  00009a24         2   func ,g         * 
+                                  00009bb0         2   func ,g         * 
   _ICU_Constructor
-                                  00009a26        1c   func ,g         * 
+                                  00009bb2        2c   func ,g         * 
   _ICU_SetCallback
-                                  00009a42        10   func ,g         * 
+                                  00009bde        26   func ,g         * 
   _ICU_Enable
-                                  00009a52        24   func ,g         * 
+                                  00009c04        2c   func ,g         * 
   _ICU_Disable
-                                  00009a76        18   func ,g         * 
+                                  00009c30        28   func ,g         * 
   _ICU_ClrRF
-                                  00009a8e        18   func ,g         * 
+                                  00009c58        28   func ,g         * 
+  _ICU_SetRF
+                                  00009c80        28   func ,g         * 
   _ICU_Handler
-                                  00009aa6        4c   func ,g         * 
+                                  00009ca8        46   func ,g         * 
   _ICU_SetExternalSense
-                                  00009af2        16   func ,g         * 
+                                  00009cee        1c   func ,g         * 
+  _ICU_GetExternalSenseRaw
+                                  00009d0a        10   func ,g         * 
+FILE=CMakeFiles\Minepyon.dir\src\MCAL\INTP\INTP.c.obj
+                                  00009d1a  00009e15        fc
+  _INTP_InitConfig
+                                  00009d1a        30   func ,g         * 
+  _INTP_Constructor
+                                  00009d4a        6e   func ,g         * 
+  _INTP_SetSense
+                                  00009db8        12   func ,g         * 
+  _INTP_SetCallback
+                                  00009dca        1c   func ,g         * 
+  _INTP_Enable
+                                  00009de6        22   func ,g         * 
+  _INTP_Disable
+                                  00009e08         e   func ,g         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\JTAG\JTAG.c.obj
-                                  00009b08  00009b0b         4
+                                  00009e16  00009e19         4
   _JTAG_Constructor
-                                  00009b08         2   func ,g         * 
+                                  00009e16         2   func ,g         * 
   _JTAG_Destructor
-                                  00009b0a         2   func ,g         * 
+                                  00009e18         2   func ,g         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\MCAL.c.obj
-                                  00009b0c  00009b69        5e
+                                  00009e1a  0000a04d       234
   _MCAL_Constructor
-                                  00009b0c        50   func ,g         * 
+                                  00009e1a       19e   func ,g         * 
   _MCAL_Destructor
-                                  00009b5c         a   func ,g         * 
+                                  00009fb8        3a   func ,g         * 
   _MCAL_Sleep
-                                  00009b66         2   func ,g         * 
+                                  00009ff2         2   func ,g         * 
   _MCAL_Wakeup
-                                  00009b68         2   func ,g         * 
+                                  00009ff4         2   func ,g         * 
+  _MCAL_SoftDma_Open.1
+                                  00009ff6         4   func ,l         * 
+  _MCAL_SoftDma_Close.1
+                                  00009ffa         4   func ,l         * 
+  _MCAL_SoftDma_Configure.1
+                                  00009ffe         8   func ,l         * 
+  _MCAL_SoftDma_Start.1
+                                  0000a006        40   func ,l         * 
+  _MCAL_SoftDma_Wait.1
+                                  0000a046         4   func ,l         * 
+  _MCAL_SoftDma_Abort.1
+                                  0000a04a         4   func ,l         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\OSTM\OSTM.c.obj
-                                  00009b6a  00009d4d       1e4
+                                  0000a04e  0000a231       1e4
   _OSTM_Setup
-                                  00009b6a        1e   func ,g         * 
+                                  0000a04e        1e   func ,g         * 
   _OSTM_Constructor
-                                  00009b88        50   func ,g         * 
+                                  0000a06c        50   func ,g         * 
   _OSTM_Destructor
-                                  00009bd8        24   func ,g         * 
+                                  0000a0bc        24   func ,g         * 
   _OSTM_Start
-                                  00009bfc        1a   func ,g         * 
+                                  0000a0e0        1a   func ,g         * 
   _OSTM_Stop
-                                  00009c16        16   func ,g         * 
+                                  0000a0fa        16   func ,g         * 
   _OSTM_SetMode
-                                  00009c2c        2e   func ,g         * 
+                                  0000a110        2e   func ,g         * 
   _OSTM_SetInterval
-                                  00009c5a        30   func ,g         * 
+                                  0000a13e        30   func ,g         * 
   _OSTM_SetFreerun
-                                  00009c8a         4   func ,g         * 
+                                  0000a16e         4   func ,g         * 
   _OSTM_GetCounter
-                                  00009c8e        18   func ,g         * 
+                                  0000a172        18   func ,g         * 
   _OSTM_GetCompare
-                                  00009ca6        14   func ,g         * 
+                                  0000a18a        14   func ,g         * 
   _OSTM_SetCompare
-                                  00009cba        1a   func ,g         * 
+                                  0000a19e        1a   func ,g         * 
   _OSTM_SetCallback
-                                  00009cd4        30   func ,g         * 
+                                  0000a1b8        30   func ,g         * 
   _OSTM_HandleInterrupt
-                                  00009d04        16   func ,g         * 
+                                  0000a1e8        16   func ,g         * 
   _OSTM_RegCMP.1
-                                  00009d1a        10   func ,l         * 
+                                  0000a1fe        10   func ,l         * 
   _OSTM_RegTT.1
-                                  00009d2a        14   func ,l         * 
+                                  0000a20e        14   func ,l         * 
   _OSTM_IrqHandler_0.1
-                                  00009d3e        10   func ,l         * 
+                                  0000a222        10   func ,l         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\PORT\PORT.c.obj
-                                  00009d4e  00009f99       24c
+                                  0000a232  0000a4ab       27a
   _PORT_GetMask.1
-                                  00009d4e         a   func ,l         * 
+                                  0000a232         a   func ,l         * 
   _PORT_WriteBit.1
-                                  00009d58        26   func ,l         * 
+                                  0000a23c        26   func ,l         * 
   _PORT_WriteProtected16.1
-                                  00009d7e        22   func ,l         * 
+                                  0000a262        22   func ,l         * 
   _PORT_WriteProtectedBit.1
-                                  00009da0        2a   func ,l         * 
+                                  0000a284        2a   func ,l         * 
   _PORT_Constructor
-                                  00009dca        3a   func ,g         * 
+                                  0000a2ae        46   func ,g         * 
   _PORT_SetMode
-                                  00009e04         e   func ,g         * 
+                                  0000a2f4         e   func ,g         * 
   _PORT_SetDirection
-                                  00009e12         e   func ,g         * 
+                                  0000a302         e   func ,g         * 
   _PORT_SetPullup
-                                  00009e20        12   func ,g         * 
+                                  0000a310        12   func ,g         * 
   _PORT_SetDrive
-                                  00009e32        36   func ,g         * 
+                                  0000a322        36   func ,g         * 
   _PORT_SetFunction
-                                  00009e68        80   func ,g         * 
+                                  0000a358        80   func ,g         * 
+  _PORT_SetInputBuffer
+                                  0000a3d8        22   func ,g         * 
   _PORT_SetBidirection
-                                  00009ee8        22   func ,g         * 
+                                  0000a3fa        22   func ,g         * 
   _PORT_SetPeripheralInput
-                                  00009f0a        22   func ,g         * 
+                                  0000a41c        22   func ,g         * 
   _PORT_SetOpenDrain
-                                  00009f2c        22   func ,g         * 
+                                  0000a43e        22   func ,g         * 
   _PORT_Write
-                                  00009f4e        10   func ,g         * 
+                                  0000a460        10   func ,g         * 
   _PORT_Read
-                                  00009f5e        20   func ,g         * 
+                                  0000a470        20   func ,g         * 
   _PORT_Toggle
-                                  00009f7e        1c   func ,g         * 
+                                  0000a490        1c   func ,g         * 
+FILE=CMakeFiles\Minepyon.dir\src\MCAL\SPI\SPI.c.obj
+                                  0000a4ac  0000a8c7       41c
+  _SPI_FromDMAResult.1
+                                  0000a4ac        2e   func ,l         * 
+  _SPI_DMA_ConfigureOutputPin.1
+                                  0000a4da        22   func ,l         * 
+  _SPI_DMA_Open.1
+                                  0000a4fc        78   func ,l         * 
+  _SPI_DMA_Close.1
+                                  0000a574        20   func ,l         * 
+  _SPI_DMA_SetBitRate.1
+                                  0000a594         8   func ,l         * 
+  _SPI_DMA_Transfer.1
+                                  0000a59c       12a   func ,l         * 
+  _SPI_Constructor
+                                  0000a6c6        50   func ,g         * 
+  _SPI_Destructor
+                                  0000a716        38   func ,g         * 
+  _SPI_SetOps
+                                  0000a74e        10   func ,g         * 
+  _SPI_SetBitRate
+                                  0000a75e        2a   func ,g         * 
+  _SPI_Transfer
+                                  0000a788        30   func ,g         * 
+  _SPI_DMA_InitConfig
+                                  0000a7b8        70   func ,g         * 
+  _SPI_DMA_SetPins
+                                  0000a828        44   func ,g         * 
+  _SPI_DMA_SetPinFunctions
+                                  0000a86c        14   func ,g         * 
+  _SPI_DMA_SetRegisterMap
+                                  0000a880        10   func ,g         * 
+  _SPI_DMA_AttachDma
+                                  0000a890        10   func ,g         * 
+  _SPI_AttachDma
+                                  0000a8a0        28   func ,g         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj
-                                  00009f9a  0000a1bb       222
+                                  0000a8c8  0000aae9       222
   _TAUD_InitConfig
-                                  00009f9a         e   func ,g         * 
+                                  0000a8c8         e   func ,g         * 
   _TAUD_Constructor
-                                  00009fa8        66   func ,g         * 
+                                  0000a8d6        66   func ,g         * 
   _TAUD_Destructor
-                                  0000a00e        24   func ,g         * 
+                                  0000a93c        24   func ,g         * 
   _TAUD_Start
-                                  0000a032        12   func ,g         * 
+                                  0000a960        12   func ,g         * 
   _TAUD_Stop
-                                  0000a044        12   func ,g         * 
+                                  0000a972        12   func ,g         * 
   _TAUD_GetCounter
-                                  0000a056         e   func ,g         * 
+                                  0000a984         e   func ,g         * 
   _TAUD_GetReload
-                                  0000a064        12   func ,g         * 
+                                  0000a992        12   func ,g         * 
   _TAUD_SetReload
-                                  0000a076        16   func ,g         * 
+                                  0000a9a4        16   func ,g         * 
   _TAUD_SetMode
-                                  0000a08c        22   func ,g         * 
+                                  0000a9ba        22   func ,g         * 
   _TAUD_IsRunning
-                                  0000a0ae        1c   func ,g         * 
+                                  0000a9dc        1c   func ,g         * 
   _TAUD_SetCallback
-                                  0000a0ca        78   func ,g         * 
+                                  0000a9f8        78   func ,g         * 
   _TAUD_HandleInterrupt
-                                  0000a142        24   func ,g         * 
+                                  0000aa70        24   func ,g         * 
   _TAUD_IrqDispatch.1
-                                  0000a166        16   func ,l         * 
+                                  0000aa94        16   func ,l         * 
   _TAUD_IrqHandler_0.1
-                                  0000a17c         4   func ,l         * 
+                                  0000aaaa         4   func ,l         * 
   _TAUD_IrqHandler_1.1
-                                  0000a180         4   func ,l         * 
+                                  0000aaae         4   func ,l         * 
   _TAUD_IrqHandler_2.1
-                                  0000a184         4   func ,l         * 
+                                  0000aab2         4   func ,l         * 
   _TAUD_IrqHandler_3.1
-                                  0000a188         4   func ,l         * 
+                                  0000aab6         4   func ,l         * 
   _TAUD_IrqHandler_4.1
-                                  0000a18c         4   func ,l         * 
+                                  0000aaba         4   func ,l         * 
   _TAUD_IrqHandler_5.1
-                                  0000a190         4   func ,l         * 
+                                  0000aabe         4   func ,l         * 
   _TAUD_IrqHandler_6.1
-                                  0000a194         4   func ,l         * 
+                                  0000aac2         4   func ,l         * 
   _TAUD_IrqHandler_7.1
-                                  0000a198         4   func ,l         * 
+                                  0000aac6         4   func ,l         * 
   _TAUD_IrqHandler_8.1
-                                  0000a19c         4   func ,l         * 
+                                  0000aaca         4   func ,l         * 
   _TAUD_IrqHandler_9.1
-                                  0000a1a0         4   func ,l         * 
+                                  0000aace         4   func ,l         * 
   _TAUD_IrqHandler_10.1
-                                  0000a1a4         4   func ,l         * 
+                                  0000aad2         4   func ,l         * 
   _TAUD_IrqHandler_11.1
-                                  0000a1a8         4   func ,l         * 
+                                  0000aad6         4   func ,l         * 
   _TAUD_IrqHandler_12.1
-                                  0000a1ac         4   func ,l         * 
+                                  0000aada         4   func ,l         * 
   _TAUD_IrqHandler_13.1
-                                  0000a1b0         4   func ,l         * 
+                                  0000aade         4   func ,l         * 
   _TAUD_IrqHandler_14.1
-                                  0000a1b4         4   func ,l         * 
+                                  0000aae2         4   func ,l         * 
   _TAUD_IrqHandler_15.1
-                                  0000a1b8         4   func ,l         * 
+                                  0000aae6         4   func ,l         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\TMR\TMR.c.obj
-                                  0000a1bc  0000a3d1       216
+                                  0000aaea  0000acff       216
   _TMR_Constructor
-                                  0000a1bc        90   func ,g         * 
+                                  0000aaea        90   func ,g         * 
   _TMR_Destructor
-                                  0000a24c        14   func ,g         * 
+                                  0000ab7a        14   func ,g         * 
   _TMR_Start
-                                  0000a260        14   func ,g         * 
+                                  0000ab8e        14   func ,g         * 
   _TMR_Stop
-                                  0000a274        14   func ,g         * 
+                                  0000aba2        14   func ,g         * 
   _TMR_GetCounter
-                                  0000a288        14   func ,g         * 
+                                  0000abb6        14   func ,g         * 
   _TMR_GetReload
-                                  0000a29c        14   func ,g         * 
+                                  0000abca        14   func ,g         * 
   _TMR_SetReload
-                                  0000a2b0        14   func ,g         * 
+                                  0000abde        14   func ,g         * 
   _TMR_SetMode
-                                  0000a2c4        14   func ,g         * 
+                                  0000abf2        14   func ,g         * 
   _TMR_IsRunning
-                                  0000a2d8        14   func ,g         * 
+                                  0000ac06        14   func ,g         * 
   _TMR_SetCallback
-                                  0000a2ec        14   func ,g         * 
+                                  0000ac1a        14   func ,g         * 
   _TMR_HandleInterrupt
-                                  0000a300        14   func ,g         * 
+                                  0000ac2e        14   func ,g         * 
   _TMR_VmtDestructor.1
-                                  0000a314         e   func ,l         * 
+                                  0000ac42         e   func ,l         * 
   _TMR_VmtStart.1
-                                  0000a322        12   func ,l         * 
+                                  0000ac50        12   func ,l         * 
   _TMR_VmtStop.1
-                                  0000a334        12   func ,l         * 
+                                  0000ac62        12   func ,l         * 
   _TMR_VmtGetCounter.1
-                                  0000a346         e   func ,l         * 
+                                  0000ac74         e   func ,l         * 
   _TMR_VmtGetReload.1
-                                  0000a354         e   func ,l         * 
+                                  0000ac82         e   func ,l         * 
   _TMR_VmtSetReload.1
-                                  0000a362         e   func ,l         * 
+                                  0000ac90         e   func ,l         * 
   _TMR_VmtSetMode.1
-                                  0000a370        1a   func ,l         * 
+                                  0000ac9e        1a   func ,l         * 
   _TMR_VmtIsRunning.1
-                                  0000a38a        1c   func ,l         * 
+                                  0000acb8        1c   func ,l         * 
   _TMR_VmtSetCallback.1
-                                  0000a3a6         6   func ,l         * 
+                                  0000acd4         6   func ,l         * 
   _TMR_VmtHandleInterrupt.1
-                                  0000a3ac        26   func ,l         * 
+                                  0000acda        26   func ,l         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\boot.asm.obj
-                                  0000a3d2  0000a47d        ac
+                                  0000ad00  0000adab        ac
   _ICU_Dispatcher
-                                  0000a3d2         0   none ,l         * 
+                                  0000ad00         0   none ,l         * 
   __start
-                                  0000a3e2         0   none ,l         * 
+                                  0000ad10         0   none ,l         * 
   _hdwinit
-                                  0000a43c         0   none ,l         * 
+                                  0000ad6a         0   none ,l         * 
   _zeroclr4
-                                  0000a452         0   none ,l         * 
+                                  0000ad80         0   none ,l         * 
   _set_table_reference_method
-                                  0000a460         0   none ,l         * 
+                                  0000ad8e         0   none ,l         * 
   _EnableEI
-                                  0000a478         0   none ,g         * 
+                                  0000ada6         0   none ,g         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\cstart.asm.obj
-                                  0000a47e  0000a4fb        7e
+                                  0000adac  0000ae29        7e
   __cstart
-                                  0000a47e         0   none ,g         * 
+                                  0000adac         0   none ,g         * 
   _exit
-                                  0000a4f6         0   none ,l         * 
+                                  0000ae24         0   none ,l         * 
 FILE=CMakeFiles\Minepyon.dir\src\PLATFORM\Platform.c.obj
-                                  0000a4fc  0000a51f        24
+                                  0000ae2a  0000ae4d        24
   _Platform_Constructor
-                                  0000a4fc        14   func ,g         * 
+                                  0000ae2a        14   func ,g         * 
   _Platform_Destructor
-                                  0000a510         8   func ,g         * 
+                                  0000ae3e         8   func ,g         * 
   _Platform_Sleep
-                                  0000a518         4   func ,g         * 
+                                  0000ae46         4   func ,g         * 
   _Platform_Wakeup
-                                  0000a51c         4   func ,g         * 
+                                  0000ae4a         4   func ,g         * 
 FILE=initsct_rh
-                                  0000a520  0000a5cf        b0
+                                  0000ae4e  0000aefd        b0
   __INITSCT_RH
-                                  0000a520         0   none ,g         * 
+                                  0000ae4e         0   none ,g         * 
 FILE=udiv64
-                                  0000a5d0  0000a617        48
+                                  0000aefe  0000af45        48
   __COM_udiv64
-                                  0000a5d0         0   none ,g         * 
+                                  0000aefe         0   none ,g         * 
 FILE=udiv64core
-                                  0000a618  0000a843       22c
+                                  0000af46  0000b171       22c
   __REL_zerodiv
-                                  0000a618         0   none ,g         * 
+                                  0000af46         0   none ,g         * 
   __REL_div641664
-                                  0000a61e         0   none ,g         * 
+                                  0000af4c         0   none ,g         * 
   __REL_div646416
-                                  0000a654         0   none ,g         * 
+                                  0000af82         0   none ,g         * 
   __REL_div643248_4
-                                  0000a68e         0   none ,g         * 
+                                  0000afbc         0   none ,g         * 
   __REL_div644832_4
-                                  0000a778         0   none ,g         * 
+                                  0000b0a6         0   none ,g         * 
 
 SECTION=.data
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\OSTM\OSTM.c.obj
-                                  0000a844  0000a847         4
+                                  0000b174  0000b177         4
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj
-                                  0000a848  0000a887        40
+                                  0000b178  0000b1b7        40
 
 SECTION=.data.R
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\OSTM\OSTM.c.obj
@@ -560,57 +658,79 @@ FILE=CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj
 
 SECTION=.bss
 FILE=CMakeFiles\Minepyon.dir\src\APP\main.c.obj
-                                  fede8044  fede808f        4c
-  _LED17.1
-                                  fede8044        14   data ,l         * 
-  _s_taud0.2
-                                  fede8058         c   data ,l         * 
-  _s_lcd.3
-                                  fede8064        24   data ,l         * 
-  _s_lcdInitResult.4
-                                  fede8088         4   data ,l         * 
-  _s_lcdTextResult.5
-                                  fede808c         4   data ,l         * 
+                                  fede8044  fede806f        2c
+  _LCD.1
+                                  fede8044        28   data ,l         * 
+  _lcdWriteResult.2
+                                  fede806c         4   data ,l         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\CGC\CGC.c.obj
-                                  fede8090  fede8093         4
+                                  fede8070  fede8073         4
   _g_cg_sync_read
-                                  fede8090         4   data ,g         * 
-FILE=CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C_RIIC.c.obj
-                                  fede8094  fede8097         4
+                                  fede8070         4   data ,g         * 
+FILE=CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C.c.obj
+                                  fede8074  fede8077         4
   _g_riic_diag_last_sr2
-                                  fede8094         1   data ,g         * 
+                                  fede8074         1   data ,g         * 
   _g_riic_diag_last_cr2
-                                  fede8095         1   data ,g         * 
+                                  fede8075         1   data ,g         * 
   _g_riic_diag_last_stage
-                                  fede8096         1   data ,g         * 
+                                  fede8076         1   data ,g         * 
   _g_riic_diag_last_result
-                                  fede8097         1   data ,g         * 
+                                  fede8077         1   data ,g         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\ICU\ICU.c.obj
-                                  fede8098  fede862f       598
+                                  fede8078  fede8617       5a0
   _ICU_Callback.1
-                                  fede8098       598   data ,l         * 
+                                  fede8078       598   data ,l         * 
+  _ICU_DiagLastChannel
+                                  fede8610         2   data ,g         * 
+  _ICU_DiagHitCount
+                                  fede8614         4   data ,g         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\MCAL.c.obj
-                                  fede8630  fede86a3        74
+                                  fede8618  fede899f       388
+  _DMA_SPI0_TX
+                                  fede8618        34   data ,g         * 
+  _DMA_SPI0_RX
+                                  fede864c        34   data ,g         * 
+  _DMA_SPI0_TX_CTRL
+                                  fede8680        28   data ,g         * 
+  _DMA_SPI0_RX_CTRL
+                                  fede86a8        28   data ,g         * 
+  _DMA_I2C0_TX
+                                  fede86d0        34   data ,g         * 
+  _DMA_I2C0_RX
+                                  fede8704        34   data ,g         * 
+  _DMA_I2C0_TX_CTRL
+                                  fede8738        28   data ,g         * 
+  _DMA_I2C0_RX_CTRL
+                                  fede8760        28   data ,g         * 
   _OS_TMR
-                                  fede8630        20   data ,g         * 
-  _I2C_0
-                                  fede8650        18   data ,g         * 
+                                  fede8788        20   data ,g         * 
+  _I2C0
+                                  fede87a8        18   data ,g         * 
+  _I2C0_DMA
+                                  fede87c0        18   data ,g         * 
   _I2C_RIIC_0
-                                  fede8668        3c   data ,g         * 
+                                  fede87d8        44   data ,g         * 
+  _I2C_DMA_0
+                                  fede881c        f0   data ,g         * 
+  _SPI0
+                                  fede890c        20   data ,g         * 
+  _SPI0_DMA_IF
+                                  fede892c        74   data ,g         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\OSTM\OSTM.c.obj
-                                  fede86a4  fede86a7         4
+                                  fede89a0  fede89a3         4
   _s_ostmInstance.3
-                                  fede86a4         4   data ,l         * 
+                                  fede89a0         4   data ,l         * 
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj
-                                  fede86a8  fede86e7        40
+                                  fede89a4  fede89e3        40
   _s_taudInstance.1
-                                  fede86a8        40   data ,l         * 
+                                  fede89a4        40   data ,l         * 
 
 SECTION=.stack.bss
 FILE=CMakeFiles\Minepyon.dir\src\MCAL\cstart.asm.obj
-                                  fede86e8  fede96e7      1000
+                                  fede89e4  fede99e3      1000
   _stacktop
-                                  fede96e8         0   none ,l         * 
+                                  fede99e4         0   none ,l         * 
 
 Absolute value symbols
 FILE=rlink_generates_01
@@ -620,41 +740,41 @@ FILE=rlink_generates_01
                                   00000000         0   none ,g         * 
 FILE=rlink_generates_02
   __s.text
-                                  000080e4         0   none ,g         * 
+                                  000080fc         0   none ,g         * 
   __e.text
-                                  0000a844         0   none ,g         * 
+                                  0000b172         0   none ,g         * 
   __S_text
-                                  000080e4         0   none ,g         * 
+                                  000080fc         0   none ,g         * 
   __E_text
-                                  0000a844         0   none ,g         * 
+                                  0000b172         0   none ,g         * 
   __s.bss
                                   fede8044         0   none ,g         * 
   __e.bss
-                                  fede86e8         0   none ,g         * 
+                                  fede89e4         0   none ,g         * 
   __S_bss
                                   fede8044         0   none ,g         * 
   __E_bss
-                                  fede86e8         0   none ,g         * 
+                                  fede89e4         0   none ,g         * 
   __s.const
                                   00008000         0   none ,g         * 
   __e.const
-                                  000080d0         0   none ,g         * 
+                                  000080e8         0   none ,g         * 
   __S_const
                                   00008000         0   none ,g         * 
   __E_const
-                                  000080d0         0   none ,g         * 
+                                  000080e8         0   none ,g         * 
   __s.data
-                                  0000a844         0   none ,g         * 
+                                  0000b174         0   none ,g         * 
   __e.data
-                                  0000a888         0   none ,g         * 
+                                  0000b1b8         0   none ,g         * 
   __s.data.R
                                   fede8000         0   none ,g         * 
   __e.data.R
                                   fede8044         0   none ,g         * 
   __S_data
-                                  0000a844         0   none ,g         * 
+                                  0000b174         0   none ,g         * 
   __E_data
-                                  0000a888         0   none ,g         * 
+                                  0000b1b8         0   none ,g         * 
   __S_data_R
                                   fede8000         0   none ,g         * 
   __E_data_R
@@ -676,29 +796,29 @@ FILE=rlink_generates_02
   __EEIINTTBL
                                   00000798         0   none ,g         * 
   __s.stack.bss
-                                  fede86e8         0   none ,g         * 
+                                  fede89e4         0   none ,g         * 
   __e.stack.bss
-                                  fede96e8         0   none ,g         * 
+                                  fede99e4         0   none ,g         * 
   __S_stack_bss
-                                  fede86e8         0   none ,g         * 
+                                  fede89e4         0   none ,g         * 
   __E_stack_bss
-                                  fede96e8         0   none ,g         * 
+                                  fede99e4         0   none ,g         * 
   __s.INIT_DSEC.const
-                                  000080d0         0   none ,g         * 
+                                  000080e8         0   none ,g         * 
   __e.INIT_DSEC.const
-                                  000080dc         0   none ,g         * 
+                                  000080f4         0   none ,g         * 
   __S_INIT_DSEC_const
-                                  000080d0         0   none ,g         * 
+                                  000080e8         0   none ,g         * 
   __E_INIT_DSEC_const
-                                  000080dc         0   none ,g         * 
+                                  000080f4         0   none ,g         * 
   __s.INIT_BSEC.const
-                                  000080dc         0   none ,g         * 
+                                  000080f4         0   none ,g         * 
   __e.INIT_BSEC.const
-                                  000080e4         0   none ,g         * 
+                                  000080fc         0   none ,g         * 
   __S_INIT_BSEC_const
-                                  000080dc         0   none ,g         * 
+                                  000080f4         0   none ,g         * 
   __E_INIT_BSEC_const
-                                  000080e4         0   none ,g         * 
+                                  000080fc         0   none ,g         * 
 
 *** Unfilled Areas ***
 

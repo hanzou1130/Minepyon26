@@ -56,8 +56,8 @@ build CMakeFiles\Minepyon.dir\src\APP\main.c.obj: C_COMPILER__Minepyon_unscanned
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\APP
 
-build CMakeFiles\Minepyon.dir\src\IOD\I2C_CharDisplay.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\IOD\I2C_CharDisplay.c || cmake_object_order_depends_target_Minepyon
-  DEP_FILE = CMakeFiles\Minepyon.dir\src\IOD\I2C_CharDisplay.c.obj.d
+build CMakeFiles\Minepyon.dir\src\IOD\LCD2004.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\IOD\LCD2004.c || cmake_object_order_depends_target_Minepyon
+  DEP_FILE = CMakeFiles\Minepyon.dir\src\IOD\LCD2004.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
   INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
@@ -70,22 +70,22 @@ build CMakeFiles\Minepyon.dir\src\MCAL\CGC\CGC.c.obj: C_COMPILER__Minepyon_unsca
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\CGC
 
+build CMakeFiles\Minepyon.dir\src\MCAL\DMA\DMA.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\DMA\DMA.c || cmake_object_order_depends_target_Minepyon
+  DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\DMA\DMA.c.obj.d
+  FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
+  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  OBJECT_DIR = CMakeFiles\Minepyon.dir
+  OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\DMA
+
+build CMakeFiles\Minepyon.dir\src\MCAL\DMAI2C\DMAI2C.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\DMAI2C\DMAI2C.c || cmake_object_order_depends_target_Minepyon
+  DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\DMAI2C\DMAI2C.c.obj.d
+  FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
+  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  OBJECT_DIR = CMakeFiles\Minepyon.dir
+  OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\DMAI2C
+
 build CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\I2C\I2C.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C.c.obj.d
-  FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
-  OBJECT_DIR = CMakeFiles\Minepyon.dir
-  OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\I2C
-
-build CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C_RIIC.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\I2C\I2C_RIIC.c || cmake_object_order_depends_target_Minepyon
-  DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C_RIIC.c.obj.d
-  FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
-  OBJECT_DIR = CMakeFiles\Minepyon.dir
-  OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\I2C
-
-build CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C_SW.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\I2C\I2C_SW.c || cmake_object_order_depends_target_Minepyon
-  DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C_SW.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
   INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
@@ -97,6 +97,13 @@ build CMakeFiles\Minepyon.dir\src\MCAL\ICU\ICU.c.obj: C_COMPILER__Minepyon_unsca
   INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\ICU
+
+build CMakeFiles\Minepyon.dir\src\MCAL\INTP\INTP.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\INTP\INTP.c || cmake_object_order_depends_target_Minepyon
+  DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\INTP\INTP.c.obj.d
+  FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
+  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  OBJECT_DIR = CMakeFiles\Minepyon.dir
+  OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\INTP
 
 build CMakeFiles\Minepyon.dir\src\MCAL\JTAG\JTAG.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\JTAG\JTAG.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\JTAG\JTAG.c.obj.d
@@ -125,6 +132,13 @@ build CMakeFiles\Minepyon.dir\src\MCAL\PORT\PORT.c.obj: C_COMPILER__Minepyon_uns
   INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\PORT
+
+build CMakeFiles\Minepyon.dir\src\MCAL\SPI\SPI.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\SPI\SPI.c || cmake_object_order_depends_target_Minepyon
+  DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\SPI\SPI.c.obj.d
+  FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
+  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  OBJECT_DIR = CMakeFiles\Minepyon.dir
+  OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\SPI
 
 build CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\TAUD\TAUD.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj.d
@@ -169,7 +183,7 @@ build CMakeFiles\Minepyon.dir\src\PLATFORM\Platform.c.obj: C_COMPILER__Minepyon_
 #############################################
 # Link the executable Minepyon.exe
 
-build Minepyon.exe: C_EXECUTABLE_LINKER__Minepyon_Debug CMakeFiles\Minepyon.dir\src\APP\main.c.obj CMakeFiles\Minepyon.dir\src\IOD\I2C_CharDisplay.c.obj CMakeFiles\Minepyon.dir\src\MCAL\CGC\CGC.c.obj CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C.c.obj CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C_RIIC.c.obj CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C_SW.c.obj CMakeFiles\Minepyon.dir\src\MCAL\ICU\ICU.c.obj CMakeFiles\Minepyon.dir\src\MCAL\JTAG\JTAG.c.obj CMakeFiles\Minepyon.dir\src\MCAL\MCAL.c.obj CMakeFiles\Minepyon.dir\src\MCAL\OSTM\OSTM.c.obj CMakeFiles\Minepyon.dir\src\MCAL\PORT\PORT.c.obj CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj CMakeFiles\Minepyon.dir\src\MCAL\TMR\TMR.c.obj CMakeFiles\Minepyon.dir\src\MCAL\boot.asm.obj CMakeFiles\Minepyon.dir\src\MCAL\cstart.asm.obj CMakeFiles\Minepyon.dir\src\PLATFORM\Platform.c.obj
+build Minepyon.exe: C_EXECUTABLE_LINKER__Minepyon_Debug CMakeFiles\Minepyon.dir\src\APP\main.c.obj CMakeFiles\Minepyon.dir\src\IOD\LCD2004.c.obj CMakeFiles\Minepyon.dir\src\MCAL\CGC\CGC.c.obj CMakeFiles\Minepyon.dir\src\MCAL\DMA\DMA.c.obj CMakeFiles\Minepyon.dir\src\MCAL\DMAI2C\DMAI2C.c.obj CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C.c.obj CMakeFiles\Minepyon.dir\src\MCAL\ICU\ICU.c.obj CMakeFiles\Minepyon.dir\src\MCAL\INTP\INTP.c.obj CMakeFiles\Minepyon.dir\src\MCAL\JTAG\JTAG.c.obj CMakeFiles\Minepyon.dir\src\MCAL\MCAL.c.obj CMakeFiles\Minepyon.dir\src\MCAL\OSTM\OSTM.c.obj CMakeFiles\Minepyon.dir\src\MCAL\PORT\PORT.c.obj CMakeFiles\Minepyon.dir\src\MCAL\SPI\SPI.c.obj CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj CMakeFiles\Minepyon.dir\src\MCAL\TMR\TMR.c.obj CMakeFiles\Minepyon.dir\src\MCAL\boot.asm.obj CMakeFiles\Minepyon.dir\src\MCAL\cstart.asm.obj CMakeFiles\Minepyon.dir\src\PLATFORM\Platform.c.obj
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
   LINK_FLAGS = -form=absolute -output=Minepyon.abs -list -start=RESET,EIINTTBL/0,.const,.INIT_DSEC.const,.INIT_BSEC.const,.text,.data/08000,.data.R,.bss,.stack.bss/0FEDE8000  -rom=.data=.data.R -nologo -nomessage -show=symbol -debug
   OBJECT_DIR = CMakeFiles\Minepyon.dir

@@ -169,7 +169,6 @@ I2C_Result I2C_WriteRead           ( I2C * const this ,
     define
 -------------------------------------------------------------------------------------------------*/
 #define RIIC_CHANNEL_MAX 2U
-#define RIIC_SW_DEFAULT_DELAY_LOOP 32U
 #define RIIC_PORT_FUNCTION_2ND 3U
 
 #define RIIC_REG_CR1_OFFSET   0x0000UL
@@ -216,6 +215,7 @@ I2C_Result I2C_WriteRead           ( I2C * const this ,
 
 #define RIIC_SR2_ERROR_MASK   ( RIIC_SR2_NACKF | RIIC_SR2_AL | RIIC_SR2_TMOF )
 #define RIIC_SR2_CLEAR_MASK   ( RIIC_SR2_NACKF | RIIC_SR2_STOP | RIIC_SR2_START | RIIC_SR2_AL | RIIC_SR2_TMOF )
+#define RIIC_SW_DEFAULT_DELAY_LOOP 32U
 
 /*-------------------------------------------------------------------------------------------------
     local
@@ -260,17 +260,6 @@ static I2C_Result I2C_RIIC_Write     ( I2C * const this , const uint8_t *txData 
 static I2C_Result I2C_RIIC_Read      ( I2C * const this , uint8_t *rxData , uint16_t rxSize , uint8_t issueStop );
 static I2C_Result I2C_RIIC_WriteRead ( I2C * const this , const uint8_t *txData , uint16_t txSize , uint8_t *rxData , uint16_t rxSize );
 
-static void       I2C_RIIC_Delay       ( I2C_RIIC * const riic );
-static void       I2C_RIIC_SCL_Low     ( I2C_RIIC * const riic );
-static void       I2C_RIIC_SCL_Release ( I2C_RIIC * const riic );
-static void       I2C_RIIC_SDA_Low     ( I2C_RIIC * const riic );
-static void       I2C_RIIC_SDA_Release ( I2C_RIIC * const riic );
-static uint8_t    I2C_RIIC_SDA_Read    ( I2C_RIIC * const riic );
-static void       I2C_RIIC_Start       ( I2C_RIIC * const riic );
-static void       I2C_RIIC_Stop        ( I2C_RIIC * const riic );
-static uint8_t    I2C_RIIC_WriteByte   ( I2C_RIIC * const riic , uint8_t value );
-static uint8_t    I2C_RIIC_ReadByte    ( I2C_RIIC * const riic , uint8_t ack );
-
 static volatile uint8_t *I2C_RIIC_Reg8 ( I2C_RIIC * const riic , uint32_t offset );
 static uint8_t    I2C_RIIC_Read8        ( I2C_RIIC * const riic , uint32_t offset );
 static void       I2C_RIIC_Write8       ( I2C_RIIC * const riic , uint32_t offset , uint8_t value );
@@ -282,6 +271,16 @@ static I2C_Result I2C_RIIC_WaitRxReady  ( I2C_RIIC * const riic , uint32_t timeo
 static I2C_Result I2C_RIIC_WaitTxEnd    ( I2C_RIIC * const riic , uint32_t timeoutLoop );
 static I2C_Result I2C_RIIC_IssueStart   ( I2C_RIIC * const riic , uint8_t restart , uint32_t timeoutLoop );
 static I2C_Result I2C_RIIC_IssueStop    ( I2C_RIIC * const riic , uint32_t timeoutLoop );
+static void       I2C_RIIC_Delay        ( I2C_RIIC * const riic );
+static void       I2C_RIIC_SCL_Low      ( I2C_RIIC * const riic );
+static void       I2C_RIIC_SCL_Release  ( I2C_RIIC * const riic );
+static void       I2C_RIIC_SDA_Low      ( I2C_RIIC * const riic );
+static void       I2C_RIIC_SDA_Release  ( I2C_RIIC * const riic );
+static uint8_t    I2C_RIIC_SDA_Read     ( I2C_RIIC * const riic );
+static void       I2C_RIIC_Start        ( I2C_RIIC * const riic );
+static void       I2C_RIIC_Stop         ( I2C_RIIC * const riic );
+static uint8_t    I2C_RIIC_WriteByte    ( I2C_RIIC * const riic , uint8_t value );
+static uint8_t    I2C_RIIC_ReadByte     ( I2C_RIIC * const riic , uint8_t ack );
 
 static const I2C_Ops s_riicOps =
 {
@@ -314,8 +313,6 @@ void I2C_RIIC_InitConfig             ( I2C_RIIC * const this , uint8_t channel )
     this->irqEe      = s_riicEeChannel [ channel ];
     this->irqRi      = s_riicRiChannel [ channel ];
     this->irqTei     = s_riicTeiChannel[ channel ];
-    this->delayLoop  = RIIC_SW_DEFAULT_DELAY_LOOP;
-    this->useSoftwareFallback = ( uint8_t )I2C_RIIC_USE_SW_FALLBACK;
 
     if ( channel == 0U )
     {
@@ -328,6 +325,8 @@ void I2C_RIIC_InitConfig             ( I2C_RIIC * const this , uint8_t channel )
         PORT_Constructor( &this->sda , I2C_RIIC1_SDA_PORT , I2C_RIIC1_SDA_PIN );
     }
 
+    this->delayLoop = RIIC_SW_DEFAULT_DELAY_LOOP;
+    this->useSoftwareFallback = ( uint8_t )I2C_RIIC_USE_SW_FALLBACK;
     this->opened     = 0U;
 }
 
@@ -366,48 +365,48 @@ static I2C_Result I2C_RIIC_Open      ( I2C * const this )
 
     if ( riic->useSoftwareFallback != 0U )
     {
-        PORT_SetMode      ( &riic->scl , PORT_MODE_GPIO );
-        PORT_SetMode      ( &riic->sda , PORT_MODE_GPIO );
-        PORT_SetPullup    ( &riic->scl , 1U );
-        PORT_SetPullup    ( &riic->sda , 1U );
-        I2C_RIIC_SCL_Release ( riic );
-        I2C_RIIC_SDA_Release ( riic );
-    }
-    else
-    {
         PORT_SetMode            ( &riic->scl , PORT_MODE_GPIO );
         PORT_SetMode            ( &riic->sda , PORT_MODE_GPIO );
-        PORT_SetFunction        ( &riic->scl , RIIC_PORT_FUNCTION_2ND );
-        PORT_SetFunction        ( &riic->sda , RIIC_PORT_FUNCTION_2ND );
-        PORT_SetDirection       ( &riic->scl , PORT_DIR_OUTPUT );
-        PORT_SetDirection       ( &riic->sda , PORT_DIR_OUTPUT );
         PORT_SetPullup          ( &riic->scl , 1U );
         PORT_SetPullup          ( &riic->sda , 1U );
-        PORT_SetInputBuffer     ( &riic->scl , 1U );
-        PORT_SetInputBuffer     ( &riic->sda , 1U );
-        PORT_SetOpenDrain       ( &riic->scl , 1U );
-        PORT_SetOpenDrain       ( &riic->sda , 1U );
-        PORT_SetBidirection     ( &riic->scl , 1U );
-        PORT_SetBidirection     ( &riic->sda , 1U );
-        PORT_SetPeripheralInput ( &riic->scl , 0U );
-        PORT_SetPeripheralInput ( &riic->sda , 0U );
-        PORT_SetMode            ( &riic->scl , PORT_MODE_PERIPHERAL );
-        PORT_SetMode            ( &riic->sda , PORT_MODE_PERIPHERAL );
-
-        I2C_RIIC_Write8( riic , RIIC_REG_CR1_OFFSET , RIIC_CR1_IICRST );
-        I2C_RIIC_Write8( riic , RIIC_REG_CR1_OFFSET , ( uint8_t )( RIIC_CR1_IICRST | RIIC_CR1_ICE ) );
-
-        I2C_RIIC_Write8( riic , RIIC_REG_MR1_OFFSET , RIIC_MR1_DEFAULT );
-        I2C_RIIC_Write8( riic , RIIC_REG_MR2_OFFSET , RIIC_MR2_DEFAULT );
-        I2C_RIIC_Write8( riic , RIIC_REG_MR3_OFFSET , RIIC_MR3_DEFAULT );
-        I2C_RIIC_Write8( riic , RIIC_REG_FER_OFFSET , RIIC_FER_DEFAULT );
-        I2C_RIIC_Write8( riic , RIIC_REG_SER_OFFSET , 0x00U );
-        I2C_RIIC_Write8( riic , RIIC_REG_IER_OFFSET , 0x00U );
-
-        I2C_RIIC_ClearStatus( riic );
-
-        I2C_RIIC_Write8( riic , RIIC_REG_CR1_OFFSET , RIIC_CR1_ICE );
+        I2C_RIIC_SCL_Release    ( riic );
+        I2C_RIIC_SDA_Release    ( riic );
+        riic->opened = 1U;
+        return I2C_RESULT_OK;
     }
+
+    PORT_SetMode            ( &riic->scl , PORT_MODE_GPIO );
+    PORT_SetMode            ( &riic->sda , PORT_MODE_GPIO );
+    PORT_SetFunction        ( &riic->scl , RIIC_PORT_FUNCTION_2ND );
+    PORT_SetFunction        ( &riic->sda , RIIC_PORT_FUNCTION_2ND );
+    PORT_SetDirection       ( &riic->scl , PORT_DIR_OUTPUT );
+    PORT_SetDirection       ( &riic->sda , PORT_DIR_OUTPUT );
+    PORT_SetPullup          ( &riic->scl , 1U );
+    PORT_SetPullup          ( &riic->sda , 1U );
+    PORT_SetInputBuffer     ( &riic->scl , 1U );
+    PORT_SetInputBuffer     ( &riic->sda , 1U );
+    PORT_SetOpenDrain       ( &riic->scl , 1U );
+    PORT_SetOpenDrain       ( &riic->sda , 1U );
+    PORT_SetBidirection     ( &riic->scl , 1U );
+    PORT_SetBidirection     ( &riic->sda , 1U );
+    PORT_SetPeripheralInput ( &riic->scl , 0U );
+    PORT_SetPeripheralInput ( &riic->sda , 0U );
+    PORT_SetMode            ( &riic->scl , PORT_MODE_PERIPHERAL );
+    PORT_SetMode            ( &riic->sda , PORT_MODE_PERIPHERAL );
+
+    I2C_RIIC_Write8( riic , RIIC_REG_CR1_OFFSET , RIIC_CR1_IICRST );
+    I2C_RIIC_Write8( riic , RIIC_REG_CR1_OFFSET , ( uint8_t )( RIIC_CR1_IICRST | RIIC_CR1_ICE ) );
+
+    I2C_RIIC_Write8( riic , RIIC_REG_MR1_OFFSET , RIIC_MR1_DEFAULT );
+    I2C_RIIC_Write8( riic , RIIC_REG_MR2_OFFSET , RIIC_MR2_DEFAULT );
+    I2C_RIIC_Write8( riic , RIIC_REG_MR3_OFFSET , RIIC_MR3_DEFAULT );
+    I2C_RIIC_Write8( riic , RIIC_REG_FER_OFFSET , RIIC_FER_DEFAULT );
+    I2C_RIIC_Write8( riic , RIIC_REG_SER_OFFSET , 0x00U );
+    I2C_RIIC_Write8( riic , RIIC_REG_IER_OFFSET , 0x00U );
+
+    I2C_RIIC_ClearStatus( riic );
+
+    I2C_RIIC_Write8( riic , RIIC_REG_CR1_OFFSET , RIIC_CR1_ICE );
 
     riic->opened = 1U;
 
@@ -433,18 +432,16 @@ static I2C_Result I2C_RIIC_Close     ( I2C * const this )
         return I2C_RESULT_INVALID;
     }
 
-    riic->opened = 0U;
-
     if ( riic->useSoftwareFallback != 0U )
     {
-        I2C_RIIC_SCL_Release ( riic );
-        I2C_RIIC_SDA_Release ( riic );
+        riic->opened = 0U;
+        return I2C_RESULT_OK;
     }
-    else
-    {
-        I2C_RIIC_Write8( riic , RIIC_REG_CR1_OFFSET , RIIC_CR1_IICRST );
-        I2C_RIIC_Write8( riic , RIIC_REG_CR1_OFFSET , 0x00U );
-    }
+
+    riic->opened = 0U;
+
+    I2C_RIIC_Write8( riic , RIIC_REG_CR1_OFFSET , RIIC_CR1_IICRST );
+    I2C_RIIC_Write8( riic , RIIC_REG_CR1_OFFSET , 0x00U );
 
     return I2C_RESULT_OK;
 }
@@ -455,6 +452,10 @@ static I2C_Result I2C_RIIC_Close     ( I2C * const this )
 static I2C_Result I2C_RIIC_SetClock  ( I2C * const this , uint32_t clockHz )
 {
     I2C_RIIC *riic;
+    uint8_t cks;
+    uint32_t iicClock;
+    uint32_t brValue;
+    uint8_t mr1;
 
     if ( this == NULL )
     {
@@ -473,14 +474,14 @@ static I2C_Result I2C_RIIC_SetClock  ( I2C * const this , uint32_t clockHz )
         return I2C_RESULT_NOT_READY;
     }
 
+    if ( clockHz == 0UL )
+    {
+        return I2C_RESULT_INVALID;
+    }
+
     if ( riic->useSoftwareFallback != 0U )
     {
         uint32_t delayLoop;
-
-        if ( clockHz == 0UL )
-        {
-            return I2C_RESULT_INVALID;
-        }
 
         delayLoop = ( 1000000UL / clockHz ) + 1UL;
 
@@ -495,54 +496,43 @@ static I2C_Result I2C_RIIC_SetClock  ( I2C * const this , uint32_t clockHz )
         }
 
         riic->delayLoop = ( uint16_t )delayLoop;
+        return I2C_RESULT_OK;
     }
-    else
+
+    cks = 0U;
+    brValue = 0x1FU;
+
+    for ( cks = 0U ; cks < 8U ; cks++ )
     {
-        uint8_t cks;
-        uint32_t iicClock;
-        uint32_t brValue;
-        uint8_t mr1;
+        iicClock = I2C_RIIC_INTERNAL_CLOCK_HZ >> cks;
 
-        if ( clockHz == 0UL )
+        if ( iicClock <= ( clockHz * 2UL ) )
         {
-            return I2C_RESULT_INVALID;
+            brValue = 0U;
+            break;
         }
 
-        cks = 0U;
-        brValue = 0x1FU;
+        brValue = ( iicClock / ( clockHz * 2UL ) ) - 1UL;
 
-        for ( cks = 0U ; cks < 8U ; cks++ )
+        if ( brValue <= 0x1FUL )
         {
-            iicClock = I2C_RIIC_INTERNAL_CLOCK_HZ >> cks;
-
-            if ( iicClock <= ( clockHz * 2UL ) )
-            {
-                brValue = 0U;
-                break;
-            }
-
-            brValue = ( iicClock / ( clockHz * 2UL ) ) - 1UL;
-
-            if ( brValue <= 0x1FUL )
-            {
-                break;
-            }
+            break;
         }
-
-        if ( cks >= 8U )
-        {
-            cks = 7U;
-            brValue = 0x1FUL;
-        }
-
-        mr1 = RIIC_MR1_DEFAULT;
-        mr1 &= ( uint8_t )~RIIC_MR1_CKS_MASK;
-        mr1 |= ( uint8_t )( cks << 4U );
-
-        I2C_RIIC_Write8( riic , RIIC_REG_MR1_OFFSET , mr1 );
-        I2C_RIIC_Write8( riic , RIIC_REG_BRL_OFFSET , ( uint8_t )brValue );
-        I2C_RIIC_Write8( riic , RIIC_REG_BRH_OFFSET , ( uint8_t )brValue );
     }
+
+    if ( cks >= 8U )
+    {
+        cks = 7U;
+        brValue = 0x1FUL;
+    }
+
+    mr1 = RIIC_MR1_DEFAULT;
+    mr1 &= ( uint8_t )~RIIC_MR1_CKS_MASK;
+    mr1 |= ( uint8_t )( cks << 4U );
+
+    I2C_RIIC_Write8( riic , RIIC_REG_MR1_OFFSET , mr1 );
+    I2C_RIIC_Write8( riic , RIIC_REG_BRL_OFFSET , ( uint8_t )brValue );
+    I2C_RIIC_Write8( riic , RIIC_REG_BRH_OFFSET , ( uint8_t )brValue );
 
     return I2C_RESULT_OK;
 }
@@ -553,7 +543,7 @@ static I2C_Result I2C_RIIC_SetClock  ( I2C * const this , uint32_t clockHz )
 static I2C_Result I2C_RIIC_Write     ( I2C * const this , const uint8_t *txData , uint16_t txSize , uint8_t issueStop )
 {
     I2C_RIIC *riic;
-
+    I2C_Result result;
     uint16_t i;
     uint8_t addressByte;
 
@@ -564,28 +554,66 @@ static I2C_Result I2C_RIIC_Write     ( I2C * const this , const uint8_t *txData 
         return I2C_RESULT_NOT_READY;
     }
 
-    if ( riic->useSoftwareFallback == 0U )
+    if ( riic->useSoftwareFallback != 0U )
     {
-        I2C_Result result;
+        uint8_t addressByte;
 
-        result = I2C_RIIC_WaitClear( riic , RIIC_CR2_BBSY , this->timeoutLoop );
-
-        if ( result != I2C_RESULT_OK )
-        {
-            return result;
-        }
-
-        I2C_RIIC_ClearStatus( riic );
-
-        result = I2C_RIIC_IssueStart( riic , 0U , this->timeoutLoop );
-
-        if ( result != I2C_RESULT_OK )
-        {
-            return result;
-        }
-
+        I2C_RIIC_Start( riic );
         addressByte = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 0U );
-        I2C_RIIC_Write8( riic , RIIC_REG_DRT_OFFSET , addressByte );
+
+        if ( I2C_RIIC_WriteByte( riic , addressByte ) == 0U )
+        {
+            I2C_RIIC_Stop( riic );
+            return I2C_RESULT_NACK;
+        }
+
+        for ( i = 0U ; i < txSize ; i++ )
+        {
+            if ( I2C_RIIC_WriteByte( riic , txData[ i ] ) == 0U )
+            {
+                I2C_RIIC_Stop( riic );
+                return I2C_RESULT_NACK;
+            }
+        }
+
+        if ( issueStop != 0U )
+        {
+            I2C_RIIC_Stop( riic );
+        }
+
+        return I2C_RESULT_OK;
+    }
+
+    result = I2C_RIIC_WaitClear( riic , RIIC_CR2_BBSY , this->timeoutLoop );
+
+    if ( result != I2C_RESULT_OK )
+    {
+        return result;
+    }
+
+    I2C_RIIC_ClearStatus( riic );
+
+    result = I2C_RIIC_IssueStart( riic , 0U , this->timeoutLoop );
+
+    if ( result != I2C_RESULT_OK )
+    {
+        return result;
+    }
+
+    addressByte = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 0U );
+    I2C_RIIC_Write8( riic , RIIC_REG_DRT_OFFSET , addressByte );
+
+    result = I2C_RIIC_WaitTxReady( riic , this->timeoutLoop );
+
+    if ( result != I2C_RESULT_OK )
+    {
+        I2C_RIIC_IssueStop( riic , this->timeoutLoop );
+        return result;
+    }
+
+    for ( i = 0U ; i < txSize ; i++ )
+    {
+        I2C_RIIC_Write8( riic , RIIC_REG_DRT_OFFSET , txData[ i ] );
 
         result = I2C_RIIC_WaitTxReady( riic , this->timeoutLoop );
 
@@ -594,61 +622,22 @@ static I2C_Result I2C_RIIC_Write     ( I2C * const this , const uint8_t *txData 
             I2C_RIIC_IssueStop( riic , this->timeoutLoop );
             return result;
         }
+    }
 
-        for ( i = 0U ; i < txSize ; i++ )
-        {
-            I2C_RIIC_Write8( riic , RIIC_REG_DRT_OFFSET , txData[ i ] );
+    result = I2C_RIIC_WaitTxEnd( riic , this->timeoutLoop );
 
-            result = I2C_RIIC_WaitTxReady( riic , this->timeoutLoop );
-
-            if ( result != I2C_RESULT_OK )
-            {
-                I2C_RIIC_IssueStop( riic , this->timeoutLoop );
-                return result;
-            }
-        }
-
-        result = I2C_RIIC_WaitTxEnd( riic , this->timeoutLoop );
-
-        if ( result != I2C_RESULT_OK )
-        {
-            I2C_RIIC_IssueStop( riic , this->timeoutLoop );
-            return result;
-        }
-
-        if ( issueStop != 0U )
-        {
-            result = I2C_RIIC_IssueStop( riic , this->timeoutLoop );
-        }
-
+    if ( result != I2C_RESULT_OK )
+    {
+        I2C_RIIC_IssueStop( riic , this->timeoutLoop );
         return result;
-    }
-
-    addressByte = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 0U );
-
-    I2C_RIIC_Start( riic );
-
-    if ( I2C_RIIC_WriteByte( riic , addressByte ) == 0U )
-    {
-        I2C_RIIC_Stop( riic );
-        return I2C_RESULT_NACK;
-    }
-
-    for ( i = 0U ; i < txSize ; i++ )
-    {
-        if ( I2C_RIIC_WriteByte( riic , txData[ i ] ) == 0U )
-        {
-            I2C_RIIC_Stop( riic );
-            return I2C_RESULT_NACK;
-        }
     }
 
     if ( issueStop != 0U )
     {
-        I2C_RIIC_Stop( riic );
+        result = I2C_RIIC_IssueStop( riic , this->timeoutLoop );
     }
 
-    return I2C_RESULT_OK;
+    return result;
 }
 
 /*-------------------------------------------------------------------------------------------------
@@ -657,7 +646,8 @@ static I2C_Result I2C_RIIC_Write     ( I2C * const this , const uint8_t *txData 
 static I2C_Result I2C_RIIC_Read      ( I2C * const this , uint8_t *rxData , uint16_t rxSize , uint8_t issueStop )
 {
     I2C_RIIC *riic;
-
+    I2C_Result result;
+    uint8_t mr3;
     uint16_t i;
     uint8_t addressByte;
 
@@ -668,12 +658,83 @@ static I2C_Result I2C_RIIC_Read      ( I2C * const this , uint8_t *rxData , uint
         return I2C_RESULT_NOT_READY;
     }
 
-    if ( riic->useSoftwareFallback == 0U )
+    if ( riic->useSoftwareFallback != 0U )
     {
-        I2C_Result result;
-        uint8_t mr3;
+        uint8_t addressByte;
 
-        result = I2C_RIIC_WaitClear( riic , RIIC_CR2_BBSY , this->timeoutLoop );
+        I2C_RIIC_Start( riic );
+        addressByte = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 1U );
+
+        if ( I2C_RIIC_WriteByte( riic , addressByte ) == 0U )
+        {
+            I2C_RIIC_Stop( riic );
+            return I2C_RESULT_NACK;
+        }
+
+        for ( i = 0U ; i < rxSize ; i++ )
+        {
+            rxData[ i ] = I2C_RIIC_ReadByte( riic , ( i + 1U < rxSize ) ? 1U : 0U );
+        }
+
+        if ( issueStop != 0U )
+        {
+            I2C_RIIC_Stop( riic );
+        }
+
+        return I2C_RESULT_OK;
+    }
+
+    result = I2C_RIIC_WaitClear( riic , RIIC_CR2_BBSY , this->timeoutLoop );
+
+    if ( result != I2C_RESULT_OK )
+    {
+        return result;
+    }
+
+    I2C_RIIC_ClearStatus( riic );
+
+    result = I2C_RIIC_IssueStart( riic , 0U , this->timeoutLoop );
+
+    if ( result != I2C_RESULT_OK )
+    {
+        return result;
+    }
+
+    addressByte = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 1U );
+    I2C_RIIC_Write8( riic , RIIC_REG_DRT_OFFSET , addressByte );
+
+    for ( i = 0U ; i < rxSize ; i++ )
+    {
+        if ( i == ( uint16_t )( rxSize - 1U ) )
+        {
+            mr3 = I2C_RIIC_Read8( riic , RIIC_REG_MR3_OFFSET );
+            mr3 |= ( uint8_t )( RIIC_MR3_ACKWP | RIIC_MR3_ACKBT );
+            I2C_RIIC_Write8( riic , RIIC_REG_MR3_OFFSET , mr3 );
+
+            if ( issueStop != 0U )
+            {
+                I2C_RIIC_IssueStop( riic , this->timeoutLoop );
+            }
+        }
+
+        result = I2C_RIIC_WaitRxReady( riic , this->timeoutLoop );
+
+        if ( result != I2C_RESULT_OK )
+        {
+            I2C_RIIC_IssueStop( riic , this->timeoutLoop );
+            return result;
+        }
+
+        rxData[ i ] = I2C_RIIC_Read8( riic , RIIC_REG_DRR_OFFSET );
+    }
+
+    mr3 = I2C_RIIC_Read8( riic , RIIC_REG_MR3_OFFSET );
+    mr3 &= ( uint8_t )~RIIC_MR3_ACKBT;
+    I2C_RIIC_Write8( riic , RIIC_REG_MR3_OFFSET , mr3 );
+
+    if ( issueStop != 0U )
+    {
+        result = I2C_RIIC_WaitSet( riic , RIIC_SR2_STOP , this->timeoutLoop );
 
         if ( result != I2C_RESULT_OK )
         {
@@ -681,79 +742,6 @@ static I2C_Result I2C_RIIC_Read      ( I2C * const this , uint8_t *rxData , uint
         }
 
         I2C_RIIC_ClearStatus( riic );
-
-        result = I2C_RIIC_IssueStart( riic , 0U , this->timeoutLoop );
-
-        if ( result != I2C_RESULT_OK )
-        {
-            return result;
-        }
-
-        addressByte = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 1U );
-        I2C_RIIC_Write8( riic , RIIC_REG_DRT_OFFSET , addressByte );
-
-        for ( i = 0U ; i < rxSize ; i++ )
-        {
-            if ( i == ( uint16_t )( rxSize - 1U ) )
-            {
-                mr3 = I2C_RIIC_Read8( riic , RIIC_REG_MR3_OFFSET );
-                mr3 |= ( uint8_t )( RIIC_MR3_ACKWP | RIIC_MR3_ACKBT );
-                I2C_RIIC_Write8( riic , RIIC_REG_MR3_OFFSET , mr3 );
-
-                if ( issueStop != 0U )
-                {
-                    I2C_RIIC_IssueStop( riic , this->timeoutLoop );
-                }
-            }
-
-            result = I2C_RIIC_WaitRxReady( riic , this->timeoutLoop );
-
-            if ( result != I2C_RESULT_OK )
-            {
-                I2C_RIIC_IssueStop( riic , this->timeoutLoop );
-                return result;
-            }
-
-            rxData[ i ] = I2C_RIIC_Read8( riic , RIIC_REG_DRR_OFFSET );
-        }
-
-        mr3 = I2C_RIIC_Read8( riic , RIIC_REG_MR3_OFFSET );
-        mr3 &= ( uint8_t )~RIIC_MR3_ACKBT;
-        I2C_RIIC_Write8( riic , RIIC_REG_MR3_OFFSET , mr3 );
-
-        if ( issueStop != 0U )
-        {
-            result = I2C_RIIC_WaitSet( riic , RIIC_SR2_STOP , this->timeoutLoop );
-
-            if ( result != I2C_RESULT_OK )
-            {
-                return result;
-            }
-
-            I2C_RIIC_ClearStatus( riic );
-        }
-
-        return I2C_RESULT_OK;
-    }
-
-    addressByte = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 1U );
-
-    I2C_RIIC_Start( riic );
-
-    if ( I2C_RIIC_WriteByte( riic , addressByte ) == 0U )
-    {
-        I2C_RIIC_Stop( riic );
-        return I2C_RESULT_NACK;
-    }
-
-    for ( i = 0U ; i < rxSize ; i++ )
-    {
-        rxData[ i ] = I2C_RIIC_ReadByte( riic , ( i < ( uint16_t )( rxSize - 1U ) ) ? 1U : 0U );
-    }
-
-    if ( issueStop != 0U )
-    {
-        I2C_RIIC_Stop( riic );
     }
 
     return I2C_RESULT_OK;
@@ -765,7 +753,8 @@ static I2C_Result I2C_RIIC_Read      ( I2C * const this , uint8_t *rxData , uint
 static I2C_Result I2C_RIIC_WriteRead ( I2C * const this , const uint8_t *txData , uint16_t txSize , uint8_t *rxData , uint16_t rxSize )
 {
     I2C_RIIC *riic;
-
+    I2C_Result result;
+    uint8_t mr3;
     uint16_t i;
     uint8_t addressWrite;
     uint8_t addressRead;
@@ -777,31 +766,76 @@ static I2C_Result I2C_RIIC_WriteRead ( I2C * const this , const uint8_t *txData 
         return I2C_RESULT_NOT_READY;
     }
 
-    if ( riic->useSoftwareFallback == 0U )
+    if ( riic->useSoftwareFallback != 0U )
     {
-        I2C_Result result;
-        uint8_t mr3;
-
-        result = I2C_RIIC_WaitClear( riic , RIIC_CR2_BBSY , this->timeoutLoop );
-
-        if ( result != I2C_RESULT_OK )
-        {
-            return result;
-        }
-
-        I2C_RIIC_ClearStatus( riic );
-
-        result = I2C_RIIC_IssueStart( riic , 0U , this->timeoutLoop );
-
-        if ( result != I2C_RESULT_OK )
-        {
-            return result;
-        }
-
+        I2C_RIIC_Start( riic );
         addressWrite = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 0U );
-        addressRead  = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 1U );
 
-        I2C_RIIC_Write8( riic , RIIC_REG_DRT_OFFSET , addressWrite );
+        if ( I2C_RIIC_WriteByte( riic , addressWrite ) == 0U )
+        {
+            I2C_RIIC_Stop( riic );
+            return I2C_RESULT_NACK;
+        }
+
+        for ( i = 0U ; i < txSize ; i++ )
+        {
+            if ( I2C_RIIC_WriteByte( riic , txData[ i ] ) == 0U )
+            {
+                I2C_RIIC_Stop( riic );
+                return I2C_RESULT_NACK;
+            }
+        }
+
+        I2C_RIIC_Start( riic );
+        addressRead = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 1U );
+
+        if ( I2C_RIIC_WriteByte( riic , addressRead ) == 0U )
+        {
+            I2C_RIIC_Stop( riic );
+            return I2C_RESULT_NACK;
+        }
+
+        for ( i = 0U ; i < rxSize ; i++ )
+        {
+            rxData[ i ] = I2C_RIIC_ReadByte( riic , ( i + 1U < rxSize ) ? 1U : 0U );
+        }
+
+        I2C_RIIC_Stop( riic );
+        return I2C_RESULT_OK;
+    }
+
+    result = I2C_RIIC_WaitClear( riic , RIIC_CR2_BBSY , this->timeoutLoop );
+
+    if ( result != I2C_RESULT_OK )
+    {
+        return result;
+    }
+
+    I2C_RIIC_ClearStatus( riic );
+
+    result = I2C_RIIC_IssueStart( riic , 0U , this->timeoutLoop );
+
+    if ( result != I2C_RESULT_OK )
+    {
+        return result;
+    }
+
+    addressWrite = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 0U );
+    addressRead  = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 1U );
+
+    I2C_RIIC_Write8( riic , RIIC_REG_DRT_OFFSET , addressWrite );
+
+    result = I2C_RIIC_WaitTxReady( riic , this->timeoutLoop );
+
+    if ( result != I2C_RESULT_OK )
+    {
+        I2C_RIIC_IssueStop( riic , this->timeoutLoop );
+        return result;
+    }
+
+    for ( i = 0U ; i < txSize ; i++ )
+    {
+        I2C_RIIC_Write8( riic , RIIC_REG_DRT_OFFSET , txData[ i ] );
 
         result = I2C_RIIC_WaitTxReady( riic , this->timeoutLoop );
 
@@ -810,21 +844,29 @@ static I2C_Result I2C_RIIC_WriteRead ( I2C * const this , const uint8_t *txData 
             I2C_RIIC_IssueStop( riic , this->timeoutLoop );
             return result;
         }
+    }
 
-        for ( i = 0U ; i < txSize ; i++ )
+    result = I2C_RIIC_IssueStart( riic , 1U , this->timeoutLoop );
+
+    if ( result != I2C_RESULT_OK )
+    {
+        I2C_RIIC_IssueStop( riic , this->timeoutLoop );
+        return result;
+    }
+
+    I2C_RIIC_Write8( riic , RIIC_REG_DRT_OFFSET , addressRead );
+
+    for ( i = 0U ; i < rxSize ; i++ )
+    {
+        if ( i == ( uint16_t )( rxSize - 1U ) )
         {
-            I2C_RIIC_Write8( riic , RIIC_REG_DRT_OFFSET , txData[ i ] );
-
-            result = I2C_RIIC_WaitTxReady( riic , this->timeoutLoop );
-
-            if ( result != I2C_RESULT_OK )
-            {
-                I2C_RIIC_IssueStop( riic , this->timeoutLoop );
-                return result;
-            }
+            mr3 = I2C_RIIC_Read8( riic , RIIC_REG_MR3_OFFSET );
+            mr3 |= ( uint8_t )( RIIC_MR3_ACKWP | RIIC_MR3_ACKBT );
+            I2C_RIIC_Write8( riic , RIIC_REG_MR3_OFFSET , mr3 );
+            I2C_RIIC_IssueStop( riic , this->timeoutLoop );
         }
 
-        result = I2C_RIIC_IssueStart( riic , 1U , this->timeoutLoop );
+        result = I2C_RIIC_WaitRxReady( riic , this->timeoutLoop );
 
         if ( result != I2C_RESULT_OK )
         {
@@ -832,81 +874,162 @@ static I2C_Result I2C_RIIC_WriteRead ( I2C * const this , const uint8_t *txData 
             return result;
         }
 
-        I2C_RIIC_Write8( riic , RIIC_REG_DRT_OFFSET , addressRead );
-
-        for ( i = 0U ; i < rxSize ; i++ )
-        {
-            if ( i == ( uint16_t )( rxSize - 1U ) )
-            {
-                mr3 = I2C_RIIC_Read8( riic , RIIC_REG_MR3_OFFSET );
-                mr3 |= ( uint8_t )( RIIC_MR3_ACKWP | RIIC_MR3_ACKBT );
-                I2C_RIIC_Write8( riic , RIIC_REG_MR3_OFFSET , mr3 );
-                I2C_RIIC_IssueStop( riic , this->timeoutLoop );
-            }
-
-            result = I2C_RIIC_WaitRxReady( riic , this->timeoutLoop );
-
-            if ( result != I2C_RESULT_OK )
-            {
-                I2C_RIIC_IssueStop( riic , this->timeoutLoop );
-                return result;
-            }
-
-            rxData[ i ] = I2C_RIIC_Read8( riic , RIIC_REG_DRR_OFFSET );
-        }
-
-        mr3 = I2C_RIIC_Read8( riic , RIIC_REG_MR3_OFFSET );
-        mr3 &= ( uint8_t )~RIIC_MR3_ACKBT;
-        I2C_RIIC_Write8( riic , RIIC_REG_MR3_OFFSET , mr3 );
-
-        result = I2C_RIIC_WaitSet( riic , RIIC_SR2_STOP , this->timeoutLoop );
-
-        if ( result != I2C_RESULT_OK )
-        {
-            return result;
-        }
-
-        I2C_RIIC_ClearStatus( riic );
-
-        return I2C_RESULT_OK;
+        rxData[ i ] = I2C_RIIC_Read8( riic , RIIC_REG_DRR_OFFSET );
     }
 
-    addressWrite = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 0U );
-    addressRead  = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 1U );
+    mr3 = I2C_RIIC_Read8( riic , RIIC_REG_MR3_OFFSET );
+    mr3 &= ( uint8_t )~RIIC_MR3_ACKBT;
+    I2C_RIIC_Write8( riic , RIIC_REG_MR3_OFFSET , mr3 );
 
-    I2C_RIIC_Start( riic );
+    result = I2C_RIIC_WaitSet( riic , RIIC_SR2_STOP , this->timeoutLoop );
 
-    if ( I2C_RIIC_WriteByte( riic , addressWrite ) == 0U )
+    if ( result != I2C_RESULT_OK )
     {
-        I2C_RIIC_Stop( riic );
-        return I2C_RESULT_NACK;
+        return result;
     }
 
-    for ( i = 0U ; i < txSize ; i++ )
-    {
-        if ( I2C_RIIC_WriteByte( riic , txData[ i ] ) == 0U )
-        {
-            I2C_RIIC_Stop( riic );
-            return I2C_RESULT_NACK;
-        }
-    }
-
-    I2C_RIIC_Start( riic );
-
-    if ( I2C_RIIC_WriteByte( riic , addressRead ) == 0U )
-    {
-        I2C_RIIC_Stop( riic );
-        return I2C_RESULT_NACK;
-    }
-
-    for ( i = 0U ; i < rxSize ; i++ )
-    {
-        rxData[ i ] = I2C_RIIC_ReadByte( riic , ( i < ( uint16_t )( rxSize - 1U ) ) ? 1U : 0U );
-    }
-
-    I2C_RIIC_Stop( riic );
+    I2C_RIIC_ClearStatus( riic );
 
     return I2C_RESULT_OK;
+}
+
+/*-------------------------------------------------------------------------------------------------
+    Software Fallback
+-------------------------------------------------------------------------------------------------*/
+static void I2C_RIIC_Delay ( I2C_RIIC * const riic )
+{
+    volatile uint16_t i;
+
+    for ( i = 0U ; i < riic->delayLoop ; i++ )
+    {
+    }
+}
+
+static void I2C_RIIC_SCL_Low ( I2C_RIIC * const riic )
+{
+    PORT_Write( &riic->scl , PORT_LEVEL_LOW );
+    PORT_SetDirection( &riic->scl , PORT_DIR_OUTPUT );
+}
+
+static void I2C_RIIC_SCL_Release ( I2C_RIIC * const riic )
+{
+    PORT_SetDirection( &riic->scl , PORT_DIR_INPUT );
+}
+
+static void I2C_RIIC_SDA_Low ( I2C_RIIC * const riic )
+{
+    PORT_Write( &riic->sda , PORT_LEVEL_LOW );
+    PORT_SetDirection( &riic->sda , PORT_DIR_OUTPUT );
+}
+
+static void I2C_RIIC_SDA_Release ( I2C_RIIC * const riic )
+{
+    PORT_SetDirection( &riic->sda , PORT_DIR_INPUT );
+}
+
+static uint8_t I2C_RIIC_SDA_Read ( I2C_RIIC * const riic )
+{
+    return ( PORT_Read( &riic->sda ) == PORT_LEVEL_HIGH ) ? 1U : 0U;
+}
+
+static void I2C_RIIC_Start ( I2C_RIIC * const riic )
+{
+    I2C_RIIC_SDA_Release( riic );
+    I2C_RIIC_SCL_Release( riic );
+    I2C_RIIC_Delay( riic );
+    I2C_RIIC_SDA_Low( riic );
+    I2C_RIIC_Delay( riic );
+    I2C_RIIC_SCL_Low( riic );
+    I2C_RIIC_Delay( riic );
+}
+
+static void I2C_RIIC_Stop ( I2C_RIIC * const riic )
+{
+    I2C_RIIC_SDA_Low( riic );
+    I2C_RIIC_Delay( riic );
+    I2C_RIIC_SCL_Release( riic );
+    I2C_RIIC_Delay( riic );
+    I2C_RIIC_SDA_Release( riic );
+    I2C_RIIC_Delay( riic );
+}
+
+static uint8_t I2C_RIIC_WriteByte ( I2C_RIIC * const riic , uint8_t value )
+{
+    uint8_t i;
+    uint8_t ack;
+
+    for ( i = 0U ; i < 8U ; i++ )
+    {
+        if ( ( value & 0x80U ) != 0U )
+        {
+            I2C_RIIC_SDA_Release( riic );
+        }
+        else
+        {
+            I2C_RIIC_SDA_Low( riic );
+        }
+
+        I2C_RIIC_Delay( riic );
+        I2C_RIIC_SCL_Release( riic );
+        I2C_RIIC_Delay( riic );
+        I2C_RIIC_SCL_Low( riic );
+        I2C_RIIC_Delay( riic );
+
+        value <<= 1U;
+    }
+
+    I2C_RIIC_SDA_Release( riic );
+    I2C_RIIC_Delay( riic );
+    I2C_RIIC_SCL_Release( riic );
+    I2C_RIIC_Delay( riic );
+    ack = ( I2C_RIIC_SDA_Read( riic ) == 0U ) ? 1U : 0U;
+    I2C_RIIC_SCL_Low( riic );
+    I2C_RIIC_Delay( riic );
+
+    return ack;
+}
+
+static uint8_t I2C_RIIC_ReadByte ( I2C_RIIC * const riic , uint8_t ack )
+{
+    uint8_t i;
+    uint8_t value;
+
+    value = 0U;
+    I2C_RIIC_SDA_Release( riic );
+
+    for ( i = 0U ; i < 8U ; i++ )
+    {
+        value <<= 1U;
+        I2C_RIIC_Delay( riic );
+        I2C_RIIC_SCL_Release( riic );
+        I2C_RIIC_Delay( riic );
+
+        if ( I2C_RIIC_SDA_Read( riic ) != 0U )
+        {
+            value |= 1U;
+        }
+
+        I2C_RIIC_SCL_Low( riic );
+        I2C_RIIC_Delay( riic );
+    }
+
+    if ( ack != 0U )
+    {
+        I2C_RIIC_SDA_Low( riic );
+    }
+    else
+    {
+        I2C_RIIC_SDA_Release( riic );
+    }
+
+    I2C_RIIC_Delay( riic );
+    I2C_RIIC_SCL_Release( riic );
+    I2C_RIIC_Delay( riic );
+    I2C_RIIC_SCL_Low( riic );
+    I2C_RIIC_Delay( riic );
+    I2C_RIIC_SDA_Release( riic );
+
+    return value;
 }
 
 /*-------------------------------------------------------------------------------------------------
@@ -1117,582 +1240,3 @@ static I2C_Result I2C_RIIC_IssueStop  ( I2C_RIIC * const riic , uint32_t timeout
     return I2C_RESULT_OK;
 }
 
-/*-------------------------------------------------------------------------------------------------
-    Software Fallback
--------------------------------------------------------------------------------------------------*/
-static void I2C_RIIC_Delay           ( I2C_RIIC * const riic )
-{
-    volatile uint16_t i;
-
-    for ( i = 0U ; i < riic->delayLoop ; i++ )
-    {
-    }
-}
-
-static void I2C_RIIC_SCL_Low         ( I2C_RIIC * const riic )
-{
-    PORT_Write        ( &riic->scl , PORT_LEVEL_LOW );
-    PORT_SetDirection ( &riic->scl , PORT_DIR_OUTPUT );
-}
-
-static void I2C_RIIC_SCL_Release     ( I2C_RIIC * const riic )
-{
-    PORT_SetDirection ( &riic->scl , PORT_DIR_INPUT );
-}
-
-static void I2C_RIIC_SDA_Low         ( I2C_RIIC * const riic )
-{
-    PORT_Write        ( &riic->sda , PORT_LEVEL_LOW );
-    PORT_SetDirection ( &riic->sda , PORT_DIR_OUTPUT );
-}
-
-static void I2C_RIIC_SDA_Release     ( I2C_RIIC * const riic )
-{
-    PORT_SetDirection ( &riic->sda , PORT_DIR_INPUT );
-}
-
-static uint8_t I2C_RIIC_SDA_Read     ( I2C_RIIC * const riic )
-{
-    return ( PORT_Read( &riic->sda ) == PORT_LEVEL_HIGH ) ? 1U : 0U;
-}
-
-static void I2C_RIIC_Start           ( I2C_RIIC * const riic )
-{
-    I2C_RIIC_SDA_Release( riic );
-    I2C_RIIC_SCL_Release( riic );
-    I2C_RIIC_Delay      ( riic );
-    I2C_RIIC_SDA_Low    ( riic );
-    I2C_RIIC_Delay      ( riic );
-    I2C_RIIC_SCL_Low    ( riic );
-    I2C_RIIC_Delay      ( riic );
-}
-
-static void I2C_RIIC_Stop            ( I2C_RIIC * const riic )
-{
-    I2C_RIIC_SDA_Low    ( riic );
-    I2C_RIIC_Delay      ( riic );
-    I2C_RIIC_SCL_Release( riic );
-    I2C_RIIC_Delay      ( riic );
-    I2C_RIIC_SDA_Release( riic );
-    I2C_RIIC_Delay      ( riic );
-}
-
-static uint8_t I2C_RIIC_WriteByte    ( I2C_RIIC * const riic , uint8_t value )
-{
-    uint8_t bit;
-    uint8_t ack;
-
-    for ( bit = 0U ; bit < 8U ; bit++ )
-    {
-        if ( ( value & 0x80U ) == 0U )
-        {
-            I2C_RIIC_SDA_Low( riic );
-        }
-        else
-        {
-            I2C_RIIC_SDA_Release( riic );
-        }
-
-        I2C_RIIC_Delay      ( riic );
-        I2C_RIIC_SCL_Release( riic );
-        I2C_RIIC_Delay      ( riic );
-        I2C_RIIC_SCL_Low    ( riic );
-        I2C_RIIC_Delay      ( riic );
-
-        value <<= 1U;
-    }
-
-    I2C_RIIC_SDA_Release( riic );
-    I2C_RIIC_Delay      ( riic );
-    I2C_RIIC_SCL_Release( riic );
-    I2C_RIIC_Delay      ( riic );
-    ack = ( I2C_RIIC_SDA_Read( riic ) == 0U ) ? 1U : 0U;
-    I2C_RIIC_SCL_Low    ( riic );
-    I2C_RIIC_Delay      ( riic );
-
-    return ack;
-}
-
-static uint8_t I2C_RIIC_ReadByte     ( I2C_RIIC * const riic , uint8_t ack )
-{
-    uint8_t bit;
-    uint8_t value;
-
-    value = 0U;
-    I2C_RIIC_SDA_Release( riic );
-
-    for ( bit = 0U ; bit < 8U ; bit++ )
-    {
-        value <<= 1U;
-        I2C_RIIC_Delay      ( riic );
-        I2C_RIIC_SCL_Release( riic );
-        I2C_RIIC_Delay      ( riic );
-
-        if ( I2C_RIIC_SDA_Read( riic ) != 0U )
-        {
-            value |= 1U;
-        }
-
-        I2C_RIIC_SCL_Low( riic );
-        I2C_RIIC_Delay  ( riic );
-    }
-
-    if ( ack != 0U )
-    {
-        I2C_RIIC_SDA_Low( riic );
-    }
-    else
-    {
-        I2C_RIIC_SDA_Release( riic );
-    }
-
-    I2C_RIIC_Delay      ( riic );
-    I2C_RIIC_SCL_Release( riic );
-    I2C_RIIC_Delay      ( riic );
-    I2C_RIIC_SCL_Low    ( riic );
-    I2C_RIIC_Delay      ( riic );
-    I2C_RIIC_SDA_Release( riic );
-
-    return value;
-}
-
-
-/*-------------------------------------------------------------------------------------------------
-    Layer       : MCAL
-    Module      : I2C_SW
-    CPU         : R7F701684 RH850F1KMS-1
-    Description : Software I2C backend for I2C class
--------------------------------------------------------------------------------------------------*/
-
-/*-------------------------------------------------------------------------------------------------
-    include
--------------------------------------------------------------------------------------------------*/
-#include    "I2C.h"
-
-/*-------------------------------------------------------------------------------------------------
-    define
--------------------------------------------------------------------------------------------------*/
-#define I2C_SW_DEFAULT_DELAY_LOOP  32U
-
-/*-------------------------------------------------------------------------------------------------
-    signature
--------------------------------------------------------------------------------------------------*/
-static I2C_Result I2C_SW_Open       ( I2C * const this );
-static I2C_Result I2C_SW_Close      ( I2C * const this );
-static I2C_Result I2C_SW_SetClock   ( I2C * const this , uint32_t clockHz );
-static I2C_Result I2C_SW_Write      ( I2C * const this , const uint8_t *txData , uint16_t txSize , uint8_t issueStop );
-static I2C_Result I2C_SW_Read       ( I2C * const this , uint8_t *rxData , uint16_t rxSize , uint8_t issueStop );
-static I2C_Result I2C_SW_WriteRead  ( I2C * const this , const uint8_t *txData , uint16_t txSize , uint8_t *rxData , uint16_t rxSize );
-
-static void       I2C_SW_Delay      ( I2C_SW * const sw );
-static void       I2C_SW_SCL_Low    ( I2C_SW * const sw );
-static void       I2C_SW_SCL_Release( I2C_SW * const sw );
-static void       I2C_SW_SDA_Low    ( I2C_SW * const sw );
-static void       I2C_SW_SDA_Release( I2C_SW * const sw );
-static uint8_t    I2C_SW_SDA_Read   ( I2C_SW * const sw );
-static void       I2C_SW_Start      ( I2C_SW * const sw );
-static void       I2C_SW_Stop       ( I2C_SW * const sw );
-static uint8_t    I2C_SW_WriteByte  ( I2C_SW * const sw , uint8_t value );
-static uint8_t    I2C_SW_ReadByte   ( I2C_SW * const sw , uint8_t ack );
-
-static const I2C_Ops s_swOps =
-{
-    I2C_SW_Open,
-    I2C_SW_Close,
-    I2C_SW_SetClock,
-    I2C_SW_Write,
-    I2C_SW_Read,
-    I2C_SW_WriteRead
-};
-
-/*-------------------------------------------------------------------------------------------------
-    InitConfig
--------------------------------------------------------------------------------------------------*/
-void I2C_SW_InitConfig               ( I2C_SW * const this ,
-                                       uint8_t sclPort , uint8_t sclPin ,
-                                       uint8_t sdaPort , uint8_t sdaPin )
-{
-    PORT_Constructor( &this->scl , sclPort , sclPin );
-    PORT_Constructor( &this->sda , sdaPort , sdaPin );
-
-    this->delayLoop = I2C_SW_DEFAULT_DELAY_LOOP;
-    this->opened = 0U;
-}
-
-/*-------------------------------------------------------------------------------------------------
-    Attach
--------------------------------------------------------------------------------------------------*/
-void I2C_SW_Attach                   ( I2C * const i2c , I2C_SW * const sw )
-{
-    I2C_SetOps( i2c , &s_swOps , sw );
-}
-
-/*-------------------------------------------------------------------------------------------------
-    Open
--------------------------------------------------------------------------------------------------*/
-static I2C_Result I2C_SW_Open        ( I2C * const this )
-{
-    I2C_SW *sw;
-
-    sw = ( I2C_SW * )this->context;
-
-    if ( sw == NULL )
-    {
-        return I2C_RESULT_INVALID;
-    }
-
-    PORT_SetMode      ( &sw->scl , PORT_MODE_GPIO );
-    PORT_SetMode      ( &sw->sda , PORT_MODE_GPIO );
-    PORT_SetPullup    ( &sw->scl , 1U );
-    PORT_SetPullup    ( &sw->sda , 1U );
-
-    I2C_SW_SCL_Release( sw );
-    I2C_SW_SDA_Release( sw );
-
-    sw->opened = 1U;
-
-    return I2C_RESULT_OK;
-}
-
-/*-------------------------------------------------------------------------------------------------
-    Close
--------------------------------------------------------------------------------------------------*/
-static I2C_Result I2C_SW_Close       ( I2C * const this )
-{
-    I2C_SW *sw;
-
-    sw = ( I2C_SW * )this->context;
-
-    if ( sw == NULL )
-    {
-        return I2C_RESULT_INVALID;
-    }
-
-    I2C_SW_SCL_Release( sw );
-    I2C_SW_SDA_Release( sw );
-    sw->opened = 0U;
-
-    return I2C_RESULT_OK;
-}
-
-/*-------------------------------------------------------------------------------------------------
-    SetClock
--------------------------------------------------------------------------------------------------*/
-static I2C_Result I2C_SW_SetClock    ( I2C * const this , uint32_t clockHz )
-{
-    I2C_SW *sw;
-    uint32_t delayLoop;
-
-    sw = ( I2C_SW * )this->context;
-
-    if ( sw == NULL )
-    {
-        return I2C_RESULT_INVALID;
-    }
-
-    if ( clockHz == 0UL )
-    {
-        return I2C_RESULT_INVALID;
-    }
-
-    delayLoop = ( 1000000UL / clockHz ) + 1UL;
-
-    if ( delayLoop > 65535UL )
-    {
-        delayLoop = 65535UL;
-    }
-
-    if ( delayLoop < 2UL )
-    {
-        delayLoop = 2UL;
-    }
-
-    sw->delayLoop = ( uint16_t )delayLoop;
-
-    return I2C_RESULT_OK;
-}
-
-/*-------------------------------------------------------------------------------------------------
-    Write
--------------------------------------------------------------------------------------------------*/
-static I2C_Result I2C_SW_Write       ( I2C * const this , const uint8_t *txData , uint16_t txSize , uint8_t issueStop )
-{
-    I2C_SW *sw;
-    uint16_t i;
-    uint8_t addressByte;
-
-    sw = ( I2C_SW * )this->context;
-
-    if ( ( sw == NULL ) || ( sw->opened == 0U ) )
-    {
-        return I2C_RESULT_NOT_READY;
-    }
-
-    addressByte = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 0U );
-
-    I2C_SW_Start( sw );
-
-    if ( I2C_SW_WriteByte( sw , addressByte ) == 0U )
-    {
-        I2C_SW_Stop( sw );
-        return I2C_RESULT_NACK;
-    }
-
-    for ( i = 0U ; i < txSize ; i++ )
-    {
-        if ( I2C_SW_WriteByte( sw , txData[ i ] ) == 0U )
-        {
-            I2C_SW_Stop( sw );
-            return I2C_RESULT_NACK;
-        }
-    }
-
-    if ( issueStop != 0U )
-    {
-        I2C_SW_Stop( sw );
-    }
-
-    return I2C_RESULT_OK;
-}
-
-/*-------------------------------------------------------------------------------------------------
-    Read
--------------------------------------------------------------------------------------------------*/
-static I2C_Result I2C_SW_Read        ( I2C * const this , uint8_t *rxData , uint16_t rxSize , uint8_t issueStop )
-{
-    I2C_SW *sw;
-    uint16_t i;
-    uint8_t addressByte;
-
-    sw = ( I2C_SW * )this->context;
-
-    if ( ( sw == NULL ) || ( sw->opened == 0U ) )
-    {
-        return I2C_RESULT_NOT_READY;
-    }
-
-    addressByte = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 1U );
-
-    I2C_SW_Start( sw );
-
-    if ( I2C_SW_WriteByte( sw , addressByte ) == 0U )
-    {
-        I2C_SW_Stop( sw );
-        return I2C_RESULT_NACK;
-    }
-
-    for ( i = 0U ; i < rxSize ; i++ )
-    {
-        rxData[ i ] = I2C_SW_ReadByte( sw , ( i < ( uint16_t )( rxSize - 1U ) ) ? 1U : 0U );
-    }
-
-    if ( issueStop != 0U )
-    {
-        I2C_SW_Stop( sw );
-    }
-
-    return I2C_RESULT_OK;
-}
-
-/*-------------------------------------------------------------------------------------------------
-    WriteRead
--------------------------------------------------------------------------------------------------*/
-static I2C_Result I2C_SW_WriteRead   ( I2C * const this , const uint8_t *txData , uint16_t txSize , uint8_t *rxData , uint16_t rxSize )
-{
-    I2C_SW *sw;
-    uint16_t i;
-    uint8_t addressWrite;
-    uint8_t addressRead;
-
-    sw = ( I2C_SW * )this->context;
-
-    if ( ( sw == NULL ) || ( sw->opened == 0U ) )
-    {
-        return I2C_RESULT_NOT_READY;
-    }
-
-    addressWrite = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 0U );
-    addressRead  = ( uint8_t )( ( this->slaveAddress7 << 1U ) | 1U );
-
-    I2C_SW_Start( sw );
-
-    if ( I2C_SW_WriteByte( sw , addressWrite ) == 0U )
-    {
-        I2C_SW_Stop( sw );
-        return I2C_RESULT_NACK;
-    }
-
-    for ( i = 0U ; i < txSize ; i++ )
-    {
-        if ( I2C_SW_WriteByte( sw , txData[ i ] ) == 0U )
-        {
-            I2C_SW_Stop( sw );
-            return I2C_RESULT_NACK;
-        }
-    }
-
-    I2C_SW_Start( sw );
-
-    if ( I2C_SW_WriteByte( sw , addressRead ) == 0U )
-    {
-        I2C_SW_Stop( sw );
-        return I2C_RESULT_NACK;
-    }
-
-    for ( i = 0U ; i < rxSize ; i++ )
-    {
-        rxData[ i ] = I2C_SW_ReadByte( sw , ( i < ( uint16_t )( rxSize - 1U ) ) ? 1U : 0U );
-    }
-
-    I2C_SW_Stop( sw );
-
-    return I2C_RESULT_OK;
-}
-
-/*-------------------------------------------------------------------------------------------------
-    Delay
--------------------------------------------------------------------------------------------------*/
-static void I2C_SW_Delay             ( I2C_SW * const sw )
-{
-    volatile uint16_t i;
-
-    for ( i = 0U ; i < sw->delayLoop ; i++ )
-    {
-    }
-}
-
-/*-------------------------------------------------------------------------------------------------
-    Line Control
--------------------------------------------------------------------------------------------------*/
-static void I2C_SW_SCL_Low           ( I2C_SW * const sw )
-{
-    PORT_Write        ( &sw->scl , PORT_LEVEL_LOW );
-    PORT_SetDirection ( &sw->scl , PORT_DIR_OUTPUT );
-}
-
-static void I2C_SW_SCL_Release       ( I2C_SW * const sw )
-{
-    PORT_SetDirection ( &sw->scl , PORT_DIR_INPUT );
-}
-
-static void I2C_SW_SDA_Low           ( I2C_SW * const sw )
-{
-    PORT_Write        ( &sw->sda , PORT_LEVEL_LOW );
-    PORT_SetDirection ( &sw->sda , PORT_DIR_OUTPUT );
-}
-
-static void I2C_SW_SDA_Release       ( I2C_SW * const sw )
-{
-    PORT_SetDirection ( &sw->sda , PORT_DIR_INPUT );
-}
-
-static uint8_t I2C_SW_SDA_Read       ( I2C_SW * const sw )
-{
-    return ( PORT_Read( &sw->sda ) == PORT_LEVEL_HIGH ) ? 1U : 0U;
-}
-
-/*-------------------------------------------------------------------------------------------------
-    Start Stop
--------------------------------------------------------------------------------------------------*/
-static void I2C_SW_Start             ( I2C_SW * const sw )
-{
-    I2C_SW_SDA_Release( sw );
-    I2C_SW_SCL_Release( sw );
-    I2C_SW_Delay      ( sw );
-    I2C_SW_SDA_Low    ( sw );
-    I2C_SW_Delay      ( sw );
-    I2C_SW_SCL_Low    ( sw );
-    I2C_SW_Delay      ( sw );
-}
-
-static void I2C_SW_Stop              ( I2C_SW * const sw )
-{
-    I2C_SW_SDA_Low    ( sw );
-    I2C_SW_Delay      ( sw );
-    I2C_SW_SCL_Release( sw );
-    I2C_SW_Delay      ( sw );
-    I2C_SW_SDA_Release( sw );
-    I2C_SW_Delay      ( sw );
-}
-
-/*-------------------------------------------------------------------------------------------------
-    Byte Access
--------------------------------------------------------------------------------------------------*/
-static uint8_t I2C_SW_WriteByte      ( I2C_SW * const sw , uint8_t value )
-{
-    uint8_t bit;
-    uint8_t ack;
-
-    for ( bit = 0U ; bit < 8U ; bit++ )
-    {
-        if ( ( value & 0x80U ) == 0U )
-        {
-            I2C_SW_SDA_Low( sw );
-        }
-        else
-        {
-            I2C_SW_SDA_Release( sw );
-        }
-
-        I2C_SW_Delay      ( sw );
-        I2C_SW_SCL_Release( sw );
-        I2C_SW_Delay      ( sw );
-        I2C_SW_SCL_Low    ( sw );
-        I2C_SW_Delay      ( sw );
-
-        value <<= 1U;
-    }
-
-    I2C_SW_SDA_Release( sw );
-    I2C_SW_Delay      ( sw );
-    I2C_SW_SCL_Release( sw );
-    I2C_SW_Delay      ( sw );
-    ack = ( I2C_SW_SDA_Read( sw ) == 0U ) ? 1U : 0U;
-    I2C_SW_SCL_Low    ( sw );
-    I2C_SW_Delay      ( sw );
-
-    return ack;
-}
-
-static uint8_t I2C_SW_ReadByte       ( I2C_SW * const sw , uint8_t ack )
-{
-    uint8_t bit;
-    uint8_t value;
-
-    value = 0U;
-    I2C_SW_SDA_Release( sw );
-
-    for ( bit = 0U ; bit < 8U ; bit++ )
-    {
-        value <<= 1U;
-        I2C_SW_Delay      ( sw );
-        I2C_SW_SCL_Release( sw );
-        I2C_SW_Delay      ( sw );
-
-        if ( I2C_SW_SDA_Read( sw ) != 0U )
-        {
-            value |= 1U;
-        }
-
-        I2C_SW_SCL_Low( sw );
-        I2C_SW_Delay  ( sw );
-    }
-
-    if ( ack != 0U )
-    {
-        I2C_SW_SDA_Low( sw );
-    }
-    else
-    {
-        I2C_SW_SDA_Release( sw );
-    }
-
-    I2C_SW_Delay      ( sw );
-    I2C_SW_SCL_Release( sw );
-    I2C_SW_Delay      ( sw );
-    I2C_SW_SCL_Low    ( sw );
-    I2C_SW_Delay      ( sw );
-    I2C_SW_SDA_Release( sw );
-
-    return value;
-}
