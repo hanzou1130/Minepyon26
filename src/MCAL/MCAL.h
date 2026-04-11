@@ -13,9 +13,10 @@
 /*-------------------------------------------------------------------------------------------------
     include
 -------------------------------------------------------------------------------------------------*/
+#include    "DMA/DMA.h"
+#include    "SPI/SPI.h"
 #include    "OSTM.h"
 #include    "I2C/I2C.h"
-#include    "I2C/I2C_Config.h"
 
 /*-------------------------------------------------------------------------------------------------
     define
@@ -24,14 +25,15 @@
 /*-------------------------------------------------------------------------------------------------
     extern
 -------------------------------------------------------------------------------------------------*/
+extern  DMA DMA_SPI0_TX;
+extern  DMA DMA_SPI0_RX;
+extern  DMA_Controller DMA_SPI0_TX_CTRL;
+extern  DMA_Controller DMA_SPI0_RX_CTRL;
 extern  OSTM OS_TMR;
-extern  I2C  I2C_0;
-
-#if ( I2C_BACKEND_SELECT == I2C_BACKEND_RIIC )
+extern  I2C  I2C0;
 extern  I2C_RIIC I2C_RIIC_0;
-#else
-extern  I2C_SW I2C_SW_0;
-#endif
+extern  SPI SPI0;
+extern  SPI_DMA SPI0_DMA_IF;
 
 /*-------------------------------------------------------------------------------------------------
     signature

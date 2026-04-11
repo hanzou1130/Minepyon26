@@ -1,0 +1,33 @@
+# Build artifacts
+build/
+CMakeFiles/
+*.obj
+*.a
+*.o
+*.so
+
+# Executables and binaries
+*.exe
+*.elf
+*.mot
+*.abs
+*.x
+*.map
+
+# CMake generated
+CMakeCache.txt
+CMakeLists.txt.user
+cmake_install.cmake
+
+# Python temporary scripts
+Database/_tmp_*.py
+
+# IDE and editor files
+.vscode/
+*.code-workspace
+.DS_Store
+*.swp
+*.swo
+
+# OS generated files
+Thumbs.db

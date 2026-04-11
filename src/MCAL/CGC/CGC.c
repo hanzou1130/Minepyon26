@@ -36,6 +36,7 @@ uint32_t g_cg_sync_read;
 #define MAINOSC_CONTINUE            0x00000003UL
 
 #define CGC_WAIT_LOOP_TIMEOUT       1000000UL
+#define CGC_CLK_SOURCE_MASK         0x00000007UL
 
 /*-------------------------------------------------------------------------------------------------
     signature
@@ -325,6 +326,7 @@ static void CGC_SetRLINClock ( void )
 static void CGC_SetPeripheralClock ( void )
 {
     uint32_t timeout;
+    uint32_t expectedPeri2Source;
 
     /* Peripheral clock domain setting */
     CGC_REG_PROTCMD1           = _WRITE_PROTECT_COMMAND;
@@ -339,11 +341,13 @@ static void CGC_SetPeripheralClock ( void )
     }
 
     CGC_REG_PROTCMD1           = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_IPERI2S_CTL   = _CGC_PERI2_CLK_SOURCE_PPLLCLK2;
-    CGC_REG_CKSC_IPERI2S_CTL   = (uint32_t) ~_CGC_PERI2_CLK_SOURCE_PPLLCLK2;
-    CGC_REG_CKSC_IPERI2S_CTL   = _CGC_PERI2_CLK_SOURCE_PPLLCLK2;
+    CGC_REG_CKSC_IPERI2S_CTL   = _CGC_PERI2_CLK_SOURCE_PPLLCLK;
+    CGC_REG_CKSC_IPERI2S_CTL   = (uint32_t) ~_CGC_PERI2_CLK_SOURCE_PPLLCLK;
+    CGC_REG_CKSC_IPERI2S_CTL   = _CGC_PERI2_CLK_SOURCE_PPLLCLK;
+    expectedPeri2Source = ( CGC_REG_CKSC_IPERI2S_CTL & CGC_CLK_SOURCE_MASK );
     timeout = CGC_WAIT_LOOP_TIMEOUT;
-    while ((CGC_REG_CKSC_IPERI2S_ACT != _CGC_PERI2_CLK_SOURCE_PPLLCLK2) && (timeout > 0U))
+    while ( ( ( CGC_REG_CKSC_IPERI2S_ACT & CGC_CLK_SOURCE_MASK ) != expectedPeri2Source )
+         && ( timeout > 0U ) )
     {
         timeout--;
         NOP();
@@ -400,14 +404,17 @@ static void CGC_SetCSIClock ( void )
 static void CGC_SetIICClock ( void )
 {
     uint32_t timeout;
+    uint32_t expectedIicSource;
 
     /* IIC clock domain setting */
     CGC_REG_PROTCMD1        = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_IIICS_CTL  = _CGC_IIC_CLK_SOURCE_PPLLCLK2;
-    CGC_REG_CKSC_IIICS_CTL  = (uint32_t) ~_CGC_IIC_CLK_SOURCE_PPLLCLK2;
-    CGC_REG_CKSC_IIICS_CTL  = _CGC_IIC_CLK_SOURCE_PPLLCLK2;
+    CGC_REG_CKSC_IIICS_CTL  = _CGC_IIC_CLK_SOURCE_PPLLCLK;
+    CGC_REG_CKSC_IIICS_CTL  = (uint32_t) ~_CGC_IIC_CLK_SOURCE_PPLLCLK;
+    CGC_REG_CKSC_IIICS_CTL  = _CGC_IIC_CLK_SOURCE_PPLLCLK;
+    expectedIicSource = ( CGC_REG_CKSC_IIICS_CTL & CGC_CLK_SOURCE_MASK );
     timeout = CGC_WAIT_LOOP_TIMEOUT;
-    while ( ( CGC_REG_CKSC_IIICS_ACT != _CGC_IIC_CLK_SOURCE_PPLLCLK2 ) && ( timeout > 0U ) )
+    while ( ( ( CGC_REG_CKSC_IIICS_ACT & CGC_CLK_SOURCE_MASK ) != expectedIicSource )
+         && ( timeout > 0U ) )
     {
         timeout--;
         NOP();
