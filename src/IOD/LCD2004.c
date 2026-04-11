@@ -225,13 +225,12 @@ static I2C_Result LCD_WriteData        ( LCD2004 * const this , uint8_t data )
 /*-------------------------------------------------------------------------------------------------
     Constructor
 -------------------------------------------------------------------------------------------------*/
-I2C_Result LCD_Constructor             ( LCD2004 * const this , uint8_t address7 , uint8_t resetPort , uint8_t resetPin )
+void LCD_Constructor                   ( LCD2004 * const this , I2C * const i2c , uint8_t address7 )
 {
     I2C_Result result;
 
+    LCD_Connect      ( this , i2c );
     this->address7  = (uint8_t)( address7 & 0x7FU );
-    this->resetPort = resetPort;
-    this->resetPin  = resetPin;
 
     PORT_Constructor    ( &this->resetPinObj , this->resetPort , this->resetPin );
     PORT_SetMode        ( &this->resetPinObj , PORT_MODE_GPIO );
@@ -243,60 +242,73 @@ I2C_Result LCD_Constructor             ( LCD2004 * const this , uint8_t address7
     PORT_Write          ( &this->resetPinObj , PORT_LEVEL_HIGH );
     LCD_WaitLoop        ( this->delayLoop * 40UL );
 
-    I2C_SetClock        ( this->i2c , 100000UL );
+    result = I2C_SetClock ( this->i2c , 100000UL );
+    if ( result != I2C_RESULT_OK )
+    {
+        this->lastResult = result;
+        return;
+    }
 
     result = LCD_PulseNibble ( this , 0x03U , 0U );
     if ( result != I2C_RESULT_OK )
     {
-        return result;
+        this->lastResult = result;
+        return;
     }
     LCD_WaitLoop        ( this->delayLoop * 20UL );
 
     result = LCD_PulseNibble ( this , 0x03U , 0U );
     if ( result != I2C_RESULT_OK )
     {
-        return result;
+        this->lastResult = result;
+        return;
     }
     LCD_WaitLoop ( this->delayLoop * 20UL );
 
     result = LCD_PulseNibble ( this , 0x03U , 0U );
     if ( result != I2C_RESULT_OK )
     {
-        return result;
+        this->lastResult = result;
+        return;
     }
     LCD_WaitLoop ( this->delayLoop * 10UL );
 
     result = LCD_PulseNibble ( this , 0x02U , 0U );
     if ( result != I2C_RESULT_OK )
     {
-        return result;
+        this->lastResult = result;
+        return;
     }
 
     result = LCD_WriteCommand ( this , 0x28U );
     if ( result != I2C_RESULT_OK )
     {
-        return result;
+        this->lastResult = result;
+        return;
     }
 
     result = LCD_WriteCommand ( this , 0x08U );
     if ( result != I2C_RESULT_OK )
     {
-        return result;
+        this->lastResult = result;
+        return;
     }
 
     result = LCD_Clear ( this );
     if ( result != I2C_RESULT_OK )
     {
-        return result;
+        this->lastResult = result;
+        return;
     }
 
     result = LCD_WriteCommand ( this , 0x06U );
     if ( result != I2C_RESULT_OK )
     {
-        return result;
+        this->lastResult = result;
+        return;
     }
 
-    return LCD_WriteCommand ( this , 0x0CU );
+    this->lastResult = LCD_WriteCommand ( this , 0x0CU );
 }
 
 /*-------------------------------------------------------------------------------------------------

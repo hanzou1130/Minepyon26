@@ -187,14 +187,9 @@ static DMA_Result DMA_Controller_Abort ( DMA * const dma )
 /*-------------------------------------------------------------------------------------------------
     Constructor
 -------------------------------------------------------------------------------------------------*/
-DMA_Result DMA_Constructor ( DMA * const dma )
+void DMA_Constructor ( DMA * const dma )
 {
     DMA_Result result;
-
-    if ( dma == NULL )
-    {
-        return DMA_RESULT_INVALID;
-    }
 
     dma->opened               = 0U;
     dma->busy                 = 0U;
@@ -214,12 +209,11 @@ DMA_Result DMA_Constructor ( DMA * const dma )
         result = dma->ops->Open( dma );
         if ( result != DMA_RESULT_OK )
         {
-            return result;
+            return;
         }
     }
 
     dma->opened = 1U;
-    return DMA_RESULT_OK;
 }
 
 /*-------------------------------------------------------------------------------------------------

@@ -138,7 +138,7 @@ struct _SPI_DMA
 /*-------------------------------------------------------------------------------------------------
     signature
 -------------------------------------------------------------------------------------------------*/
-SPI_Result SPI_Constructor ( SPI * const spi );
+void       SPI_Constructor ( SPI * const spi );
 SPI_Result SPI_Destructor  ( SPI * const spi );
 void       SPI_SetOps      ( SPI * const spi , const SPI_Ops *ops , void *context );
 SPI_Result SPI_SetBitRate  ( SPI * const spi , uint32_t bitRate );

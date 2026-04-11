@@ -13,7 +13,6 @@
 #include    <stdint.h>
 #include    <stddef.h>
 #include    "PORT.h"
-#include    "DMA/DMA.h"
 
 /*-------------------------------------------------------------------------------------------------
     define
@@ -127,28 +126,10 @@ typedef struct
     uint8_t  opened;
 } I2C_SW;
 
-typedef struct
-{
-    uint8_t   channel;
-    uint8_t   opened;
-    uint8_t   txDmaReady;
-    uint8_t   rxDmaReady;
-    uint8_t   lastTxUsedDma;
-    uint8_t   lastRxUsedDma;
-    uint16_t  lastTxSize;
-    uint16_t  lastRxSize;
-    I2C       bridgeI2C;
-    I2C_RIIC  bridgeRIIC;
-    DMA      *txDma;
-    DMA      *rxDma;
-    uint8_t   txShadow[ 64U ];
-    uint8_t   rxShadow[ 64U ];
-} I2C_DMA;
-
 /*-------------------------------------------------------------------------------------------------
     signature
 -------------------------------------------------------------------------------------------------*/
-I2C_Result I2C_Constructor    ( I2C * const this );
+void       I2C_Constructor    ( I2C * const this );
 I2C_Result I2C_Destructor     ( I2C * const this );
 void       I2C_SetOps         ( I2C * const this , const I2C_Ops *ops , void *context );
 void       I2C_SetAddress7    ( I2C * const this , uint8_t address7 );
@@ -167,9 +148,5 @@ void I2C_SW_InitConfig   ( I2C_SW * const this ,
                            uint8_t sclPort , uint8_t sclPin ,
                            uint8_t sdaPort , uint8_t sdaPin );
 void I2C_SW_Attach       ( I2C * const i2c , I2C_SW * const sw );
-
-void I2C_DMA_InitConfig  ( I2C_DMA * const this , uint8_t channel );
-void I2C_DMA_AttachDma   ( I2C_DMA * const this , DMA * const txDma , DMA * const rxDma );
-void I2C_DMA_Attach      ( I2C * const i2c , I2C_DMA * const dma );
 
 #endif

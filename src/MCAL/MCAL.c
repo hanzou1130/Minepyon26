@@ -15,6 +15,7 @@
 #include "MCAL.h"
 #include "CGC.h"
 #include "DMA/DMA.h"
+#include "DMAI2C/DMAI2C.h"
 #include "OSTM.h"
 #include "I2C/I2C.h"
 #include "SPI/SPI.h"
@@ -53,6 +54,7 @@ DMA_Controller DMA_I2C0_TX_CTRL;
 DMA_Controller DMA_I2C0_RX_CTRL;
 OSTM OS_TMR;
 I2C  I2C0;
+I2C  I2C0_DMA;
 I2C_RIIC I2C_RIIC_0;
 I2C_DMA I2C_DMA_0;
 SPI SPI0;
@@ -91,6 +93,10 @@ void MCAL_Constructor ( void )
     DMA_Attach                ( &DMA_I2C0_TX , &DMA_I2C0_TX_CTRL );
     DMA_Attach                ( &DMA_I2C0_RX , &DMA_I2C0_RX_CTRL );
 
+    I2C_RIIC_InitConfig       ( &I2C_RIIC_0 , I2C_RIIC0_CHANNEL );   /* SCL=P10_3, SDA=P10_2 */
+    I2C_RIIC_Attach           ( &I2C0 , &I2C_RIIC_0 );
+    I2C_Constructor           ( &I2C0 );
+
     /*  SPI0 -> CSIH2 (100-pin board connector J2: MCLK/MOSI/MISO = P11_3/P11_2/P11_4)  */
     SPI_DMA_InitConfig        ( &SPI0_DMA_IF , 2U );   /* channel = CSIH2 */
     SPI_DMA_SetPins           ( &SPI0_DMA_IF ,
@@ -109,9 +115,8 @@ void MCAL_Constructor ( void )
 
     I2C_DMA_InitConfig  ( &I2C_DMA_0 , I2C_RIIC0_CHANNEL );   /* SCL=P10_3, SDA=P10_2 */
     I2C_DMA_AttachDma   ( &I2C_DMA_0 , &DMA_I2C0_TX , &DMA_I2C0_RX );
-    I2C_DMA_Attach      ( &I2C0 , &I2C_DMA_0 );
-
-    I2C_Constructor ( &I2C0 );
+    I2C_DMA_Attach      ( &I2C0_DMA , &I2C_DMA_0 );
+    I2C_Constructor     ( &I2C0_DMA );
 
     //  OS Timer Setup
     OSTM_Setup      ( &OS_TMR );
@@ -124,12 +129,11 @@ void MCAL_Constructor ( void )
 -------------------------------------------------------------------------------------------------*/
 void MCAL_Destructor  ( void )
 {
+    I2C_Destructor  ( &I2C0_DMA );
+    I2C_Destructor  ( &I2C0 );
     SPI_Destructor  ( &SPI0 );
     DMA_Destructor  ( &DMA_SPI0_TX );
     DMA_Destructor  ( &DMA_SPI0_RX );
-    DMA_Destructor  ( &DMA_I2C0_TX );
-    DMA_Destructor  ( &DMA_I2C0_RX );
-    I2C_Destructor  ( &I2C0 );
 }
 
 /*-------------------------------------------------------------------------------------------------

@@ -159,7 +159,7 @@ struct _DMA_Controller
 /*-------------------------------------------------------------------------------------------------
     signature
 -------------------------------------------------------------------------------------------------*/
-DMA_Result DMA_Constructor ( DMA * const dma );
+void       DMA_Constructor ( DMA * const dma );
 DMA_Result DMA_Destructor  ( DMA * const dma );
 void       DMA_SetOps      ( DMA * const dma , const DMA_Ops *ops , void *context );
 void       DMA_SetCallback ( DMA * const dma , DMA_Callback callback , void *context );

@@ -33,10 +33,9 @@ typedef struct
 void       LCD_InitConfig   ( LCD2004 * const this );
 void       LCD_Connect       ( LCD2004 * const this ,
                                   I2C * const i2c );
-I2C_Result LCD_Constructor  ( LCD2004 * const this ,
-                                  uint8_t address7 ,
-                                  uint8_t resetPort ,
-                                  uint8_t resetPin );
+void       LCD_Constructor  ( LCD2004 * const this ,
+                                  I2C * const i2c ,
+                                  uint8_t address7 );
 I2C_Result LCD_Clear        ( LCD2004 * const this );
 I2C_Result LCD_SetCursor    ( LCD2004 * const this , uint8_t row , uint8_t col );
 I2C_Result LCD_WriteString  ( LCD2004 * const this , const char *text );

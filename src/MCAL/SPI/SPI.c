@@ -242,14 +242,9 @@ static SPI_Result SPI_DMA_Transfer ( SPI * const spi , const uint8_t *txData , u
 /*-------------------------------------------------------------------------------------------------
     Constructor
 -------------------------------------------------------------------------------------------------*/
-SPI_Result SPI_Constructor ( SPI * const spi )
+void SPI_Constructor ( SPI * const spi )
 {
     SPI_Result result;
-
-    if ( spi == NULL )
-    {
-        return SPI_RESULT_INVALID;
-    }
 
     spi->mode     = SPI_MODE_0;
     spi->bitOrder = SPI_BIT_ORDER_MSB_FIRST;
@@ -265,12 +260,11 @@ SPI_Result SPI_Constructor ( SPI * const spi )
         result = spi->ops->Open( spi );
         if ( result != SPI_RESULT_OK )
         {
-            return result;
+            return;
         }
     }
 
     spi->opened = 1U;
-    return SPI_RESULT_OK;
 }
 
 /*-------------------------------------------------------------------------------------------------
