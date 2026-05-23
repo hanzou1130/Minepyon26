@@ -10,13 +10,20 @@
 /*-------------------------------------------------------------------------------------------------
     include
 -------------------------------------------------------------------------------------------------*/
-#include <stdint.h>
+#include    <stdint.h>
 
 /*-------------------------------------------------------------------------------------------------
     define
 -------------------------------------------------------------------------------------------------*/
 #define PORT_PIN_MAX  16U
 
+#define L               0
+#define H               1
+
+#define PORT_GPIO       0
+
+#define PORT_OUTPUT     0
+#define PORT_INPUT      1
 /*-------------------------------------------------------------------------------------------------
     type
 -------------------------------------------------------------------------------------------------*/
@@ -26,11 +33,6 @@ typedef enum
     PORT_MODE_PERIPHERAL = 1U
 } PORT_Mode;
 
-typedef enum
-{
-    PORT_DIR_OUTPUT = 0U,
-    PORT_DIR_INPUT  = 1U
-} PORT_Direction;
 
 typedef enum
 {
@@ -44,37 +46,54 @@ typedef enum
     PORT_DRIVE_HIGH   = 1U
 } PORT_DriveStrength;
 
-typedef struct
-{
-    volatile uint16_t *P;
-    volatile uint16_t *PPR;
-    volatile uint16_t *PM;
-    volatile uint16_t *PMC;
-    volatile uint16_t *PU;
-} PortRegisters;
+/*-------------------------------------------------------------------------------------------------
+    VMT
+-------------------------------------------------------------------------------------------------*/
+typedef struct _PORT    PORT;
+typedef struct _PORT_VMT PORT_VMT;
 
-typedef struct
+struct _PORT_VMT
 {
+    void       ( * SetMode )            ( PORT * const , PORT_Mode mode );
+    void       ( * SetDirection )       ( PORT * const , uint8_t dir );
+    void       ( * SetPullup )          ( PORT * const , uint8_t enable );
+    void       ( * SetFunction )        ( PORT * const , uint8_t functionNo );
+    void       ( * SetInputBuffer )     ( PORT * const , uint8_t enable );
+    void       ( * SetBidirection )     ( PORT * const , uint8_t enable );
+    void       ( * SetPeripheralInput ) ( PORT * const , uint8_t enable );
+    void       ( * SetOpenDrain )       ( PORT * const , uint8_t enable );
+    void       ( * Write )              ( PORT * const , PORT_Level level );
+    PORT_Level ( * Read )               ( PORT * const );
+    void       ( * Toggle )             ( PORT * const );
+};
+
+/*-------------------------------------------------------------------------------------------------
+    class
+-------------------------------------------------------------------------------------------------*/
+struct _PORT
+{
+    const PORT_VMT     *vmt;
     uint8_t            channel;
     uint8_t            pin;
-    PortRegisters      regs;
-} Port;
+    uint8_t             dir;
+};
 
 /*-------------------------------------------------------------------------------------------------
     signature
 -------------------------------------------------------------------------------------------------*/
-void       PORT_Constructor  ( Port * const this , uint8_t channel , uint8_t pin );
-void       PORT_SetMode      ( const Port * const pin , PORT_Mode mode );
-void       PORT_SetDirection ( const Port * const pin , PORT_Direction direction );
-void       PORT_SetPullup    ( const Port * const pin , uint8_t enable );
-void       PORT_SetDrive     ( uint8_t port , uint8_t pin , PORT_DriveStrength strength );
-void       PORT_SetFunction  ( const Port * const pin , uint8_t functionNo );
-void       PORT_SetInputBuffer ( const Port * const pin , uint8_t enable );
-void       PORT_SetBidirection ( const Port * const pin , uint8_t enable );
-void       PORT_SetPeripheralInput ( const Port * const pin , uint8_t enable );
-void       PORT_SetOpenDrain ( const Port * const pin , uint8_t enable );
-void       PORT_Write        ( const Port * const pin , PORT_Level level );
-PORT_Level PORT_Read         ( const Port * const pin );
-void       PORT_Toggle       ( const Port * const pin );
+PORT    *GetPORT        ( uint8_t unit , uint8_t ch );
+void       PORT_Constructor  ( PORT * const this , uint8_t channel , uint8_t pin ,uint8_t dir );
+void       PORT_SetMode      ( PORT * const pin , PORT_Mode mode );
+void       PORT_SetDirection ( PORT * const pin , uint8_t dir );
+void       PORT_SetPullup    ( PORT * const pin , uint8_t enable );
+void       PORT_SetDrive     ( uint8_t PORT , uint8_t pin , PORT_DriveStrength strength );
+void       PORT_SetFunction  ( PORT * const pin , uint8_t functionNo );
+void       PORT_SetInputBuffer ( PORT * const pin , uint8_t enable );
+void       PORT_SetBidirection ( PORT * const pin , uint8_t enable );
+void       PORT_SetPeripheralInput ( PORT * const pin , uint8_t enable );
+void       PORT_SetOpenDrain ( PORT * const pin , uint8_t enable );
+void       PORT_Write        ( PORT * const pin , PORT_Level level );
+PORT_Level PORT_Read         ( PORT * const pin );
+void       PORT_Toggle       ( PORT * const pin );
 
 #endif

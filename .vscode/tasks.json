@@ -4,7 +4,7 @@
     {
       "label": "Build Project",
       "type": "shell",
-      "command": "chcp 932 > $null; cmake --build build --config Debug --target all --parallel 4",
+      "command": "chcp 932 > $null; $out = cmake --build build --config Debug --target all --parallel 2>&1; $code = $LASTEXITCODE; $out | Where-Object { $_ -notmatch 'W0561017:Paid license of CC-RH V2 is not found' }; exit $code",
       "group": "build",
       "problemMatcher": [
         "$renesas-cc-build-errors",
@@ -30,7 +30,7 @@
     {
       "label": "cmake-build",
       "type": "shell",
-      "command": "cmake --build build --config Debug --target clean; cmake --build build --config Debug --parallel 4",
+      "command": "cmake --build build --config Debug --target clean; $out = cmake --build build --config Debug --parallel 2>&1; $code = $LASTEXITCODE; $out | Where-Object { $_ -notmatch 'W0561017:Paid license of CC-RH V2 is not found' }; exit $code",
       "options": {
         "cwd": "${workspaceFolder}"
       },
@@ -42,7 +42,7 @@
     {
       "label": "CMake: クリーンしてリビルド",
       "type": "shell",
-      "command": "cmake --build build --config Debug --target clean; cmake --build build --config Debug --parallel 4",
+      "command": "cmake --build build --config Debug --target clean; $out = cmake --build build --config Debug --parallel 2>&1; $code = $LASTEXITCODE; $out | Where-Object { $_ -notmatch 'W0561017:Paid license of CC-RH V2 is not found' }; exit $code",
       "options": {
         "cwd": "${workspaceFolder}"
       },

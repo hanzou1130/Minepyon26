@@ -10,61 +10,35 @@
 /*-------------------------------------------------------------------------------------------------
     include
 -------------------------------------------------------------------------------------------------*/
-#include    <stdint.h>
-#include    "TMR.h"
-#include    "ICU.h"
+#include <stdint.h>
 
 /*-------------------------------------------------------------------------------------------------
     define
 -------------------------------------------------------------------------------------------------*/
-#define OSTM_INSTANCE_MAX  1U
-
-#ifndef OSTM_SOURCE_CLOCK_HZ
-#define OSTM_SOURCE_CLOCK_HZ 16000000UL
-#endif
-
-#ifndef OSTM_CLOCK_DIVIDER
-#define OSTM_CLOCK_DIVIDER  4UL
-#endif
-
-#ifndef OSTM_CLOCK_HZ
-#define OSTM_CLOCK_HZ      ( OSTM_SOURCE_CLOCK_HZ / OSTM_CLOCK_DIVIDER )
-#endif
-
-typedef enum
-{
-    OSTM_INTERVAL = 0U  ,
-    OSTM_FREERUN  = 1U
-} OSTM_Mode;
 
 /*-------------------------------------------------------------------------------------------------
-    class
+    type
 -------------------------------------------------------------------------------------------------*/
+typedef enum
+{
+    OSTM_MODE_INTERVAL    = 0x00U,
+    OSTM_MODE_FREE_RUNNING = 0x02U
+} OSTM_Mode;
+
 typedef struct
 {
-    TMR           base;
-    uint8_t       devCh;
-    uint16_t      intCh;
-    uint32_t      compare;
-    OSTM_Mode     mode;
-    uint8_t       interruptOnStart;
+    uint8_t unit;
 } OSTM;
 
 /*-------------------------------------------------------------------------------------------------
     signature
 -------------------------------------------------------------------------------------------------*/
-void     OSTM_Constructor    ( OSTM * const this );
-void     OSTM_Destructor     ( OSTM * const this );
-void     OSTM_Setup          ( OSTM * const this );
-void     OSTM_Start          ( OSTM * const this );
-void     OSTM_Stop           ( OSTM * const this );
-void     OSTM_SetMode        ( OSTM * const this , OSTM_Mode mode );
-void     OSTM_SetInterval    ( OSTM * const this , uint32_t intervalMs );
-void     OSTM_SetFreerun     ( OSTM * const this );
-uint32_t OSTM_GetCounter     ( OSTM * const this );
-uint32_t OSTM_GetCompare     ( OSTM * const this );
-void     OSTM_SetCompare     ( OSTM * const this , uint32_t compare );
-void     OSTM_SetCallback    ( OSTM * const this , Callback callback );
-void     OSTM_HandleInterrupt( OSTM * const this );
+void     OSTM_Constructor ( OSTM * const this );
+void     OSTM_SetCompare  ( const OSTM * const this , uint32_t compare );
+void     OSTM_SetMode     ( const OSTM * const this , OSTM_Mode mode );
+void     OSTM_Start       ( const OSTM * const this );
+void     OSTM_Stop        ( const OSTM * const this );
+uint32_t OSTM_GetCount    ( const OSTM * const this );
+void     OSTM_Delayms     ( const OSTM * const this , uint32_t delayms );
 
 #endif

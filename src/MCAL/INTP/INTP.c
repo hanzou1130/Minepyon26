@@ -23,7 +23,7 @@ void INTP_InitConfig   ( INTP * const this )
         return;
     }
 
-    PORT_Constructor( &this->base , 0U , 0U );
+    PORT_Constructor( &this->base , 0U , 0U , PORT_INPUT );
     this->intpChannel = 0U;
     this->icuChannel  = 0U;
     this->sense       = ICU_EXT_SENSE_DISABLE;
@@ -40,10 +40,10 @@ void INTP_Constructor  ( INTP * const this , uint8_t port , uint8_t pin , uint8_
         return;
     }
 
-    PORT_Constructor   ( &this->base , port , pin );
+    PORT_Constructor   ( &this->base , port , pin , PORT_INPUT );
     PORT_SetFunction   ( &this->base , INTP_PIN_FUNCTION_NO );
     PORT_SetMode       ( &this->base , PORT_MODE_PERIPHERAL );
-    PORT_SetDirection  ( &this->base , PORT_DIR_INPUT );
+    PORT_SetDirection  ( &this->base , PORT_INPUT );
     PORT_SetPullup     ( &this->base , 1U );
     PORT_SetInputBuffer( &this->base , 1U );
     PORT_SetPeripheralInput ( &this->base , 1U );

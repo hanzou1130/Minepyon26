@@ -8,16 +8,16 @@
 /*-------------------------------------------------------------------------------------------------
     pragma
 -------------------------------------------------------------------------------------------------*/
+#pragma diag_suppress 177
 
 /*-------------------------------------------------------------------------------------------------
     include
 -------------------------------------------------------------------------------------------------*/
-#include "CGC.h"
-
-uint32_t g_cg_sync_read;
+#include    <stdint.h>
+#include    "CGC.h"
 
 /*-------------------------------------------------------------------------------------------------
-    defiane
+    define
 -------------------------------------------------------------------------------------------------*/
 #define MOSCDISTRG                  0x00000002UL
 #define MOSCENTRG                   0x00000001UL
@@ -27,7 +27,7 @@ uint32_t g_cg_sync_read;
 #define MAINOSC_16MGAIN             0x00000002UL
 #define MAINOSC_8MGAIN              0x00000003UL
 
-#define MAINOSC_OSC                 0x0000000UL
+#define MAINOSC_OSC                 0x00000000UL
 #define MAINOSC_EXCLK               0x00000001UL
 
 #define MOSCCLKACT                  0x00000004UL
@@ -35,8 +35,9 @@ uint32_t g_cg_sync_read;
 #define MAINOSC_STOP                0x00000002UL
 #define MAINOSC_CONTINUE            0x00000003UL
 
-#define CGC_WAIT_LOOP_TIMEOUT       1000000UL
 #define CGC_CLK_SOURCE_MASK         0x00000007UL
+#define CGC_CLK_DIVIDER_MASK        0x00000007UL
+#define CGC_CPU_CLK_SOURCE_MASK     0x00000003UL
 
 /*-------------------------------------------------------------------------------------------------
     signature
@@ -47,15 +48,16 @@ static void MainOSC_Enable          ( void );
 static void MainOSC_SetGain         ( uint32_t gain );
 static void MainOSC_SetMode         ( uint32_t mode );
 static void MainOSC_Stabilizer      ( void );
-static void CGC_WaitWhileMasked      ( volatile uint32_t *reg, uint32_t mask, uint32_t value );
+static void CGC_SetPLL1             ( void );
+static void CGC_WaitUntilMasked     ( volatile uint32_t *reg, uint32_t mask, uint32_t value );
 
-static void CGC_WaitWhileMasked      ( volatile uint32_t *reg, uint32_t mask, uint32_t value )
+/*-------------------------------------------------------------------------------------------------
+    CGC_WaitUntilMasked
+-------------------------------------------------------------------------------------------------*/
+static void CGC_WaitUntilMasked     ( volatile uint32_t *reg, uint32_t mask, uint32_t value )
 {
-    uint32_t timeout = CGC_WAIT_LOOP_TIMEOUT;
-
-    while ( (((*reg) & mask) == value) && (timeout > 0U) )
+    while ( ( ( *reg ) & mask ) != value )
     {
-        timeout--;
     }
 }
 
@@ -65,7 +67,7 @@ static void CGC_WaitWhileMasked      ( volatile uint32_t *reg, uint32_t mask, ui
 void CGC_SetHSIntOSC ( void )
 {
     /* HS IntOSC setting */
-    CGC_REG_ROSCSTPM = _CGC_ROSCSTPM_DEFAULT_VALUE | _CGC_HSOSC_REQUEST_STOP;
+    ROSCSTPM = ROSCSTPM_DEFAULT_VALUE | HSOSC_REQUEST_STOP;
 }
 
 /*-------------------------------------------------------------------------------------------------
@@ -73,58 +75,58 @@ void CGC_SetHSIntOSC ( void )
 -------------------------------------------------------------------------------------------------*/
 static void MainOSC_WaitOperation   ( void )
 {
-    uint32_t timeout = CGC_WAIT_LOOP_TIMEOUT;
-
-    while ( (timeout > 0U)
-         && ( ( ( CGC_REG_MOSCE & MOSCDISTRG ) == MOSCDISTRG )
-           || ( ( CGC_REG_MOSCE & MOSCENTRG  ) == MOSCENTRG  ) ) )
+    while ( ( ( MOSCE & MOSCDISTRG ) == MOSCDISTRG )
+         || ( ( MOSCE & MOSCENTRG  ) == MOSCENTRG  ) )
     {
-        timeout--;
     }
 }
 
 static void MainOSC_Disable         ( void )
 {
-    CGC_REG_PROTCMD0 = _WRITE_PROTECT_COMMAND;
-    CGC_REG_MOSCE    =  MOSCDISTRG;
-    CGC_REG_MOSCE    = ~MOSCDISTRG;
-    CGC_REG_MOSCE    =  MOSCDISTRG;
+    PROTCMD0 =  _WRITE_PROTECT_COMMAND;
+    MOSCE    =  MOSCDISTRG;
+    MOSCE    = ~MOSCDISTRG;
+    MOSCE    =  MOSCDISTRG;
 
-    CGC_WaitWhileMasked ( &CGC_REG_MOSCE, MOSCDISTRG, MOSCDISTRG );
+    while ( ( MOSCS & MOSCCLKACT ) == MOSCCLKACT )
+    {
+    }
 }
 
 static void MainOSC_Enable          ( void )
 {
-    CGC_REG_PROTCMD0 = _WRITE_PROTECT_COMMAND;
-    CGC_REG_MOSCE    =  MOSCENTRG;
-    CGC_REG_MOSCE    = ~MOSCENTRG;
-    CGC_REG_MOSCE    =  MOSCENTRG;
+    PROTCMD0 =  _WRITE_PROTECT_COMMAND;
+    MOSCE    =  MOSCENTRG;
+    MOSCE    = ~MOSCENTRG;
+    MOSCE    =  MOSCENTRG;
 
-    CGC_WaitWhileMasked ( &CGC_REG_MOSCE, MOSCENTRG, MOSCENTRG );
+    while ( ( MOSCS & MOSCCLKACT ) != MOSCCLKACT )
+    {
+    }
 }
 
 static void MainOSC_SetGain         ( uint32_t gain )
 {
-    CGC_REG_PROTCMD0 = _WRITE_PROTECT_COMMAND;
-    CGC_REG_MOSCC    =  gain;
-    CGC_REG_MOSCC    = ~gain;
-    CGC_REG_MOSCC    =  gain;
+    PROTCMD0 =  _WRITE_PROTECT_COMMAND;
+    MOSCC    =  gain;
+    MOSCC    = ~gain;
+    MOSCC    =  gain;
 }
 
 static void MainOSC_SetMode         ( uint32_t mode )
 {
-    CGC_REG_PROTCMD0 = _WRITE_PROTECT_COMMAND;
-    CGC_REG_MOSCM    =  mode;
-    CGC_REG_MOSCM    = ~mode;
-    CGC_REG_MOSCM    =  mode;
+    PROTCMD0 =  _WRITE_PROTECT_COMMAND;
+    MOSCM    =  mode;
+    MOSCM    = ~mode;
+    MOSCM    =  mode;
 }
 
 static void MainOSC_Stabilizer      ( void )
 {
-    CGC_REG_PROTCMD0 = _WRITE_PROTECT_COMMAND;
-    CGC_REG_MOSCST   =  0x44C0;
-    CGC_REG_MOSCST   = ~0x44C0;
-    CGC_REG_MOSCST   =  0x44C0;
+    PROTCMD0 =  _WRITE_PROTECT_COMMAND;
+    MOSCST   =  0x44C0UL;
+    MOSCST   = ~0x44C0UL;
+    MOSCST   =  0x44C0UL;
 
     MainOSC_WaitOperation   ( );
 }
@@ -134,8 +136,8 @@ static void MainOSC_Stabilizer      ( void )
 -------------------------------------------------------------------------------------------------*/
 void CGC_SetMainOSC ( void )
 {
-    CGC_REG_MOSCSTPM = MAINOSC_STOP;
-    if ( ( CGC_REG_MOSCS & MOSCCLKACT ) == MOSCCLKACT )
+    MOSCSTPM = MAINOSC_STOP;
+    if ( ( MOSCS & MOSCCLKACT ) == MOSCCLKACT )
     {
         MainOSC_WaitOperation   ( );
         MainOSC_Disable         ( );
@@ -161,14 +163,50 @@ void CGC_MainOSC_Start ( void )
 static void CGC_SetPPLLCLK ( void )
 {
     /* PPLLCLK setting */
-    CGC_REG_PROTCMD1            = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_PPLLCLKS_CTL   = _CGC_PPLLCLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_PPLLCLKS_CTL   = (uint32_t) ~_CGC_PPLLCLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_PPLLCLKS_CTL   = _CGC_PPLLCLK_SOURCE_MAINOSC;
+    PROTCMD1          =  _WRITE_PROTECT_COMMAND;
+    CKSC_PPLLCLKS_CTL =  PPLLCLK_SOURCE_PPLLOUT;
+    CKSC_PPLLCLKS_CTL = ~PPLLCLK_SOURCE_PPLLOUT;
+    CKSC_PPLLCLKS_CTL =  PPLLCLK_SOURCE_PPLLOUT;
 
-    while ((CGC_REG_CKSC_PPLLCLKS_ACT & _CGC_PPLLCLK_SOURCE_ACTIVE) != _CGC_PPLLCLK_SOURCE_MAINOSC)
+    while ( ( CKSC_PPLLCLKS_ACT & PPLLCLK_SOURCE_MASK ) != PPLLCLK_SOURCE_PPLLOUT )
     {
         NOP();
+    }
+}
+
+/*-------------------------------------------------------------------------------------------------
+    CGC_SetPLL1
+-------------------------------------------------------------------------------------------------*/
+static void CGC_SetPLL1 ( void )
+{
+    /* Program PLL1 parameters for MainOSC 16MHz operation. */
+    PROTCMD1 =  _WRITE_PROTECT_COMMAND;
+    PLL1C    =  PLL1C_SETTING_16MHZ_120MHZ;
+    PLL1C    = ~PLL1C_SETTING_16MHZ_120MHZ;
+    PLL1C    =  PLL1C_SETTING_16MHZ_120MHZ;
+
+    /* Select MainOSC as PLL1 input clock. */
+    PROTCMD1         =  _WRITE_PROTECT_COMMAND;
+    CKSC_PLL1IS_CTL  =  PLL1_INPUT_SOURCE_MAINOSC;
+    CKSC_PLL1IS_CTL  = ~PLL1_INPUT_SOURCE_MAINOSC;
+    CKSC_PLL1IS_CTL  =  PLL1_INPUT_SOURCE_MAINOSC;
+
+    while ( ( CKSC_PLL1IS_ACT & PPLLCLK_SOURCE_MASK ) != PLL1_INPUT_SOURCE_MAINOSC )
+    {
+        NOP();
+    }
+
+    if ( ( PLL1S & PLL1_CLKACT ) != PLL1_CLKACT )
+    {
+        PROTCMD1 =  _WRITE_PROTECT_COMMAND;
+        PLL1E    =  PLL1_ENABLE_TRIGGER;
+        PLL1E    = ~PLL1_ENABLE_TRIGGER;
+        PLL1E    =  PLL1_ENABLE_TRIGGER;
+
+        while ( ( PLL1S & PLL1_CLKACT ) != PLL1_CLKACT )
+        {
+            NOP();
+        }
     }
 }
 
@@ -177,28 +215,24 @@ static void CGC_SetPPLLCLK ( void )
 -------------------------------------------------------------------------------------------------*/
 static void CGC_SetCPUClock ( void )
 {
-    uint32_t timeout;
-
     /* CPU clock setting */
-    CGC_REG_PROTCMD1           = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_CPUCLKS_CTL   = _CGC_CPU_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_CPUCLKS_CTL   = (uint32_t) ~_CGC_CPU_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_CPUCLKS_CTL   = _CGC_CPU_CLK_SOURCE_MAINOSC;
-    timeout = CGC_WAIT_LOOP_TIMEOUT;
-    while ((CGC_REG_CKSC_CPUCLKS_ACT != _CGC_CPU_CLK_SOURCE_MAINOSC) && (timeout > 0U))
+    PROTCMD1         =  _WRITE_PROTECT_COMMAND;
+    CKSC_CPUCLKS_CTL =  CPU_CLK_SOURCE_CPLL1OUT;
+    CKSC_CPUCLKS_CTL = ~CPU_CLK_SOURCE_CPLL1OUT;
+    CKSC_CPUCLKS_CTL =  CPU_CLK_SOURCE_CPLL1OUT;
+
+    while ( ( CKSC_CPUCLKS_ACT & CGC_CPU_CLK_SOURCE_MASK ) != CPU_CLK_SOURCE_CPLL1OUT )
     {
-        timeout--;
         NOP();
     }
 
-    CGC_REG_PROTCMD1           = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_CPUCLKD_CTL   = _CGC_CPU_CLK_DIVIDER_1;
-    CGC_REG_CKSC_CPUCLKD_CTL   = (uint32_t) ~(_CGC_CPU_CLK_DIVIDER_1);
-    CGC_REG_CKSC_CPUCLKD_CTL   = _CGC_CPU_CLK_DIVIDER_1;
-    timeout = CGC_WAIT_LOOP_TIMEOUT;
-    while ((CGC_REG_CKSC_CPUCLKD_ACT != (_CGC_CPU_CLK_DIVIDER_1)) && (timeout > 0U))
+    PROTCMD1         =  _WRITE_PROTECT_COMMAND;
+    CKSC_CPUCLKD_CTL =  CPU_CLK_DIVIDER_CPLL120;
+    CKSC_CPUCLKD_CTL = ~CPU_CLK_DIVIDER_CPLL120;
+    CKSC_CPUCLKD_CTL =  CPU_CLK_DIVIDER_CPLL120;
+
+    while ( CKSC_CPUCLKD_ACT != CPU_CLK_DIVIDER_CPLL120 )
     {
-        timeout--;
         NOP();
     }
 }
@@ -209,15 +243,16 @@ static void CGC_SetCPUClock ( void )
 static void CGC_SetWDTA0Clock ( void )
 {
     /* WDTA0 clock domain setting */
-    CGC_REG_PROTCMD0          = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_AWDTAD_CTL   = _CGC_WDTA_CLK_SOURCE_LSOSC_128;
-    CGC_REG_CKSC_AWDTAD_CTL   = (uint32_t) ~_CGC_WDTA_CLK_SOURCE_LSOSC_128;
-    CGC_REG_CKSC_AWDTAD_CTL   = _CGC_WDTA_CLK_SOURCE_LSOSC_128;
-    while (CGC_REG_CKSC_AWDTAD_ACT != _CGC_WDTA_CLK_SOURCE_LSOSC_128)
+    PROTCMD0        =  _WRITE_PROTECT_COMMAND;
+    CKSC_AWDTAD_CTL =  WDTA_CLK_SOURCE_LSOSC_128;
+    CKSC_AWDTAD_CTL = ~WDTA_CLK_SOURCE_LSOSC_128;
+    CKSC_AWDTAD_CTL =  WDTA_CLK_SOURCE_LSOSC_128;
+
+    while ( CKSC_AWDTAD_ACT != WDTA_CLK_SOURCE_LSOSC_128 )
     {
         NOP();
     }
-    CGC_REG_CKSC_AWDTAD_STPM = _CGC_CKSC_AWDTAD_STPM_DEFAULT_VALUE | _CGC_WDTA_CLK_REQUEST_STOP;
+    CKSC_AWDTAD_STPM = CKSC_AWDTAD_STPM_DEFAULT_VALUE | WDTA_CLK_REQUEST_STOP;
 }
 
 
@@ -227,23 +262,26 @@ static void CGC_SetWDTA0Clock ( void )
 static void CGC_SetTAUJ0Clock ( void )
 {
     /* TAUJ0 clock domain setting */
-    CGC_REG_PROTCMD0          = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_ATAUJS_CTL   = _CGC_TAUJ_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_ATAUJS_CTL   = (uint32_t) ~_CGC_TAUJ_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_ATAUJS_CTL   = _CGC_TAUJ_CLK_SOURCE_MAINOSC;
-    while (CGC_REG_CKSC_ATAUJS_ACT != _CGC_TAUJ_CLK_SOURCE_MAINOSC)
+    PROTCMD0        =  _WRITE_PROTECT_COMMAND;
+    CKSC_ATAUJS_CTL =  TAUJ_CLK_SOURCE_MAINOSC;
+    CKSC_ATAUJS_CTL = ~TAUJ_CLK_SOURCE_MAINOSC;
+    CKSC_ATAUJS_CTL =  TAUJ_CLK_SOURCE_MAINOSC;
+
+    while ( CKSC_ATAUJS_ACT != TAUJ_CLK_SOURCE_MAINOSC )
     {
         NOP();
     }
-    CGC_REG_PROTCMD0          = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_ATAUJD_CTL   = _CGC_TAUJ_CLK_DIVIDER_1;
-    CGC_REG_CKSC_ATAUJD_CTL   = (uint32_t) ~_CGC_TAUJ_CLK_DIVIDER_1;
-    CGC_REG_CKSC_ATAUJD_CTL   = _CGC_TAUJ_CLK_DIVIDER_1;
-    while (CGC_REG_CKSC_ATAUJD_ACT != _CGC_TAUJ_CLK_DIVIDER_1)
+
+    PROTCMD0        =  _WRITE_PROTECT_COMMAND;
+    CKSC_ATAUJD_CTL =  TAUJ_CLK_DIVIDER_1;
+    CKSC_ATAUJD_CTL = ~TAUJ_CLK_DIVIDER_1;
+    CKSC_ATAUJD_CTL =  TAUJ_CLK_DIVIDER_1;
+
+    while ( ( CKSC_ATAUJD_ACT & CGC_CLK_DIVIDER_MASK ) != TAUJ_CLK_DIVIDER_1 )
     {
         NOP();
     }
-    CGC_REG_CKSC_ATAUJD_STPM = _CGC_CKSC_ATAUJD_STPM_DEFAULT_VALUE | _CGC_TAUJ_CLK_REQUEST_STOP;
+    CKSC_ATAUJD_STPM = CKSC_ATAUJD_STPM_DEFAULT_VALUE | TAUJ_CLK_REQUEST_STOP;
 }
 
 /*-------------------------------------------------------------------------------------------------
@@ -252,19 +290,22 @@ static void CGC_SetTAUJ0Clock ( void )
 static void CGC_SetRTCA0Clock ( void )
 {
     /* RTCA0 clock domain setting */
-    CGC_REG_PROTCMD0         = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_ARTCAS_CTL  = _CGC_RTCA_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_ARTCAS_CTL  = (uint32_t) ~_CGC_RTCA_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_ARTCAS_CTL  = _CGC_RTCA_CLK_SOURCE_MAINOSC;
-    while (CGC_REG_CKSC_ARTCAS_ACT != _CGC_RTCA_CLK_SOURCE_MAINOSC)
+    PROTCMD0        =  _WRITE_PROTECT_COMMAND;
+    CKSC_ARTCAS_CTL =  RTCA_CLK_SOURCE_MAINOSC;
+    CKSC_ARTCAS_CTL = ~RTCA_CLK_SOURCE_MAINOSC;
+    CKSC_ARTCAS_CTL =  RTCA_CLK_SOURCE_MAINOSC;
+
+    while ( CKSC_ARTCAS_ACT != RTCA_CLK_SOURCE_MAINOSC )
     {
         NOP();
     }
-    CGC_REG_PROTCMD0         = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_ARTCAD_CTL  = _CGC_RTCA_CLK_DIVIDER_DISABLE;
-    CGC_REG_CKSC_ARTCAD_CTL  = (uint32_t) ~_CGC_RTCA_CLK_DIVIDER_DISABLE;
-    CGC_REG_CKSC_ARTCAD_CTL  = _CGC_RTCA_CLK_DIVIDER_DISABLE;
-    while (CGC_REG_CKSC_ARTCAD_ACT != _CGC_RTCA_CLK_DIVIDER_DISABLE)
+
+    PROTCMD0        =  _WRITE_PROTECT_COMMAND;
+    CKSC_ARTCAD_CTL =  RTCA_CLK_DIVIDER_DISABLE;
+    CKSC_ARTCAD_CTL = ~RTCA_CLK_DIVIDER_DISABLE;
+    CKSC_ARTCAD_CTL =  RTCA_CLK_DIVIDER_DISABLE;
+
+    while ( ( CKSC_ARTCAD_ACT & CGC_CLK_DIVIDER_MASK ) != RTCA_CLK_DIVIDER_DISABLE )
     {
         NOP();
     }
@@ -276,23 +317,26 @@ static void CGC_SetRTCA0Clock ( void )
 static void CGC_SetADCA0Clock ( void )
 {
     /* ADCA0 clock domain setting */
-    CGC_REG_PROTCMD0         = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_AADCAS_CTL  = _CGC_ADCA0_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_AADCAS_CTL  = (uint32_t) ~_CGC_ADCA0_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_AADCAS_CTL  = _CGC_ADCA0_CLK_SOURCE_MAINOSC;
-    while (CGC_REG_CKSC_AADCAS_ACT != _CGC_ADCA0_CLK_SOURCE_MAINOSC)
+    PROTCMD0        =  _WRITE_PROTECT_COMMAND;
+    CKSC_AADCAS_CTL =  ADCA0_CLK_SOURCE_MAINOSC;
+    CKSC_AADCAS_CTL = ~ADCA0_CLK_SOURCE_MAINOSC;
+    CKSC_AADCAS_CTL =  ADCA0_CLK_SOURCE_MAINOSC;
+
+    while ( CKSC_AADCAS_ACT != ADCA0_CLK_SOURCE_MAINOSC )
     {
         NOP();
     }
-    CGC_REG_PROTCMD0         = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_AADCAD_CTL  = _CGC_ADCA0_CLK_DIVIDER_1;
-    CGC_REG_CKSC_AADCAD_CTL  = (uint32_t) ~_CGC_ADCA0_CLK_DIVIDER_1;
-    CGC_REG_CKSC_AADCAD_CTL  = _CGC_ADCA0_CLK_DIVIDER_1;
-    while (CGC_REG_CKSC_AADCAD_ACT != _CGC_ADCA0_CLK_DIVIDER_1)
+
+    PROTCMD0        =  _WRITE_PROTECT_COMMAND;
+    CKSC_AADCAD_CTL =  ADCA0_CLK_DIVIDER_1;
+    CKSC_AADCAD_CTL = ~ADCA0_CLK_DIVIDER_1;
+    CKSC_AADCAD_CTL =  ADCA0_CLK_DIVIDER_1;
+
+    while ( ( CKSC_AADCAD_ACT & CGC_CLK_DIVIDER_MASK ) != ADCA0_CLK_DIVIDER_1 )
     {
         NOP();
     }
-    CGC_REG_CKSC_AADCAD_STPM = _CGC_CKSC_AADCAD_STPM_DEFAULT_VALUE | _CGC_ADCA0_CLK_REQUEST_STOP;
+    CKSC_AADCAD_STPM = CKSC_AADCAD_STPM_DEFAULT_VALUE | ADCA0_CLK_REQUEST_STOP;
 }
 
 /*-------------------------------------------------------------------------------------------------
@@ -301,23 +345,26 @@ static void CGC_SetADCA0Clock ( void )
 static void CGC_SetRLINClock ( void )
 {
     /* RLIN clock domain setting */
-    CGC_REG_PROTCMD1        = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_ILINS_CTL  = _CGC_RLIN_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_ILINS_CTL  = (uint32_t) ~_CGC_RLIN_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_ILINS_CTL  = _CGC_RLIN_CLK_SOURCE_MAINOSC;
-    while (CGC_REG_CKSC_ILINS_ACT != _CGC_RLIN_CLK_SOURCE_MAINOSC)
+    PROTCMD1       =  _WRITE_PROTECT_COMMAND;
+    CKSC_ILINS_CTL =  RLIN_CLK_SOURCE_MAINOSC;
+    CKSC_ILINS_CTL = ~RLIN_CLK_SOURCE_MAINOSC;
+    CKSC_ILINS_CTL =  RLIN_CLK_SOURCE_MAINOSC;
+
+    while ( CKSC_ILINS_ACT != RLIN_CLK_SOURCE_MAINOSC )
     {
         NOP();
     }
-    CGC_REG_PROTCMD1        = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_ILIND_CTL  = _CGC_RLIN_CLK_DIVIDER_1;
-    CGC_REG_CKSC_ILIND_CTL  = (uint32_t) ~_CGC_RLIN_CLK_DIVIDER_1;
-    CGC_REG_CKSC_ILIND_CTL  = _CGC_RLIN_CLK_DIVIDER_1;
-    while (CGC_REG_CKSC_ILIND_ACT != _CGC_RLIN_CLK_DIVIDER_1)
+
+    PROTCMD1       =  _WRITE_PROTECT_COMMAND;
+    CKSC_ILIND_CTL =  RLIN_CLK_DIVIDER_1;
+    CKSC_ILIND_CTL = ~RLIN_CLK_DIVIDER_1;
+    CKSC_ILIND_CTL =  RLIN_CLK_DIVIDER_1;
+
+    while ( ( CKSC_ILIND_ACT & CGC_CLK_DIVIDER_MASK ) != RLIN_CLK_DIVIDER_1 )
     {
         NOP();
     }
-    CGC_REG_CKSC_ILIND_STPM = _CGC_CKSC_ILIND_STPM_DEFAULT_VALUE | _CGC_RLIN_CLK_REQUEST_STOP;
+    CKSC_ILIND_STPM = CKSC_ILIND_STPM_DEFAULT_VALUE | RLIN_CLK_REQUEST_STOP;
 }
 
 /*-------------------------------------------------------------------------------------------------
@@ -325,31 +372,27 @@ static void CGC_SetRLINClock ( void )
 -------------------------------------------------------------------------------------------------*/
 static void CGC_SetPeripheralClock ( void )
 {
-    uint32_t timeout;
     uint32_t expectedPeri2Source;
 
     /* Peripheral clock domain setting */
-    CGC_REG_PROTCMD1           = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_IPERI1S_CTL   = _CGC_PERI1_CLK_SOURCE_PPLLCLK;
-    CGC_REG_CKSC_IPERI1S_CTL   = (uint32_t) ~_CGC_PERI1_CLK_SOURCE_PPLLCLK;
-    CGC_REG_CKSC_IPERI1S_CTL   = _CGC_PERI1_CLK_SOURCE_PPLLCLK;
-    timeout = CGC_WAIT_LOOP_TIMEOUT;
-    while ((CGC_REG_CKSC_IPERI1S_ACT != _CGC_PERI1_CLK_SOURCE_PPLLCLK) && (timeout > 0U))
+    PROTCMD1         =  _WRITE_PROTECT_COMMAND;
+    CKSC_IPERI1S_CTL =  PERI1_CLK_SOURCE_PPLLCLK;
+    CKSC_IPERI1S_CTL = ~PERI1_CLK_SOURCE_PPLLCLK;
+    CKSC_IPERI1S_CTL =  PERI1_CLK_SOURCE_PPLLCLK;
+
+    while ( CKSC_IPERI1S_ACT != PERI1_CLK_SOURCE_PPLLCLK )
     {
-        timeout--;
         NOP();
     }
 
-    CGC_REG_PROTCMD1           = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_IPERI2S_CTL   = _CGC_PERI2_CLK_SOURCE_PPLLCLK;
-    CGC_REG_CKSC_IPERI2S_CTL   = (uint32_t) ~_CGC_PERI2_CLK_SOURCE_PPLLCLK;
-    CGC_REG_CKSC_IPERI2S_CTL   = _CGC_PERI2_CLK_SOURCE_PPLLCLK;
-    expectedPeri2Source = ( CGC_REG_CKSC_IPERI2S_CTL & CGC_CLK_SOURCE_MASK );
-    timeout = CGC_WAIT_LOOP_TIMEOUT;
-    while ( ( ( CGC_REG_CKSC_IPERI2S_ACT & CGC_CLK_SOURCE_MASK ) != expectedPeri2Source )
-         && ( timeout > 0U ) )
+    PROTCMD1         =  _WRITE_PROTECT_COMMAND;
+    CKSC_IPERI2S_CTL =  PERI2_CLK_SOURCE_PPLLCLK2;
+    CKSC_IPERI2S_CTL = ~PERI2_CLK_SOURCE_PPLLCLK2;
+    CKSC_IPERI2S_CTL =  PERI2_CLK_SOURCE_PPLLCLK2;
+
+    expectedPeri2Source =  CKSC_IPERI2S_CTL & CGC_CLK_SOURCE_MASK;
+    while ( ( CKSC_IPERI2S_ACT & CGC_CLK_SOURCE_MASK ) != expectedPeri2Source )
     {
-        timeout--;
         NOP();
     }
 }
@@ -360,20 +403,23 @@ static void CGC_SetPeripheralClock ( void )
 static void CGC_SetRSCANClock ( void )
 {
     /* RS-CANn clock domains setting */
-    CGC_REG_PROTCMD1         = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_ICANS_CTL   = _CGC_RSCAN_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_ICANS_CTL   = (uint32_t) ~_CGC_RSCAN_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_ICANS_CTL   = _CGC_RSCAN_CLK_SOURCE_MAINOSC;
-    while (CGC_REG_CKSC_ICANS_ACT != _CGC_RSCAN_CLK_SOURCE_MAINOSC)
+    PROTCMD1       =  _WRITE_PROTECT_COMMAND;
+    CKSC_ICANS_CTL =  RSCAN_CLK_SOURCE_MAINOSC;
+    CKSC_ICANS_CTL = ~RSCAN_CLK_SOURCE_MAINOSC;
+    CKSC_ICANS_CTL =  RSCAN_CLK_SOURCE_MAINOSC;
+
+    while ( CKSC_ICANS_ACT != RSCAN_CLK_SOURCE_MAINOSC )
     {
         NOP();
     }
-    CGC_REG_CKSC_ICANS_STPM  = _CGC_CKSC_ICANS_STPM_DEFAULT_VALUE | _CGC_RSCAN_CLK_REQUEST_STOP;
-    CGC_REG_PROTCMD1         = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_ICANOSCD_CTL = _CGC_RSCANOSC_CLK_SOURCE_DISABLE;
-    CGC_REG_CKSC_ICANOSCD_CTL = (uint32_t) ~_CGC_RSCANOSC_CLK_SOURCE_DISABLE;
-    CGC_REG_CKSC_ICANOSCD_CTL = _CGC_RSCANOSC_CLK_SOURCE_DISABLE;
-    while (CGC_REG_CKSC_ICANOSCD_ACT != _CGC_RSCANOSC_CLK_SOURCE_DISABLE)
+    CKSC_ICANS_STPM     =  CKSC_ICANS_STPM_DEFAULT_VALUE | RSCAN_CLK_REQUEST_STOP;
+
+    PROTCMD1          =  _WRITE_PROTECT_COMMAND;
+    CKSC_ICANOSCD_CTL =  RSCANOSC_CLK_SOURCE_DISABLE;
+    CKSC_ICANOSCD_CTL = ~RSCANOSC_CLK_SOURCE_DISABLE;
+    CKSC_ICANOSCD_CTL =  RSCANOSC_CLK_SOURCE_DISABLE;
+
+    while ( CKSC_ICANOSCD_ACT != RSCANOSC_CLK_SOURCE_DISABLE )
     {
         NOP();
     }
@@ -385,11 +431,12 @@ static void CGC_SetRSCANClock ( void )
 static void CGC_SetCSIClock ( void )
 {
     /* CSI clock domain setting */
-    CGC_REG_PROTCMD1         = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_ICSIS_CTL   = _CGC_CSI_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_ICSIS_CTL   = (uint32_t) ~_CGC_CSI_CLK_SOURCE_MAINOSC;
-    CGC_REG_CKSC_ICSIS_CTL   = _CGC_CSI_CLK_SOURCE_MAINOSC;
-    while (CGC_REG_CKSC_ICSIS_ACT != _CGC_CSI_CLK_SOURCE_MAINOSC)
+    PROTCMD1       =  _WRITE_PROTECT_COMMAND;
+    CKSC_ICSIS_CTL =  CSI_CLK_SOURCE_MAINOSC;
+    CKSC_ICSIS_CTL = ~CSI_CLK_SOURCE_MAINOSC;
+    CKSC_ICSIS_CTL =  CSI_CLK_SOURCE_MAINOSC;
+
+    while ( CKSC_ICSIS_ACT != CSI_CLK_SOURCE_MAINOSC )
     {
         NOP();
     }
@@ -397,38 +444,18 @@ static void CGC_SetCSIClock ( void )
 
 /*-------------------------------------------------------------------------------------------------
     CGC_SetIICClock
-    RIICn PCLK 注1 CKSCLK_IIIC 通信クロック
-    レジスタアクセスクロックCPUCLK_L, CKSCLK_IIIC バスクロック
-    注1. PCLK は、SCL クロック（ハイレベル幅）の1/2 未満に設定してください。
 -------------------------------------------------------------------------------------------------*/
 static void CGC_SetIICClock ( void )
 {
-    uint32_t timeout;
-    uint32_t expectedIicSource;
-
     /* IIC clock domain setting */
-    CGC_REG_PROTCMD1        = _WRITE_PROTECT_COMMAND;
-    CGC_REG_CKSC_IIICS_CTL  = _CGC_IIC_CLK_SOURCE_PPLLCLK;
-    CGC_REG_CKSC_IIICS_CTL  = (uint32_t) ~_CGC_IIC_CLK_SOURCE_PPLLCLK;
-    CGC_REG_CKSC_IIICS_CTL  = _CGC_IIC_CLK_SOURCE_PPLLCLK;
-    expectedIicSource = ( CGC_REG_CKSC_IIICS_CTL & CGC_CLK_SOURCE_MASK );
-    timeout = CGC_WAIT_LOOP_TIMEOUT;
-    while ( ( ( CGC_REG_CKSC_IIICS_ACT & CGC_CLK_SOURCE_MASK ) != expectedIicSource )
-         && ( timeout > 0U ) )
-    {
-        timeout--;
-        NOP();
-    }
-}
+    PROTCMD1       =  _WRITE_PROTECT_COMMAND;
+    CKSC_IIICS_CTL =  IIC_CLK_SOURCE_PPLLCLK2;
+    CKSC_IIICS_CTL = ~IIC_CLK_SOURCE_PPLLCLK2;
+    CKSC_IIICS_CTL =  IIC_CLK_SOURCE_PPLLCLK2;
 
-/*-------------------------------------------------------------------------------------------------
-    CGC_SyncProcessing
--------------------------------------------------------------------------------------------------*/
-static void CGC_SyncProcessing ( void )
-{
-    /* Synchronization processing */
-    g_cg_sync_read = CGC_REG_CKSC_CPUCLKS_CTL;
-    __syncp();
+    CGC_WaitUntilMasked ( &CKSC_IIICS_ACT,
+                          CGC_CLK_SOURCE_MASK,
+                          CKSC_IIICS_CTL & CGC_CLK_SOURCE_MASK );
 }
 
 /*-------------------------------------------------------------------------------------------------
@@ -437,9 +464,9 @@ static void CGC_SyncProcessing ( void )
 void CGC_Constructor ( void )
 {
     CGC_SetMainOSC          ( );
+    CGC_SetPLL1             ( );
     CGC_SetPPLLCLK          ( );
     CGC_SetCPUClock         ( );
     CGC_SetPeripheralClock  ( );
     CGC_SetIICClock         ( );
-    CGC_SyncProcessing      ( );
 }

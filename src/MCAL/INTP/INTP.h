@@ -19,7 +19,7 @@
 -------------------------------------------------------------------------------------------------*/
 typedef struct
 {
-    Port              base;
+    PORT              base;
     uint8_t           intpChannel;
     uint16_t          icuChannel;
     ICU_ExternalSense sense;
@@ -36,12 +36,12 @@ void INTP_SetCallback  ( INTP * const this , Callback callback );
 void INTP_Enable       ( INTP * const this );
 void INTP_Disable      ( INTP * const this );
 
-static inline Port* INTP_AsPort ( INTP * const this )
+static inline PORT* INTP_AsPort ( INTP * const this )
 {
     return &this->base;
 }
 
-static inline const Port* INTP_AsPortConst ( const INTP * const this )
+static inline const PORT* INTP_AsPortConst ( const INTP * const this )
 {
     return &this->base;
 }

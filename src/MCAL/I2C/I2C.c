@@ -316,13 +316,13 @@ void I2C_RIIC_InitConfig             ( I2C_RIIC * const this , uint8_t channel )
 
     if ( channel == 0U )
     {
-        PORT_Constructor( &this->scl , I2C_RIIC0_SCL_PORT , I2C_RIIC0_SCL_PIN );
-        PORT_Constructor( &this->sda , I2C_RIIC0_SDA_PORT , I2C_RIIC0_SDA_PIN );
+        PORT_Constructor( &this->scl , I2C_RIIC0_SCL_PORT , I2C_RIIC0_SCL_PIN , PORT_INPUT );
+        PORT_Constructor( &this->sda , I2C_RIIC0_SDA_PORT , I2C_RIIC0_SDA_PIN , PORT_INPUT );
     }
     else
     {
-        PORT_Constructor( &this->scl , I2C_RIIC1_SCL_PORT , I2C_RIIC1_SCL_PIN );
-        PORT_Constructor( &this->sda , I2C_RIIC1_SDA_PORT , I2C_RIIC1_SDA_PIN );
+        PORT_Constructor( &this->scl , I2C_RIIC1_SCL_PORT , I2C_RIIC1_SCL_PIN , PORT_INPUT );
+        PORT_Constructor( &this->sda , I2C_RIIC1_SDA_PORT , I2C_RIIC1_SDA_PIN , PORT_INPUT );
     }
 
     this->delayLoop = RIIC_SW_DEFAULT_DELAY_LOOP;
@@ -379,8 +379,8 @@ static I2C_Result I2C_RIIC_Open      ( I2C * const this )
     PORT_SetMode            ( &riic->sda , PORT_MODE_GPIO );
     PORT_SetFunction        ( &riic->scl , RIIC_PORT_FUNCTION_2ND );
     PORT_SetFunction        ( &riic->sda , RIIC_PORT_FUNCTION_2ND );
-    PORT_SetDirection       ( &riic->scl , PORT_DIR_OUTPUT );
-    PORT_SetDirection       ( &riic->sda , PORT_DIR_OUTPUT );
+    PORT_SetDirection       ( &riic->scl , PORT_OUTPUT );
+    PORT_SetDirection       ( &riic->sda , PORT_OUTPUT );
     PORT_SetPullup          ( &riic->scl , 1U );
     PORT_SetPullup          ( &riic->sda , 1U );
     PORT_SetInputBuffer     ( &riic->scl , 1U );
@@ -908,23 +908,23 @@ static void I2C_RIIC_Delay ( I2C_RIIC * const riic )
 static void I2C_RIIC_SCL_Low ( I2C_RIIC * const riic )
 {
     PORT_Write( &riic->scl , PORT_LEVEL_LOW );
-    PORT_SetDirection( &riic->scl , PORT_DIR_OUTPUT );
+    PORT_SetDirection( &riic->scl , PORT_OUTPUT );
 }
 
 static void I2C_RIIC_SCL_Release ( I2C_RIIC * const riic )
 {
-    PORT_SetDirection( &riic->scl , PORT_DIR_INPUT );
+    PORT_SetDirection( &riic->scl , PORT_INPUT );
 }
 
 static void I2C_RIIC_SDA_Low ( I2C_RIIC * const riic )
 {
     PORT_Write( &riic->sda , PORT_LEVEL_LOW );
-    PORT_SetDirection( &riic->sda , PORT_DIR_OUTPUT );
+    PORT_SetDirection( &riic->sda , PORT_OUTPUT );
 }
 
 static void I2C_RIIC_SDA_Release ( I2C_RIIC * const riic )
 {
-    PORT_SetDirection( &riic->sda , PORT_DIR_INPUT );
+    PORT_SetDirection( &riic->sda , PORT_INPUT );
 }
 
 static uint8_t I2C_RIIC_SDA_Read ( I2C_RIIC * const riic )

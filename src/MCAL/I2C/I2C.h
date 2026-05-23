@@ -103,8 +103,8 @@ typedef struct
     uint16_t  irqEe;
     uint16_t  irqRi;
     uint16_t  irqTei;
-    Port      scl;
-    Port      sda;
+    PORT      scl;
+    PORT      sda;
     uint16_t  delayLoop;
     uint8_t   useSoftwareFallback;
     uint8_t   opened;

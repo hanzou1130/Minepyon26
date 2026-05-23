@@ -23,7 +23,7 @@ typedef struct
     uint8_t         resetPin;
     uint8_t         backlightOn;
     uint32_t        delayLoop;
-    Port            resetPinObj;
+    PORT            resetPinObj;
     I2C_Result      lastResult;
 } LCD2004;
 

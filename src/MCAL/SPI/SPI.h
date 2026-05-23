@@ -117,9 +117,9 @@ struct _SPI
 struct _SPI_DMA
 {
     uint8_t                 channel;
-    Port                    sck;
-    Port                    mosi;
-    Port                    miso;
+    PORT                    sck;
+    PORT                    mosi;
+    PORT                    miso;
     uint8_t                 sckFunction;
     uint8_t                 mosiFunction;
     uint8_t                 misoFunction;

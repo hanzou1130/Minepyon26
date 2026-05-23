@@ -2,6 +2,7 @@
   "configurations": [
     {
       "name": "Minepyon-RH850",
+      "compileCommands": "${workspaceFolder}/build/compile_commands.json",
       "includePath": [
         "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/inc",
         "C:/Program Files (x86)/Renesas Electronics/CS+/CC/CC-RH/V2.07.00/bin/../inc",

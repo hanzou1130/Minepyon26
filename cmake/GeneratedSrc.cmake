@@ -6,7 +6,7 @@
 # Source directories
 # Cache file globbing to improve rebuild speed
 FILE (GLOB_RECURSE SOURCE ${CMAKE_SOURCE_DIR}
-    "src/*.c" "src/*.asm" "src/*.h"
+	"src/*.c" "src/*.asm"
 )
 
 FILE (GLOB_RECURSE Source_ASM ${CMAKE_SOURCE_DIR} "src/*.asm")
@@ -20,6 +20,7 @@ add_executable(${PROJECT_NAME} ${SOURCE})
 set(PROJECT_INCLUDE_DIRS
 	${RENESAS_TOOLCHAIN_PATH}/../inc
 	${CMAKE_SOURCE_DIR}/src
+	${CMAKE_SOURCE_DIR}/src/KERNEL
 	${CMAKE_SOURCE_DIR}/src/MCAL
 	${CMAKE_SOURCE_DIR}/src/Platform
 	${CMAKE_SOURCE_DIR}/src/IOD

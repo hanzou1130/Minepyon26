@@ -58,16 +58,16 @@ static SPI_DMA* SPI_GetDmaContext ( SPI * const spi )
     return ( SPI_DMA* )spi->context;
 }
 
-static void SPI_DMA_ConfigureOutputPin ( const Port * const pin , uint8_t functionNo )
+static void SPI_DMA_ConfigureOutputPin ( PORT * const pin , uint8_t functionNo )
 {
-    PORT_SetDirection( pin , PORT_DIR_OUTPUT );
+    PORT_SetDirection( pin , PORT_OUTPUT );
     PORT_SetFunction( pin , functionNo );
     PORT_SetMode( pin , PORT_MODE_PERIPHERAL );
 }
 
-static void SPI_DMA_ConfigureInputPin ( const Port * const pin , uint8_t functionNo )
+static void SPI_DMA_ConfigureInputPin ( PORT * const pin , uint8_t functionNo )
 {
-    PORT_SetDirection( pin , PORT_DIR_INPUT );
+    PORT_SetDirection( pin , PORT_INPUT );
     PORT_SetInputBuffer( pin , 1U );
     PORT_SetPeripheralInput( pin , 1U );
     PORT_SetFunction( pin , functionNo );
@@ -358,9 +358,9 @@ void SPI_DMA_InitConfig ( SPI_DMA * const context , uint8_t channel )
     }
 
     context->channel           = channel;
-    PORT_Constructor( &context->sck , 0U , 0U );
-    PORT_Constructor( &context->mosi , 0U , 0U );
-    PORT_Constructor( &context->miso , 0U , 0U );
+    PORT_Constructor( &context->sck , 0U , 0U , PORT_INPUT );
+    PORT_Constructor( &context->mosi , 0U , 0U , PORT_INPUT );
+    PORT_Constructor( &context->miso , 0U , 0U , PORT_INPUT );
     context->sckFunction       = 1U;
     context->mosiFunction      = 1U;
     context->misoFunction      = 1U;
@@ -389,9 +389,9 @@ void SPI_DMA_SetPins ( SPI_DMA * const context ,
         return;
     }
 
-    PORT_Constructor( &context->sck , sckPort , sckPin );
-    PORT_Constructor( &context->mosi , mosiPort , mosiPin );
-    PORT_Constructor( &context->miso , misoPort , misoPin );
+    PORT_Constructor( &context->sck , sckPort , sckPin , PORT_INPUT );
+    PORT_Constructor( &context->mosi , mosiPort , mosiPin , PORT_INPUT );
+    PORT_Constructor( &context->miso , misoPort , misoPin , PORT_INPUT );
     context->hasMiso = 1U;
 }
 

@@ -26,7 +26,6 @@
     signature
 -------------------------------------------------------------------------------------------------*/
 static void       LCD_WaitLoop         ( uint32_t loop );
-static I2C_Result LCD_WriteRaw         ( LCD2004 * const this , uint8_t data );
 static I2C_Result LCD_WriteBurst       ( LCD2004 * const this , const uint8_t *data , uint16_t size );
 static I2C_Result LCD_PulseNibble      ( LCD2004 * const this , uint8_t nibble4 , uint8_t rs );
 static I2C_Result LCD_WriteByte        ( LCD2004 * const this , uint8_t value , uint8_t rs );
@@ -70,20 +69,6 @@ void LCD_InitConfig                    ( LCD2004 * const this )
 void LCD_Connect                       ( LCD2004 * const this , I2C * const i2c )
 {
     this->i2c = i2c;
-}
-
-/*-------------------------------------------------------------------------------------------------
-    WriteRaw
--------------------------------------------------------------------------------------------------*/
-static I2C_Result LCD_WriteRaw         ( LCD2004 * const this , uint8_t data )
-{
-    I2C_Result result;
-
-    I2C_SetAddress7 ( this->i2c , this->address7 );
-    result = I2C_Write ( this->i2c , &data , 1U , 1U );
-    this->lastResult = result;
-
-    return result;
 }
 
 /*-------------------------------------------------------------------------------------------------
@@ -232,9 +217,9 @@ void LCD_Constructor                   ( LCD2004 * const this , I2C * const i2c 
     LCD_Connect      ( this , i2c );
     this->address7  = (uint8_t)( address7 & 0x7FU );
 
-    PORT_Constructor    ( &this->resetPinObj , this->resetPort , this->resetPin );
+    PORT_Constructor    ( &this->resetPinObj , this->resetPort , this->resetPin , PORT_OUTPUT );
     PORT_SetMode        ( &this->resetPinObj , PORT_MODE_GPIO );
-    PORT_SetDirection   ( &this->resetPinObj , PORT_DIR_OUTPUT );
+    PORT_SetDirection   ( &this->resetPinObj , PORT_OUTPUT );
     PORT_SetPullup      ( &this->resetPinObj , 0U );
 
     PORT_Write          ( &this->resetPinObj , PORT_LEVEL_LOW );

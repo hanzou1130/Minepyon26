@@ -1,53 +1,37 @@
 /*-------------------------------------------------------------------------------------------------
-* File Name     : MCAL.h
-* Device(s)     : R7F701684
-* Description   : This function implements MCAL Layer
+    LAYER   :   MCAL
+    FILE    :   MCAL.h
+    CPU     :   RH850F1KMS-1
+    Overview:   MCAL
 -------------------------------------------------------------------------------------------------*/
 #ifndef MCAL_H
 #define MCAL_H
 
 /*-------------------------------------------------------------------------------------------------
-    pragma
--------------------------------------------------------------------------------------------------*/
-
-/*-------------------------------------------------------------------------------------------------
     include
 -------------------------------------------------------------------------------------------------*/
-#include    "DMA/DMA.h"
-#include    "DMAI2C/DMAI2C.h"
-#include    "SPI/SPI.h"
-#include    "OSTM.h"
-#include    "I2C/I2C.h"
+#include    <stdint.h>
 
 /*-------------------------------------------------------------------------------------------------
     define
 -------------------------------------------------------------------------------------------------*/
+#define     L       0
+#define     H       1
+
+#define     false   0
+#define     true    1
 
 /*-------------------------------------------------------------------------------------------------
-    extern
+    declaration
 -------------------------------------------------------------------------------------------------*/
-extern  DMA DMA_SPI0_TX;
-extern  DMA DMA_SPI0_RX;
-extern  DMA_Controller DMA_SPI0_TX_CTRL;
-extern  DMA_Controller DMA_SPI0_RX_CTRL;
-extern  DMA DMA_I2C0_TX;
-extern  DMA DMA_I2C0_RX;
-extern  DMA_Controller DMA_I2C0_TX_CTRL;
-extern  DMA_Controller DMA_I2C0_RX_CTRL;
-extern  OSTM OS_TMR;
-extern  I2C  I2C0;
-extern  I2C  I2C0_DMA;
-extern  I2C_RIIC I2C_RIIC_0;
-extern  I2C_DMA I2C_DMA_0;
-extern  SPI SPI0;
-extern  SPI_DMA SPI0_DMA_IF;
+typedef uint8_t  uint8;
+
 
 /*-------------------------------------------------------------------------------------------------
     signature
 -------------------------------------------------------------------------------------------------*/
-void MCAL_Constructor ( void );
-void MCAL_Destructor  ( void );
-void MCAL_Sleep       ( void );
-void MCAL_Wakeup      ( void );
+void    MCAL_Constructor ( void );
+void    MCAL_Destructor  ( void );
+
 
 #endif

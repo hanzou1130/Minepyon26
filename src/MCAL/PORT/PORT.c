@@ -12,21 +12,25 @@
 /*-------------------------------------------------------------------------------------------------
     include
 -------------------------------------------------------------------------------------------------*/
-#include "PORT.h"
 #include <stddef.h>
+#include "PORT.h"
 
 /*-------------------------------------------------------------------------------------------------
     define
 -------------------------------------------------------------------------------------------------*/
 
 /*-------------------------------------------------------------------------------------------------
+    declaration
+-------------------------------------------------------------------------------------------------*/
+static PORT Port[9][6];
+
+/*-------------------------------------------------------------------------------------------------
     register
 -------------------------------------------------------------------------------------------------*/
-#define PORT_PPCMD_UNLOCK_VALUE          0x000000A5UL
-#define PORT_PPROTS_PRERR_MASK           0x00000001UL
+#define PORT_PPCMD_UNLOCK_VALUE         0x000000A5UL
+#define PORT_PPROTS_PRERR_MASK          0x00000001UL
 
-#define PORT_BASE             0xFFC10000UL
-
+#define PORT_BASE                       0xFFC10000UL
 
 #define PORT_P(ch)                      ( *( volatile uint16_t * )( ( uintptr_t )PORT_BASE + 0x0000UL + ( ( uintptr_t )( ch ) * 0x4UL ) ) )
 #define PORT_PSR(ch)                    ( *( volatile uint16_t * )( ( uintptr_t )PORT_BASE + 0x0100UL + ( ( uintptr_t )( ch ) * 0x4UL ) ) )
@@ -69,27 +73,20 @@
 #define PORT_PMC_ADDR(ch)               ( ( uintptr_t )PORT_BASE + 0x0400UL + ( ( uintptr_t )( ch ) * 0x4UL ) )
 #define PORT_PU_ADDR(ch)                ( ( uintptr_t )PORT_BASE + 0x4300UL + ( ( uintptr_t )( ch ) * 0x4UL ) )
 
-static uint16_t PORT_GetMask ( uint8_t pin )
-{
-    return ( uint16_t )( 1U << pin );
-}
-
 static void PORT_WriteBit ( volatile uint16_t *reg , uint8_t pin , uint8_t value )
 {
     uint16_t mask;
     uint16_t current;
 
-    mask = PORT_GetMask( pin );
+    mask = ( uint16_t )( 1U << pin );
 
     current = *reg;
 
-    if ( value == 0U )
+    switch ( value )
     {
-        current = ( uint16_t )( current & ( uint16_t )( ~mask ) );
-    }
-    else
-    {
-        current = ( uint16_t )( current | mask );
+        case 0  : current = ( uint16_t )( current & ( uint16_t )( ~mask ) );  break;
+        case 1  : current = ( uint16_t )( current | mask );                   break;
+        default :                                                             break;
     }
 
     *reg = current;
@@ -108,61 +105,76 @@ static void PORT_WriteProtectedBit ( uint8_t port , volatile uint16_t *reg , uin
     uint16_t mask;
     uint16_t current;
 
-    mask = PORT_GetMask( pin );
+    mask = ( uint16_t )( 1U << pin );
     current = *reg;
 
-    if ( value == 0U )
+    switch ( value )
     {
-        current = ( uint16_t )( current & ( uint16_t )( ~mask ) );
-    }
-    else
-    {
-        current = ( uint16_t )( current | mask );
+        case 0  : current = ( uint16_t )( current & ( uint16_t )( ~mask ) );  break;
+        case 1  : current = ( uint16_t )( current | mask );                   break;
+        default :                                                             break;
     }
 
     PORT_WriteProtected16( port , reg , current );
 }
 
+
+PORT    *GetPORT    ( uint8_t unit , uint8_t ch )
+{
+    return &Port[ unit ][ ch ];
+}
+
 /*-------------------------------------------------------------------------------------------------
     Constructor
 -------------------------------------------------------------------------------------------------*/
-void PORT_Constructor ( Port * const this , uint8_t channel , uint8_t pin )
+void PORT_Constructor ( PORT * const this , uint8_t channel , uint8_t pin , uint8_t dir )
 {
-    this->channel = channel;
-    this->pin     = pin;
-    this->regs.P   = ( volatile uint16_t * )PORT_P_ADDR  ( channel );
-    this->regs.PPR = ( volatile uint16_t * )( ( uintptr_t )PORT_BASE + 0x0200UL + ( ( uintptr_t )( channel ) * 0x4UL ) );
-    this->regs.PM  = ( volatile uint16_t * )PORT_PM_ADDR ( channel );
-    this->regs.PMC = ( volatile uint16_t * )PORT_PMC_ADDR( channel );
-    this->regs.PU  = ( volatile uint16_t * )PORT_PU_ADDR ( channel );
+    this->channel   = channel;
+    this->pin       = pin;
+    this->dir       = dir;
+
+    PORT_SetDirection   ( this , dir );
 }
 
 /*-------------------------------------------------------------------------------------------------
     SetMode
 -------------------------------------------------------------------------------------------------*/
-void PORT_SetMode ( const Port * const pin , PORT_Mode mode )
+void PORT_SetMode ( PORT * const pin , PORT_Mode mode )
 {
-    PORT_WriteBit( pin->regs.PMC, pin->pin, ( uint8_t )mode );
+    uint16_t mask;
+    uint16_t current;
+
+    mask = ( uint16_t )( 1U << pin->pin );
+    current = PORT_PMC( pin->channel );
+
+    switch ( ( uint8_t )mode )
+    {
+        case 0  : current = ( uint16_t )( current & ( uint16_t )( ~mask ) );  break;
+        case 1  : current = ( uint16_t )( current | mask );                   break;
+        default :                                                             break;
+    }
+
+    PORT_WriteProtected16( pin->channel , &PORT_PMC( pin->channel ) , current );
 }
 
 /*-------------------------------------------------------------------------------------------------
     SetDirection
 -------------------------------------------------------------------------------------------------*/
-void PORT_SetDirection ( const Port * const pin , PORT_Direction direction )
+void PORT_SetDirection ( PORT * const pin , uint8_t direction )
 {
-    PORT_WriteBit( pin->regs.PM, pin->pin, ( uint8_t )direction );
+    PORT_WriteProtectedBit( pin->channel , &PORT_PM( pin->channel ) , pin->pin , ( uint8_t )direction );
 }
 
 /*-------------------------------------------------------------------------------------------------
     SetPullup
 -------------------------------------------------------------------------------------------------*/
-void PORT_SetPullup ( const Port * const pin , uint8_t enable )
+void PORT_SetPullup ( PORT * const pin , uint8_t enable )
 {
     uint8_t value;
 
     value = ( enable == 0U ) ? 0U : 1U;
 
-    PORT_WriteBit( pin->regs.PU, pin->pin, value );
+    PORT_WriteProtectedBit( pin->channel , &PORT_PU( pin->channel ) , pin->pin , value );
 }
 
 /*-------------------------------------------------------------------------------------------------
@@ -173,7 +185,7 @@ void PORT_SetDrive ( uint8_t port , uint8_t pin , PORT_DriveStrength strength )
     uint16_t mask;
     uint16_t current;
 
-    mask = PORT_GetMask( pin );
+    mask = ( uint16_t )( 1U << pin );
     current = PORT_PDSC( port );
 
     if ( ( uint8_t )strength == 0U )
@@ -191,7 +203,7 @@ void PORT_SetDrive ( uint8_t port , uint8_t pin , PORT_DriveStrength strength )
 /*-------------------------------------------------------------------------------------------------
     SetFunction
 -------------------------------------------------------------------------------------------------*/
-void PORT_SetFunction ( const Port * const pin , uint8_t functionNo )
+void PORT_SetFunction ( PORT * const pin , uint8_t functionNo )
 {
     uint8_t select;
     uint8_t pfc;
@@ -225,7 +237,7 @@ void PORT_SetFunction ( const Port * const pin , uint8_t functionNo )
 /*-------------------------------------------------------------------------------------------------
     SetInputBuffer
 -------------------------------------------------------------------------------------------------*/
-void PORT_SetInputBuffer ( const Port * const pin , uint8_t enable )
+void PORT_SetInputBuffer ( PORT * const pin , uint8_t enable )
 {
     uint8_t value;
 
@@ -236,7 +248,7 @@ void PORT_SetInputBuffer ( const Port * const pin , uint8_t enable )
 /*-------------------------------------------------------------------------------------------------
     SetBidirection
 -------------------------------------------------------------------------------------------------*/
-void PORT_SetBidirection ( const Port * const pin , uint8_t enable )
+void PORT_SetBidirection ( PORT * const pin , uint8_t enable )
 {
     uint8_t value;
 
@@ -247,7 +259,7 @@ void PORT_SetBidirection ( const Port * const pin , uint8_t enable )
 /*-------------------------------------------------------------------------------------------------
     SetPeripheralInput
 -------------------------------------------------------------------------------------------------*/
-void PORT_SetPeripheralInput ( const Port * const pin , uint8_t enable )
+void PORT_SetPeripheralInput ( PORT * const pin , uint8_t enable )
 {
     uint8_t value;
 
@@ -258,7 +270,7 @@ void PORT_SetPeripheralInput ( const Port * const pin , uint8_t enable )
 /*-------------------------------------------------------------------------------------------------
     SetOpenDrain
 -------------------------------------------------------------------------------------------------*/
-void PORT_SetOpenDrain ( const Port * const pin , uint8_t enable )
+void PORT_SetOpenDrain ( PORT * const pin , uint8_t enable )
 {
     uint8_t value;
 
@@ -269,22 +281,22 @@ void PORT_SetOpenDrain ( const Port * const pin , uint8_t enable )
 /*-------------------------------------------------------------------------------------------------
     Write
 -------------------------------------------------------------------------------------------------*/
-void PORT_Write ( const Port * const pin , PORT_Level level )
+void PORT_Write ( PORT * const pin , PORT_Level level )
 {
-    PORT_WriteBit( pin->regs.P, pin->pin, ( uint8_t )level );
+    PORT_WriteBit( &PORT_P( pin->channel ), pin->pin, ( uint8_t )level );
 }
 
 /*-------------------------------------------------------------------------------------------------
     Read
 -------------------------------------------------------------------------------------------------*/
-PORT_Level PORT_Read ( const Port * const pin )
+PORT_Level PORT_Read ( PORT * const pin )
 {
     uint16_t mask;
     uint16_t value;
 
-    mask = PORT_GetMask( pin->pin );
+    mask = ( uint16_t )( 1U << pin->pin );
 
-    value = *pin->regs.PPR;
+    value = PORT_PPR( pin->channel );
 
     return ( ( value & mask ) == 0U ) ? PORT_LEVEL_LOW : PORT_LEVEL_HIGH;
 }
@@ -292,7 +304,7 @@ PORT_Level PORT_Read ( const Port * const pin )
 /*-------------------------------------------------------------------------------------------------
     Toggle
 -------------------------------------------------------------------------------------------------*/
-void PORT_Toggle ( const Port * const pin )
+void PORT_Toggle ( PORT * const pin )
 {
     PORT_Level level;
 

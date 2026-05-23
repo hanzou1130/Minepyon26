@@ -1,33 +1,43 @@
 /*-------------------------------------------------------------------------------------------------
-    AI Platform Project Minepyon Ver0.0.0
-    Renesas RH850/F1KM-S1 Starter Kit V3
+    LAYER   :   MCAL
+    FILE    :   MCAL.c
+    CPU     :   RH850F1KMS-1
+    Overview:   MCAL
 -------------------------------------------------------------------------------------------------*/
 
 /*-------------------------------------------------------------------------------------------------
     include
 -------------------------------------------------------------------------------------------------*/
-#include "MCAL.h"
-#include "LCD2004.h"
+#include    "Kernel.h"
+#include    "MCAL.h"
+#include    "OSTM.h"
+#include    "PORT.h"
 
 /*-------------------------------------------------------------------------------------------------
     define
 -------------------------------------------------------------------------------------------------*/
-#define APP_LCD_I2C_ADDRESS      0x27U
-static LCD2004 LCD;
-static volatile I2C_Result lcdWriteResult;
+
+/*-------------------------------------------------------------------------------------------------
+    declaration
+-------------------------------------------------------------------------------------------------*/
 
 /*-------------------------------------------------------------------------------------------------
     main
 -------------------------------------------------------------------------------------------------*/
 void main ( void )
 {
+    PORT    *LED17;
+    OSTM    ostm;
+
     MCAL_Constructor ( );
 
-    LCD_InitConfig  ( &LCD );
-    LCD_Constructor ( &LCD , &I2C0_DMA , APP_LCD_I2C_ADDRESS );
-    lcdWriteResult = LCD_WriteLine16 ( &LCD , 0U , "Minepyon" );
+    LED17   = GetPORT   ( 8 , 5 );
+    PORT_SetMode        ( LED17 , PORT_MODE_GPIO );
+    PORT_SetDirection   ( LED17 , PORT_OUTPUT   );
 
-    while ( 1 )
+    while ( KernelEnabler )
     {
+        PORT_Write ( LED17 , PORT_LEVEL_HIGH );   OSTM_Delayms ( &ostm , 100U );
+        PORT_Write ( LED17 , PORT_LEVEL_LOW  );   OSTM_Delayms ( &ostm , 100U );
     }
 }

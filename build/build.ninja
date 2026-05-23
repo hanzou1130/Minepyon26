@@ -39,7 +39,7 @@ include CMakeFiles\rules.ninja
 #############################################
 # Logical path to working directory; prefix for absolute paths.
 
-cmake_ninja_workdir = C$:\Minepyon\build\
+cmake_ninja_workdir = C$:\Minepyon26\build\
 # =============================================================================
 # Object build statements for EXECUTABLE target Minepyon
 
@@ -49,131 +49,145 @@ cmake_ninja_workdir = C$:\Minepyon\build\
 
 build cmake_object_order_depends_target_Minepyon: phony || .
 
-build CMakeFiles\Minepyon.dir\src\APP\main.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\APP\main.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\APP\main.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\APP\main.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\APP\main.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\APP
 
-build CMakeFiles\Minepyon.dir\src\IOD\LCD2004.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\IOD\LCD2004.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\IOD\LCD2004.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\IOD\LCD2004.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\IOD\LCD2004.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\IOD
 
-build CMakeFiles\Minepyon.dir\src\MCAL\CGC\CGC.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\CGC\CGC.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\IOD\LED.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\IOD\LED.c || cmake_object_order_depends_target_Minepyon
+  DEP_FILE = CMakeFiles\Minepyon.dir\src\IOD\LED.c.obj.d
+  FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
+  OBJECT_DIR = CMakeFiles\Minepyon.dir
+  OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\IOD
+
+build CMakeFiles\Minepyon.dir\src\KERNEL\Kernel.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\KERNEL\Kernel.c || cmake_object_order_depends_target_Minepyon
+  DEP_FILE = CMakeFiles\Minepyon.dir\src\KERNEL\Kernel.c.obj.d
+  FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
+  OBJECT_DIR = CMakeFiles\Minepyon.dir
+  OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\KERNEL
+
+build CMakeFiles\Minepyon.dir\src\KERNEL\Platform.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\KERNEL\Platform.c || cmake_object_order_depends_target_Minepyon
+  DEP_FILE = CMakeFiles\Minepyon.dir\src\KERNEL\Platform.c.obj.d
+  FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
+  OBJECT_DIR = CMakeFiles\Minepyon.dir
+  OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\KERNEL
+
+build CMakeFiles\Minepyon.dir\src\MCAL\CGC\CGC.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\CGC\CGC.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\CGC\CGC.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\CGC
 
-build CMakeFiles\Minepyon.dir\src\MCAL\DMA\DMA.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\DMA\DMA.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\DMA\DMA.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\DMA\DMA.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\DMA\DMA.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\DMA
 
-build CMakeFiles\Minepyon.dir\src\MCAL\DMAI2C\DMAI2C.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\DMAI2C\DMAI2C.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\DMAI2C\DMAI2C.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\DMAI2C\DMAI2C.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\DMAI2C\DMAI2C.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\DMAI2C
 
-build CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\I2C\I2C.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\I2C\I2C.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\I2C
 
-build CMakeFiles\Minepyon.dir\src\MCAL\ICU\ICU.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\ICU\ICU.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\ICU\ICU.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\ICU\ICU.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\ICU\ICU.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\ICU
 
-build CMakeFiles\Minepyon.dir\src\MCAL\INTP\INTP.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\INTP\INTP.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\INTP\INTP.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\INTP\INTP.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\INTP\INTP.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\INTP
 
-build CMakeFiles\Minepyon.dir\src\MCAL\JTAG\JTAG.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\JTAG\JTAG.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\JTAG\JTAG.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\JTAG\JTAG.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\JTAG\JTAG.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\JTAG
 
-build CMakeFiles\Minepyon.dir\src\MCAL\MCAL.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\MCAL.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\MCAL.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\MCAL.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\MCAL.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL
 
-build CMakeFiles\Minepyon.dir\src\MCAL\OSTM\OSTM.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\OSTM\OSTM.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\OSTM\OSTM.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\OSTM\OSTM.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\OSTM\OSTM.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\OSTM
 
-build CMakeFiles\Minepyon.dir\src\MCAL\PORT\PORT.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\PORT\PORT.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\PORT\PORT.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\PORT\PORT.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\PORT\PORT.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\PORT
 
-build CMakeFiles\Minepyon.dir\src\MCAL\SPI\SPI.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\SPI\SPI.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\SPI\SPI.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\SPI\SPI.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\SPI\SPI.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\SPI
 
-build CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\TAUD\TAUD.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\TAUD\TAUD.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\TAUD
 
-build CMakeFiles\Minepyon.dir\src\MCAL\TMR\TMR.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\TMR\TMR.c || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\TMR\TMR.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\TMR\TMR.c || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\TMR\TMR.c.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL\TMR
 
-build CMakeFiles\Minepyon.dir\src\MCAL\boot.asm.obj: ASM_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\boot.asm || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\boot.asm.obj: ASM_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\boot.asm || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\boot.asm.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL
 
-build CMakeFiles\Minepyon.dir\src\MCAL\cstart.asm.obj: ASM_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\MCAL\cstart.asm || cmake_object_order_depends_target_Minepyon
+build CMakeFiles\Minepyon.dir\src\MCAL\cstart.asm.obj: ASM_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon26\src\MCAL\cstart.asm || cmake_object_order_depends_target_Minepyon
   DEP_FILE = CMakeFiles\Minepyon.dir\src\MCAL\cstart.asm.obj.d
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
+  INCLUDES = -I"C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\..\inc" -IC:\Minepyon26\src -IC:\Minepyon26\src\KERNEL -IC:\Minepyon26\src\MCAL -IC:\Minepyon26\src\IOD -IC:\Minepyon26\src\MCAL\PORT -IC:\Minepyon26\src\MCAL\CGC -IC:\Minepyon26\src\MCAL\TMR -IC:\Minepyon26\src\MCAL\I2C -IC:\Minepyon26\src\MCAL\TAUD -IC:\Minepyon26\src\MCAL\ICU -IC:\Minepyon26\src\MCAL\OSTM
   OBJECT_DIR = CMakeFiles\Minepyon.dir
   OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\MCAL
-
-build CMakeFiles\Minepyon.dir\src\PLATFORM\Platform.c.obj: C_COMPILER__Minepyon_unscanned_Debug C$:\Minepyon\src\PLATFORM\Platform.c || cmake_object_order_depends_target_Minepyon
-  DEP_FILE = CMakeFiles\Minepyon.dir\src\PLATFORM\Platform.c.obj.d
-  FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
-  INCLUDES = -IC:\Minepyon\src -IC:\Minepyon\src\MCAL -IC:\Minepyon\src\Platform -IC:\Minepyon\src\IOD -IC:\Minepyon\src\MCAL\PORT -IC:\Minepyon\src\MCAL\CGC -IC:\Minepyon\src\MCAL\TMR -IC:\Minepyon\src\MCAL\I2C -IC:\Minepyon\src\MCAL\TAUD -IC:\Minepyon\src\MCAL\ICU -IC:\Minepyon\src\MCAL\OSTM
-  OBJECT_DIR = CMakeFiles\Minepyon.dir
-  OBJECT_FILE_DIR = CMakeFiles\Minepyon.dir\src\PLATFORM
 
 
 # =============================================================================
@@ -181,24 +195,23 @@ build CMakeFiles\Minepyon.dir\src\PLATFORM\Platform.c.obj: C_COMPILER__Minepyon_
 
 
 #############################################
-# Link the executable Minepyon.exe
+# Link the executable Minepyon
 
-build Minepyon.exe: C_EXECUTABLE_LINKER__Minepyon_Debug CMakeFiles\Minepyon.dir\src\APP\main.c.obj CMakeFiles\Minepyon.dir\src\IOD\LCD2004.c.obj CMakeFiles\Minepyon.dir\src\MCAL\CGC\CGC.c.obj CMakeFiles\Minepyon.dir\src\MCAL\DMA\DMA.c.obj CMakeFiles\Minepyon.dir\src\MCAL\DMAI2C\DMAI2C.c.obj CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C.c.obj CMakeFiles\Minepyon.dir\src\MCAL\ICU\ICU.c.obj CMakeFiles\Minepyon.dir\src\MCAL\INTP\INTP.c.obj CMakeFiles\Minepyon.dir\src\MCAL\JTAG\JTAG.c.obj CMakeFiles\Minepyon.dir\src\MCAL\MCAL.c.obj CMakeFiles\Minepyon.dir\src\MCAL\OSTM\OSTM.c.obj CMakeFiles\Minepyon.dir\src\MCAL\PORT\PORT.c.obj CMakeFiles\Minepyon.dir\src\MCAL\SPI\SPI.c.obj CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj CMakeFiles\Minepyon.dir\src\MCAL\TMR\TMR.c.obj CMakeFiles\Minepyon.dir\src\MCAL\boot.asm.obj CMakeFiles\Minepyon.dir\src\MCAL\cstart.asm.obj CMakeFiles\Minepyon.dir\src\PLATFORM\Platform.c.obj
+build Minepyon: C_EXECUTABLE_LINKER__Minepyon_Debug CMakeFiles\Minepyon.dir\src\APP\main.c.obj CMakeFiles\Minepyon.dir\src\IOD\LCD2004.c.obj CMakeFiles\Minepyon.dir\src\IOD\LED.c.obj CMakeFiles\Minepyon.dir\src\KERNEL\Kernel.c.obj CMakeFiles\Minepyon.dir\src\KERNEL\Platform.c.obj CMakeFiles\Minepyon.dir\src\MCAL\CGC\CGC.c.obj CMakeFiles\Minepyon.dir\src\MCAL\DMA\DMA.c.obj CMakeFiles\Minepyon.dir\src\MCAL\DMAI2C\DMAI2C.c.obj CMakeFiles\Minepyon.dir\src\MCAL\I2C\I2C.c.obj CMakeFiles\Minepyon.dir\src\MCAL\ICU\ICU.c.obj CMakeFiles\Minepyon.dir\src\MCAL\INTP\INTP.c.obj CMakeFiles\Minepyon.dir\src\MCAL\JTAG\JTAG.c.obj CMakeFiles\Minepyon.dir\src\MCAL\MCAL.c.obj CMakeFiles\Minepyon.dir\src\MCAL\OSTM\OSTM.c.obj CMakeFiles\Minepyon.dir\src\MCAL\PORT\PORT.c.obj CMakeFiles\Minepyon.dir\src\MCAL\SPI\SPI.c.obj CMakeFiles\Minepyon.dir\src\MCAL\TAUD\TAUD.c.obj CMakeFiles\Minepyon.dir\src\MCAL\TMR\TMR.c.obj CMakeFiles\Minepyon.dir\src\MCAL\boot.asm.obj CMakeFiles\Minepyon.dir\src\MCAL\cstart.asm.obj
   FLAGS = -c -Xcpu=g3kh -g -gdb_compatible -Xcharacter_set=utf8 -Xmsg_lang=english -lang=c99 -g_line
   LINK_FLAGS = -form=absolute -output=Minepyon.abs -list -start=RESET,EIINTTBL/0,.const,.INIT_DSEC.const,.INIT_BSEC.const,.text,.data/08000,.data.R,.bss,.stack.bss/0FEDE8000  -rom=.data=.data.R -nologo -nomessage -show=symbol -debug
   OBJECT_DIR = CMakeFiles\Minepyon.dir
-  POST_BUILD = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Minepyon\build && "C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\rlink.exe" Minepyon.abs -form=stype && cd /D C:\Minepyon\build && c:\Users\baoma\.vscode\extensions\renesaselectronicscorporation.renesas-build-utilities-26.0.5\tools\ccrh\renesas_cc_converter Minepyon.abs Minepyon.x"
+  POST_BUILD = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Minepyon26\build && "C:\Program Files (x86)\Renesas Electronics\CS+\CC\CC-RH\V2.07.00\bin\rlink.exe" Minepyon.abs -form=stype && cd /D C:\Minepyon26\build && c:\Users\baoma\.vscode\extensions\renesaselectronicscorporation.renesas-build-utilities-26.0.5\tools\ccrh\renesas_cc_converter.exe Minepyon.abs Minepyon.x"
   PRE_LINK = cd .
-  TARGET_FILE = Minepyon.exe
-  TARGET_IMPLIB = Minepyon.lib
-  TARGET_PDB = Minepyon.exe.dbg
+  TARGET_FILE = Minepyon
+  TARGET_PDB = Minepyon.dbg
 
 
 #############################################
 # Utility command for edit_cache
 
 build CMakeFiles\edit_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Minepyon\build && C:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\bin\cmake-gui.exe -SC:\Minepyon -BC:\Minepyon\build"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Minepyon26\build && C:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\bin\cmake-gui.exe -SC:\Minepyon26 -BC:\Minepyon26\build"
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -210,7 +223,7 @@ build edit_cache: phony CMakeFiles\edit_cache.util
 # Utility command for rebuild_cache
 
 build CMakeFiles\rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Minepyon\build && C:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\bin\cmake.exe --regenerate-during-build -SC:\Minepyon -BC:\Minepyon\build"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Minepyon26\build && C:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\bin\cmake.exe --regenerate-during-build -SC:\Minepyon26 -BC:\Minepyon26\build"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -220,17 +233,15 @@ build rebuild_cache: phony CMakeFiles\rebuild_cache.util
 # =============================================================================
 # Target aliases.
 
-build Minepyon: phony Minepyon.exe
-
 # =============================================================================
 # Folder targets.
 
 # =============================================================================
 
 #############################################
-# Folder: C:/Minepyon/build
+# Folder: C:/Minepyon26/build
 
-build all: phony Minepyon.exe
+build all: phony Minepyon
 
 # =============================================================================
 # Built-in targets
@@ -239,14 +250,14 @@ build all: phony Minepyon.exe
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja: RERUN_CMAKE | C$:\Minepyon\CMakeLists.txt C$:\Minepyon\cmake\GeneratedCfg.cmake C$:\Minepyon\cmake\GeneratedSrc.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeASMInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeCInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeCommonLanguageInclude.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeGenericSystem.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeInitializeConfigs.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeLanguageInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeSystemSpecificInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeSystemSpecificInitialize.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Internal\CMakeASMLinkerInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Internal\CMakeCLinkerInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Internal\CMakeCommonLinkerInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Linker\GNU.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Linker\Windows-ASM.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Linker\Windows-C.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Linker\Windows-GNU-ASM.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Linker\Windows-GNU-C.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Linker\Windows-GNU.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Windows-Initialize.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Windows.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\WindowsPaths.cmake CMakeCache.txt CMakeFiles\3.31.8\CMakeASMCompiler.cmake CMakeFiles\3.31.8\CMakeCCompiler.cmake CMakeFiles\3.31.8\CMakeSystem.cmake
+build build.ninja: RERUN_CMAKE | C$:\Minepyon26\CMakeLists.txt C$:\Minepyon26\Config.cmake C$:\Minepyon26\cmake\Compiler\CCRH-ASM.cmake C$:\Minepyon26\cmake\GeneratedCfg.cmake C$:\Minepyon26\cmake\GeneratedSrc.cmake C$:\Minepyon26\cmake\cross.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeASMInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeCInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeCommonLanguageInclude.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeGenericSystem.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeInitializeConfigs.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeLanguageInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeSystemSpecificInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeSystemSpecificInitialize.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Internal\CMakeASMLinkerInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Internal\CMakeCLinkerInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Internal\CMakeCommonLinkerInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Generic.cmake CMakeCache.txt CMakeFiles\3.31.8\CMakeASMCompiler.cmake CMakeFiles\3.31.8\CMakeCCompiler.cmake CMakeFiles\3.31.8\CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build C$:\Minepyon\CMakeLists.txt C$:\Minepyon\cmake\GeneratedCfg.cmake C$:\Minepyon\cmake\GeneratedSrc.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeASMInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeCInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeCommonLanguageInclude.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeGenericSystem.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeInitializeConfigs.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeLanguageInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeSystemSpecificInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeSystemSpecificInitialize.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Internal\CMakeASMLinkerInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Internal\CMakeCLinkerInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Internal\CMakeCommonLinkerInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Linker\GNU.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Linker\Windows-ASM.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Linker\Windows-C.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Linker\Windows-GNU-ASM.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Linker\Windows-GNU-C.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Linker\Windows-GNU.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Windows-Initialize.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Windows.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\WindowsPaths.cmake CMakeCache.txt CMakeFiles\3.31.8\CMakeASMCompiler.cmake CMakeFiles\3.31.8\CMakeCCompiler.cmake CMakeFiles\3.31.8\CMakeSystem.cmake: phony
+build C$:\Minepyon26\CMakeLists.txt C$:\Minepyon26\Config.cmake C$:\Minepyon26\cmake\Compiler\CCRH-ASM.cmake C$:\Minepyon26\cmake\GeneratedCfg.cmake C$:\Minepyon26\cmake\GeneratedSrc.cmake C$:\Minepyon26\cmake\cross.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeASMInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeCInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeCommonLanguageInclude.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeGenericSystem.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeInitializeConfigs.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeLanguageInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeSystemSpecificInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\CMakeSystemSpecificInitialize.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Internal\CMakeASMLinkerInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Internal\CMakeCLinkerInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Internal\CMakeCommonLinkerInformation.cmake C$:\Users\baoma\.renesas\platform\cmake\3.31.8\cmake-3.31.8-windows-x86_64\share\cmake-3.31\Modules\Platform\Generic.cmake CMakeCache.txt CMakeFiles\3.31.8\CMakeASMCompiler.cmake CMakeFiles\3.31.8\CMakeCCompiler.cmake CMakeFiles\3.31.8\CMakeSystem.cmake: phony
 
 
 #############################################

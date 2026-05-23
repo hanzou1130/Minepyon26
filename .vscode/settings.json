@@ -17,9 +17,10 @@
   ],
   "cmake.generator": "Ninja",
   "cmake.configureOnOpen": true,
-  "C_Cpp.intelliSenseEngine": "Disabled",
+  "C_Cpp.intelliSenseEngine": "Default",
   "C_Cpp.intelliSenseEngineFallback": "enabled",
-  "C_Cpp.errorSquiggles": "disabled",
+  "C_Cpp.errorSquiggles": "enabled",
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
   "C_Cpp.default.compilerArgs": [
     "-m32"
   ],
@@ -50,6 +51,7 @@
   "files.encoding": "utf8",
   "terminal.integrated.defaultProfile.windows": "PowerShell",
   "terminal.integrated.env.windows": {
-    "LANG": "ja_JP.UTF-8"
+    "LANG": "ja_JP.UTF-8",
+    "VIRTUAL_ENV_DISABLE_PROMPT": "1"
   }
 }

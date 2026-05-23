@@ -67,7 +67,7 @@ $endif
 	;movhi	0x4000, r0, r11
 	;or	r11, r10		; supervisor mode -> user mode
 	ldsr	r10, 3, 0		; FEPSW <- r10
-	jarl	_Platform_Constructor, lp	; platform constructor
+	jarl	_Kernel_Constructor, lp	; kernel constructor
 	mov	#_exit, lp		; lp <- #_exit
 	mov	#_main, r10
 	ldsr	r10, 2, 0		; FEPC <- #_main
@@ -76,7 +76,7 @@ $endif
 	feret
 
 _exit:
-	jarl	_Platform_Destructor, lp	; platform destructor
+	jarl	_Kernel_Destructor, lp	; kernel destructor
 .L._exit_loop:
 	br	.L._exit_loop		;  end of program
 

@@ -10,7 +10,12 @@
                 "deviceFamily": "RH850",
                 "device": "R7F701684",
                 "debuggerType": "E2", // Select debuggerType: E1, E2
-                "serverParameters": ["-umFreq=", "16.00","-w", "1", "-usupplyVoltage=","5"]
+                "serverParameters": {
+                    "-umFreq=": "16.00",
+                    "-usupplyVoltage=": 5,
+                    "-setOptJtagLpd=": 0,
+                    "-setOptJtagJtag=": 1
+                }
             }
         }
     ]
